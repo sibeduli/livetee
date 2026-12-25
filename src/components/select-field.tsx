@@ -1,47 +1,21 @@
+import type { ComponentProps } from "react";
+
 import { type Control, Controller, type FieldPath, type FieldValues } from "react-hook-form";
 
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SelectInput } from "@/components/select-input";
 
-interface SelectFieldProps<Values extends FieldValues> {
+interface SelectFieldProps<Values extends FieldValues>
+  extends Omit<ComponentProps<typeof SelectInput>, "id" | "value" | "onChange"> {
   control: Control<Values>;
   name: FieldPath<Values>;
-  label: string;
-  description?: string;
-  options: readonly { value: string; label: string }[];
 }
 
-export function SelectField<Values extends FieldValues>({
-  control,
-  name,
-  label,
-  description,
-  options,
-}: SelectFieldProps<Values>) {
+export function SelectField<Values extends FieldValues>({ control, name, ...props }: SelectFieldProps<Values>) {
   return (
     <Controller
       control={control}
       name={name}
-      render={({ field }) => (
-        <Field>
-          <FieldLabel htmlFor={name}>{label}</FieldLabel>
-          <Select value={field.value} onValueChange={field.onChange}>
-            <SelectTrigger id={name} aria-describedby={description ? `${name}-help` : undefined}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent position="popper">
-              <SelectGroup>
-                {options.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          {description && <FieldDescription id={`${name}-help`}>{description}</FieldDescription>}
-        </Field>
-      )}
+      render={({ field }) => <SelectInput {...props} id={name} value={field.value} onChange={field.onChange} />}
     />
   );
 }

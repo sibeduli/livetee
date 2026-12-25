@@ -29,8 +29,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const { theme_mode, theme_preset, content_layout, navbar_style, sidebar_variant, sidebar_collapsible, font } =
-    PREFERENCE_DEFAULTS;
+  const {
+    theme_mode,
+    theme_preset,
+    content_layout,
+    navbar_style,
+    sidebar_variant,
+    sidebar_collapsible,
+    font,
+    text_size,
+  } = PREFERENCE_DEFAULTS;
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Metadata")]);
 
   return (
@@ -43,6 +51,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       data-sidebar-variant={sidebar_variant}
       data-sidebar-collapsible={sidebar_collapsible}
       data-font={font}
+      data-text-size={text_size}
       suppressHydrationWarning
     >
       <head>

@@ -4,6 +4,7 @@ import { LandPlot } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { TextSizeSwitcher } from "@/components/text-size-switcher";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { APP_CONFIG } from "@/config/app-config";
 
@@ -29,6 +30,7 @@ export function AuthShell({
       </div>
       <div className="flex w-full flex-col p-4 lg:w-2/3">
         <div className="flex justify-end gap-2">
+          <TextSizeSwitcher />
           <LanguageSwitcher />
           <ThemeSwitcher />
         </div>

@@ -17,7 +17,9 @@
     "roles": "Roles",
     "toggleSidebar": "Show or hide the menu",
     "menu": "Menu",
-    "menuDescription": "Choose a page to open."
+    "menuDescription": "Choose a page to open.",
+    "account": "Your account",
+    "settings": "My settings"
   },
   "Search": {
     "button": "Search",
@@ -185,7 +187,8 @@
     "passwordTooShort": "Use at least 8 characters.",
     "passwordTooLong": "The password is too long.",
     "passwordMismatch": "The two passwords are not the same.",
-    "roleNameRequired": "Enter a name for the role."
+    "roleNameRequired": "Enter a name for the role.",
+    "currentPasswordRequired": "Enter your current password."
   },
   "Table": {
     "all": "All",
@@ -209,5 +212,40 @@
   "RoleNames": {
     "admin": "Admin",
     "user": "User"
+  },
+  "TextSize": {
+    "label": "Text size",
+    "100": "Normal",
+    "110": "Slightly larger",
+    "125": "Large",
+    "140": "Very large"
+  },
+  "Settings": {
+    "title": "My settings",
+    "description": "These settings are only for you.",
+    "displayTitle": "Display",
+    "displayDescription": "Changes are saved right away and follow you to your other devices.",
+    "language": "Language",
+    "languageHelp": "The language of menus and text.",
+    "themeHelp": "Dark is easier on the eyes at night.",
+    "textSizeHelp": "Choose a larger size if the text is hard to read.",
+    "profileTitle": "Profile",
+    "profileDescription": "Your name is shown in the menu and to admins.",
+    "name": "Full name",
+    "email": "Email",
+    "emailHelp": "You use this email to sign in. It cannot be changed here.",
+    "saveProfile": "Save profile",
+    "profileSaved": "Your profile has been saved.",
+    "passwordTitle": "Password",
+    "passwordDescription": "Your other devices are signed out after you change it.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordHelp": "At least 8 characters.",
+    "confirmPassword": "Repeat new password",
+    "changePassword": "Change password",
+    "passwordChanged": "Your password has been changed.",
+    "wrongPassword": "The current password is not correct.",
+    "same": "Choose a password that is different from the current one.",
+    "failed": "Something went wrong. Please try again."
   }
 }

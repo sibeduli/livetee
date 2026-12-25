@@ -19,6 +19,7 @@ import {
   SIDEBAR_COLLAPSIBLE_VALUES,
   SIDEBAR_VARIANT_VALUES,
 } from "./layout";
+import { TEXT_SIZE_VALUES } from "./text-size";
 import { THEME_MODE_VALUES, THEME_PRESET_VALUES } from "./theme";
 
 export type PreferencePersistence = "none" | "client-cookie" | "server-cookie" | "localStorage";
@@ -72,6 +73,13 @@ export const PREFERENCE_REGISTRY = {
     defaultValue: "geist",
     persistence: "client-cookie",
     attribute: "data-font",
+  }),
+
+  text_size: definePreference({
+    values: TEXT_SIZE_VALUES,
+    defaultValue: "100",
+    persistence: "client-cookie",
+    attribute: "data-text-size",
   }),
 
   content_layout: definePreference({

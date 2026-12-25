@@ -9,7 +9,7 @@ import { THEME_MODE_VALUES } from "@/lib/preferences/theme";
 
 export function ThemeSwitcher() {
   const t = useTranslations("Theme");
-  const { themeMode, setPreference } = useThemeMode();
+  const { themeMode, setThemeMode } = useThemeMode();
 
   return (
     <OptionMenu
@@ -26,7 +26,7 @@ export function ThemeSwitcher() {
         const Icon = THEME_MODE_ICONS[mode];
         return { value: mode, label: t(mode), icon: <Icon /> };
       })}
-      onSelect={(mode) => setPreference("theme_mode", mode)}
+      onSelect={setThemeMode}
     />
   );
 }

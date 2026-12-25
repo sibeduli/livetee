@@ -100,11 +100,18 @@ export async function setTemporaryPassword(userId: string, password: string): Pr
   });
 }
 
+export function setUserName(userId: string, name: string) {
+  db.update(user).set({ name }).where(eq(user.id, userId)).run();
+}
+
+export async function isCurrentPassword(userId: string, password: string) {
+  const current = db.select({ hash: account.password }).from(account).where(passwordOf(userId)).get();
+  return Boolean(current?.hash && (await (await auth.$context).password.verify({ hash: current.hash, password })));
+}
+
 /** Returns false when the new password is the same as the current one. Other devices are signed out. */
 export async function changePassword(userId: string, sessionId: string, password: string) {
-  const current = db.select({ hash: account.password }).from(account).where(passwordOf(userId)).get();
-  const { verify } = (await auth.$context).password;
-  if (current?.hash && (await verify({ hash: current.hash, password }))) return false;
+  if (await isCurrentPassword(userId, password)) return false;
 
   const hash = await hashPassword(password);
   writeTransaction((tx) => {

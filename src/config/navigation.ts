@@ -1,4 +1,4 @@
-import { LayoutDashboard, Lock, type LucideIcon, Users } from "lucide-react";
+import { LayoutDashboard, Lock, type LucideIcon, UserCog, Users } from "lucide-react";
 import type { Messages } from "next-intl";
 
 type NavigationKey = keyof Messages["Navigation"];
@@ -28,3 +28,10 @@ export const navigation: NavigationGroup[] = [
 ];
 
 export const pages = navigation.flatMap((group) => group.items);
+
+/** Open to everyone who is signed in, so it is not part of the role permissions. */
+export const accountPage = {
+  titleKey: "settings",
+  url: "/dashboard/settings",
+  icon: UserCog,
+} satisfies { titleKey: NavigationKey; url: string; icon: LucideIcon };

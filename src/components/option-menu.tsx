@@ -15,7 +15,7 @@ interface OptionMenuProps<Value extends string> {
   label: string;
   icon: ReactNode;
   value: Value;
-  options: readonly { value: Value; label: string; icon: ReactNode; lang?: string }[];
+  options: readonly { value: Value; label: string; icon?: ReactNode; lang?: string }[];
   onSelect: (value: Value) => void;
 }
 

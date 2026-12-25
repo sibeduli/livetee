@@ -1,5 +1,7 @@
 import { primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+import { user } from "./auth-schema";
+
 export * from "./auth-schema";
 
 export const role = sqliteTable("role", {
@@ -17,3 +19,12 @@ export const rolePage = sqliteTable(
   },
   (table) => [primaryKey({ columns: [table.roleId, table.pageId] })],
 );
+
+export const userPreference = sqliteTable("user_preference", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  themeMode: text("theme_mode"),
+  textSize: text("text_size"),
+  locale: text("locale"),
+});

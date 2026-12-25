@@ -13,7 +13,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
+import { accountPage } from "@/config/navigation";
 import { useSignOut } from "@/hooks/use-sign-out";
+import { Link } from "@/i18n/navigation";
 import { getInitials } from "@/lib/utils";
 
 export function NavUser({
@@ -24,7 +26,8 @@ export function NavUser({
     readonly email: string;
   };
 }) {
-  const { isMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
+  const tNavigation = useTranslations("Navigation");
   const t = useTranslations("Account");
   const signOut = useSignOut();
 
@@ -65,6 +68,12 @@ export function NavUser({
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link prefetch={false} href={accountPage.url} onClick={() => setOpenMobile(false)}>
+                <accountPage.icon />
+                {tNavigation(accountPage.titleKey)}
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem onSelect={signOut}>
               <LogOut />
               {t("signOut")}

@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
+import { getAccountLocaleAction } from "@/server/preference-actions";
 
 const loginSchema = z.object({
   email: z.email("emailInvalid"),
@@ -39,7 +40,7 @@ export function LoginForm() {
       form.setError("root", { message: t(getErrorKey(error)) });
       return;
     }
-    router.replace("/dashboard");
+    router.replace("/dashboard", { locale: await getAccountLocaleAction().catch(() => undefined) });
     router.refresh();
   });
 

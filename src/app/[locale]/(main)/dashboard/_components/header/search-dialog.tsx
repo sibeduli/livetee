@@ -18,7 +18,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
-import type { PageId } from "@/config/navigation";
+import { accountPage, type PageId } from "@/config/navigation";
 import { useNavigation } from "@/hooks/use-navigation";
 import { useSwitchLocale } from "@/hooks/use-switch-locale";
 import { THEME_MODE_ICONS, useThemeMode } from "@/hooks/use-theme-mode";
@@ -34,11 +34,12 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
   const shortcut = React.useSyncExternalStore(subscribe, getShortcut, getServerShortcut);
   const [open, setOpen] = React.useState(false);
   const t = useTranslations("Search");
+  const tNavigation = useTranslations("Navigation");
   const tTheme = useTranslations("Theme");
   const tLanguage = useTranslations("Language");
   const activeLocale = useLocale();
   const switchLocale = useSwitchLocale();
-  const { themeMode, setPreference } = useThemeMode();
+  const { themeMode, setThemeMode } = useThemeMode();
   const navigation = useNavigation(viewablePages);
   const router = useRouter();
 
@@ -89,6 +90,16 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
                 <CommandSeparator />
               </React.Fragment>
             ))}
+            <CommandGroup heading={tNavigation("account")}>
+              <CommandItem
+                value={tNavigation(accountPage.titleKey)}
+                onSelect={() => run(() => router.push(accountPage.url))}
+              >
+                <accountPage.icon />
+                {tNavigation(accountPage.titleKey)}
+              </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
             <CommandGroup heading={tTheme("label")}>
               {THEME_MODE_VALUES.map((mode) => {
                 const Icon = THEME_MODE_ICONS[mode];
@@ -98,7 +109,7 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
                     value={tTheme(mode)}
                     keywords={[tTheme(`keywords.${mode}`)]}
                     data-checked={mode === themeMode}
-                    onSelect={() => run(() => setPreference("theme_mode", mode))}
+                    onSelect={() => run(() => setThemeMode(mode))}
                   >
                     <Icon />
                     {tTheme(mode)}

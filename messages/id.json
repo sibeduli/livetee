@@ -17,7 +17,9 @@
     "roles": "Peran",
     "toggleSidebar": "Tampilkan atau sembunyikan menu",
     "menu": "Menu",
-    "menuDescription": "Pilih halaman yang ingin dibuka."
+    "menuDescription": "Pilih halaman yang ingin dibuka.",
+    "account": "Akun Anda",
+    "settings": "Pengaturan saya"
   },
   "Search": {
     "button": "Cari",
@@ -185,7 +187,8 @@
     "passwordTooShort": "Gunakan minimal 8 karakter.",
     "passwordTooLong": "Kata sandi terlalu panjang.",
     "passwordMismatch": "Kedua kata sandi tidak sama.",
-    "roleNameRequired": "Masukkan nama peran."
+    "roleNameRequired": "Masukkan nama peran.",
+    "currentPasswordRequired": "Masukkan kata sandi Anda saat ini."
   },
   "Table": {
     "all": "Semua",
@@ -209,5 +212,40 @@
   "RoleNames": {
     "admin": "Admin",
     "user": "Pengguna"
+  },
+  "TextSize": {
+    "label": "Ukuran teks",
+    "100": "Normal",
+    "110": "Sedikit lebih besar",
+    "125": "Besar",
+    "140": "Sangat besar"
+  },
+  "Settings": {
+    "title": "Pengaturan saya",
+    "description": "Pengaturan ini hanya berlaku untuk Anda.",
+    "displayTitle": "Tampilan",
+    "displayDescription": "Perubahan langsung disimpan dan berlaku juga di perangkat Anda yang lain.",
+    "language": "Bahasa",
+    "languageHelp": "Bahasa untuk menu dan teks.",
+    "themeHelp": "Mode gelap lebih nyaman di mata pada malam hari.",
+    "textSizeHelp": "Pilih ukuran lebih besar jika teks sulit dibaca.",
+    "profileTitle": "Profil",
+    "profileDescription": "Nama Anda terlihat di menu dan oleh admin.",
+    "name": "Nama lengkap",
+    "email": "Email",
+    "emailHelp": "Email ini digunakan untuk masuk dan tidak dapat diubah di sini.",
+    "saveProfile": "Simpan profil",
+    "profileSaved": "Profil Anda sudah disimpan.",
+    "passwordTitle": "Kata sandi",
+    "passwordDescription": "Perangkat Anda yang lain akan dikeluarkan setelah kata sandi diganti.",
+    "currentPassword": "Kata sandi saat ini",
+    "newPassword": "Kata sandi baru",
+    "passwordHelp": "Minimal 8 karakter.",
+    "confirmPassword": "Ulangi kata sandi baru",
+    "changePassword": "Ganti kata sandi",
+    "passwordChanged": "Kata sandi Anda sudah diganti.",
+    "wrongPassword": "Kata sandi saat ini salah.",
+    "same": "Gunakan kata sandi yang berbeda dari yang sekarang.",
+    "failed": "Terjadi kesalahan. Silakan coba lagi."
   }
 }
