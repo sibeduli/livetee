@@ -7,7 +7,9 @@
     "close": "Close",
     "cancel": "Cancel",
     "refresh": "Refresh",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "unsaved": "You have unsaved changes.",
+    "save": "Save"
   },
   "Navigation": {
     "main": "Main menu",
@@ -21,7 +23,8 @@
     "account": "Your account",
     "settings": "My settings",
     "appearance": "Appearance",
-    "breadcrumb": "You are here"
+    "breadcrumb": "You are here",
+    "course": "Course"
   },
   "Search": {
     "button": "Search",
@@ -195,7 +198,9 @@
     "colorInvalid": "Enter a color code like #15803d.",
     "textTooLong": "This text is too long.",
     "linkLabelRequired": "Enter the text of the link.",
-    "urlInvalid": "Enter a full address like https://example.com."
+    "urlInvalid": "Enter a full address like https://example.com.",
+    "courseNameRequired": "Enter the name of the golf course.",
+    "teeNameRequired": "Enter the name of the tee."
   },
   "Table": {
     "all": "All",
@@ -285,8 +290,6 @@
     "resetTitle": "Reset the appearance?",
     "resetDescription": "The site name, logo, color and all other appearance settings go back to the start for everyone.",
     "resetDone": "The appearance is back to the default.",
-    "unsaved": "You have unsaved changes.",
-    "save": "Save",
     "saved": "The new appearance is live.",
     "presetTitle": "Ready-made styles",
     "presetDescription": "Pick one to start. Sizes, spacing and contrast are set for you.",
@@ -402,5 +405,40 @@
       "allowPersonalDisplay": "People may choose their own display",
       "allowPersonalDisplayHelp": "When off, everyone sees light mode and the text size chosen here."
     }
+  },
+  "Course": {
+    "title": "Course",
+    "description": "The golf course where all tournaments are played.",
+    "detailsTitle": "About the course",
+    "detailsDescription": "The name is shown in the menu and on the sign-in page.",
+    "name": "Name of the golf course",
+    "nameHelp": "For example the name on your scorecard.",
+    "timeZone": "Time zone",
+    "timeZoneHelp": "Used for all dates and times on this site.",
+    "timeZones": {
+      "wib": "WIB: Sumatra, Java, West and Central Kalimantan",
+      "wita": "WITA: Bali, Nusa Tenggara, Sulawesi, East, North and South Kalimantan",
+      "wit": "WIT: Maluku and Papua"
+    },
+    "teesTitle": "Tees",
+    "teesDescription": "The starting places, for example Black, Blue, White and Red. Later, each player is given one of these tees.",
+    "noTees": "No tees yet. You can add them later.",
+    "teeName": "Tee {number}",
+    "removeTee": "Remove tee {number}",
+    "remove": "Remove",
+    "addTee": "Add tee",
+    "holesTitle": "Par for each hole",
+    "holesDescription": "Press the par of each hole, as on the course scorecard.",
+    "hole": "Hole {number}",
+    "par": "Par",
+    "out": "Out",
+    "in": "In",
+    "localRulesTitle": "Local rules",
+    "localRulesDescription": "Special rules of this course, for players to read.",
+    "localRules": "Rules",
+    "saved": "The course has been saved.",
+    "checkForm": "Some details are not correct. Please check the form.",
+    "failed": "Something went wrong. Please try again.",
+    "totalPar": "Total par"
   }
 }

@@ -182,9 +182,27 @@ Owner decision (wins over the list below): build this page last, after the golf 
 - Keyboard accessible, and respects reduced motion.
 - Reference screenshots, if the owner attaches any, show the settings page of a past project. Use them only for the idea; do not copy the branding or add options that are not in this file.
 
+## Golf decisions (from the owner)
+
+- The app is sold per golf course: one installation is one course with many tournaments. Never build a list of courses.
+- Course name, time zone (WIB, WITA, WIT), holes, tees and local rules are on the Lapangan page (`src/server/course.ts`). Use `getTimeZone()` for dates and times.
+- The course has only par per hole and tee names. The owner decided that stroke index and distances are NOT used, also not for match play. Never add them back, even though the mind map lists them.
+- Without a stroke index, a handicap can only be taken off a total, never spread over holes. Ask the owner how net Stableford and match play should work before building them.
+- Handicap, tee and playing group belong to the player.
+- A tournament must copy the holes when it starts, so later changes to the course never change old results.
+- The course always has 18 holes. An event can last more than one day, so it has one or more rounds.
+- Players and spectators see scores as public visitors, without signing in. Players never get accounts.
+- Each event is either individual or scramble. Individual: one score per player per hole. Scramble: one score per team per hole. An entry on the leaderboard is one player or one team.
+- "Best ball", "foursome" and "worst ball" are only an optional label on a scramble event, shown for information. They never change the scoring. The owner decided this, so do not add rules for them.
+- System 36 is only for individual events.
+- Ties for prizes: each event chooses how to break them (playoff, comparing the last 9/6/3/1 holes, lower handicap, or shared). Playoff is the default. The app only suggests; the Technical Delegate makes the final decision and can always choose the winner by hand. Record who decided, and when.
+- "Technical Delegate" is a normal role made on the Roles page, not a role fixed in the code. It gets its power from access to the page where winners are decided.
+- A playoff is stored as extra holes for the tied players or teams, separate from the round scores, so it can be shown on the leaderboard and TV screens later.
+- Divisions: each event chooses between a handicap known beforehand and the System 36 result.
+
 ## Product goal (from the owner's mind map)
 
-- Before the event: course setup (par, stroke index, distance, tee, local rules); players and pairing (handicap, division/category, tee time, shotgun start); formats (stroke play, System 36, Stableford, match play, playoff).
+- Before the event: course setup (par, tee, local rules); players and pairing (handicap, division/category, tee time, shotgun start); formats (stroke play, System 36, Stableford, match play, playoff).
 - Live score input: by phone, QR code or a tablet kiosk in the scoring area; score per hole, GIR/putts, penalties/OB; works offline, with paper cards as backup.
 - Checking and officiating: compare digital scores with paper cards, signature and score lock; best gross and net; nearest to pin and longest drive.
 - Display: live leaderboard, clubhouse TV, cut line; tournament logo, sponsor banners, white label; shareable link, hole-in-one alert.

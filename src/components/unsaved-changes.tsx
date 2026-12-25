@@ -19,6 +19,16 @@ const UnsavedChangesContext = createContext<UnsavedChanges>({
 
 export const useUnsavedChanges = () => use(UnsavedChangesContext);
 
+/** Asks before leaving the page while the form has unsaved changes. */
+export function useWarnUnsaved(isUnsaved: boolean) {
+  const { setUnsaved } = useUnsavedChanges();
+
+  useEffect(() => {
+    setUnsaved(isUnsaved);
+    return () => setUnsaved(false);
+  }, [isUnsaved, setUnsaved]);
+}
+
 export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
   const t = useTranslations("UnsavedChanges");
   const isUnsaved = useRef<boolean>(false);

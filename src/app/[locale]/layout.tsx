@@ -14,6 +14,7 @@ import { fontVars } from "@/lib/fonts/registry";
 import { PREFERENCE_DEFAULTS, type PreferenceValueMap } from "@/lib/preferences/preferences-config";
 import { ThemeBootScript } from "@/scripts/theme-boot";
 import { getAppearance } from "@/server/appearance";
+import { getCourseDetails } from "@/server/course";
 import { PreferencesStoreProvider } from "@/stores/preferences/preferences-provider";
 
 import "../globals.css";
@@ -35,7 +36,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const [locale, t, appearance] = await Promise.all([getLocale(), getTranslations("Metadata"), getAppearance()]);
+  const [locale, t, appearance, course] = await Promise.all([
+    getLocale(),
+    getTranslations("Metadata"),
+    getAppearance(),
+    getCourseDetails(),
+  ]);
   const preferences: PreferenceValueMap = { ...PREFERENCE_DEFAULTS, text_size: appearance.textSize };
   const { siteName, logoId, darkLogoId, allowPersonalDisplay } = appearance;
   const { data, style } = getHtmlAttributes(appearance);
@@ -61,6 +67,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <NextIntlClientProvider>
           <SiteSettingsProvider
             siteName={siteName}
+            courseName={course.name}
             logoUrl={logoId && getImageUrl(logoId)}
             darkLogoUrl={darkLogoId && getImageUrl(darkLogoId)}
             allowPersonalDisplay={allowPersonalDisplay}

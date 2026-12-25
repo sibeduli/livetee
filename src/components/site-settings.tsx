@@ -9,6 +9,7 @@ import { LandPlot } from "lucide-react";
 
 export interface SiteSettings {
   siteName: string;
+  courseName: string;
   logoUrl: string | null;
   darkLogoUrl: string | null;
   /** Whether people may choose their own display mode and text size. */
@@ -17,6 +18,7 @@ export interface SiteSettings {
 
 const SiteSettingsContext = createContext<SiteSettings>({
   siteName: "",
+  courseName: "",
   logoUrl: null,
   darkLogoUrl: null,
   allowPersonalDisplay: true,

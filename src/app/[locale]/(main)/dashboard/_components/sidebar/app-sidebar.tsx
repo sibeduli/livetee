@@ -26,7 +26,7 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 export function AppSidebar({ user, viewablePages, ...props }: AppSidebarProps) {
   const navigation = useNavigation(viewablePages);
   const { setOpenMobile } = useSidebar();
-  const { siteName } = useSiteSettings();
+  const { siteName, courseName } = useSiteSettings();
 
   return (
     <Sidebar {...props} collapsible="icon">
@@ -36,7 +36,10 @@ export function AppSidebar({ user, viewablePages, ...props }: AppSidebarProps) {
             <SidebarMenuButton asChild className="h-auto min-h-(--control-height) pr-14 md:pr-3">
               <Link prefetch={false} href="/dashboard" onClick={() => setOpenMobile(false)}>
                 <SiteLogo size="small" />
-                <span className="font-semibold whitespace-normal!">{siteName}</span>
+                <span className="wrap-anywhere whitespace-normal!">
+                  <span className="block font-semibold">{siteName}</span>
+                  {courseName && <span className="text-muted-foreground block text-sm">{courseName}</span>}
+                </span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

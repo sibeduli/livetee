@@ -19,7 +19,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   const t = useTranslations("Login");
-  const { siteName } = useSiteSettings();
+  const { siteName, courseName } = useSiteSettings();
 
   return (
     <main className="flex flex-1">
@@ -30,6 +30,7 @@ export function AuthShell({
         <div className="space-y-2">
           <p className="text-4xl font-light">{t("welcome")}</p>
           <p className="text-xl">{siteName}</p>
+          {courseName && <p>{courseName}</p>}
         </div>
       </div>
       <div className="flex w-full flex-col p-4 lg:w-2/3">
@@ -43,6 +44,7 @@ export function AuthShell({
             <div className="mb-6 flex flex-col items-center gap-2 lg:hidden">
               <SiteLogo size="large" />
               <p className="font-semibold wrap-anywhere">{siteName}</p>
+              {courseName && <p className="text-muted-foreground wrap-anywhere">{courseName}</p>}
             </div>
             <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
             <p className="text-muted-foreground">{description}</p>

@@ -7,7 +7,9 @@
     "close": "Tutup",
     "cancel": "Batal",
     "refresh": "Muat ulang",
-    "loading": "Memuat..."
+    "loading": "Memuat...",
+    "unsaved": "Ada perubahan yang belum disimpan.",
+    "save": "Simpan"
   },
   "Navigation": {
     "main": "Menu utama",
@@ -21,7 +23,8 @@
     "account": "Akun Anda",
     "settings": "Pengaturan saya",
     "appearance": "Tampilan",
-    "breadcrumb": "Posisi Anda"
+    "breadcrumb": "Posisi Anda",
+    "course": "Lapangan"
   },
   "Search": {
     "button": "Cari",
@@ -195,7 +198,9 @@
     "colorInvalid": "Masukkan kode warna seperti #15803d.",
     "textTooLong": "Teks terlalu panjang.",
     "linkLabelRequired": "Masukkan teks tautan.",
-    "urlInvalid": "Masukkan alamat lengkap seperti https://contoh.com."
+    "urlInvalid": "Masukkan alamat lengkap seperti https://contoh.com.",
+    "courseNameRequired": "Masukkan nama lapangan golf.",
+    "teeNameRequired": "Masukkan nama tee."
   },
   "Table": {
     "all": "Semua",
@@ -285,8 +290,6 @@
     "resetTitle": "Reset tampilan?",
     "resetDescription": "Nama situs, logo, warna, dan semua pengaturan tampilan lain kembali seperti semula untuk semua orang.",
     "resetDone": "Tampilan sudah kembali seperti semula.",
-    "unsaved": "Ada perubahan yang belum disimpan.",
-    "save": "Simpan",
     "saved": "Tampilan baru sudah berlaku.",
     "presetTitle": "Gaya siap pakai",
     "presetDescription": "Pilih satu untuk memulai. Ukuran, jarak, dan kontras diatur otomatis.",
@@ -402,5 +405,40 @@
       "allowPersonalDisplay": "Pengguna boleh memilih tampilan sendiri",
       "allowPersonalDisplayHelp": "Jika dimatikan, semua orang melihat mode terang dan ukuran teks yang dipilih di sini."
     }
+  },
+  "Course": {
+    "title": "Lapangan",
+    "description": "Lapangan golf tempat semua turnamen dimainkan.",
+    "detailsTitle": "Tentang lapangan",
+    "detailsDescription": "Nama ini terlihat di menu dan di halaman masuk.",
+    "name": "Nama lapangan golf",
+    "nameHelp": "Misalnya nama yang tertulis di kartu skor.",
+    "timeZone": "Zona waktu",
+    "timeZoneHelp": "Digunakan untuk semua tanggal dan jam di situs ini.",
+    "timeZones": {
+      "wib": "WIB: Sumatra, Jawa, Kalimantan Barat dan Tengah",
+      "wita": "WITA: Bali, Nusa Tenggara, Sulawesi, Kalimantan Timur, Utara, dan Selatan",
+      "wit": "WIT: Maluku dan Papua"
+    },
+    "teesTitle": "Tee",
+    "teesDescription": "Tempat pukulan pertama, misalnya Hitam, Biru, Putih, dan Merah. Nanti setiap pemain dipasangkan dengan salah satu tee ini.",
+    "noTees": "Belum ada tee. Anda dapat menambahkannya nanti.",
+    "teeName": "Tee {number}",
+    "removeTee": "Hapus tee {number}",
+    "remove": "Hapus",
+    "addTee": "Tambah tee",
+    "holesTitle": "Par setiap hole",
+    "holesDescription": "Tekan angka par untuk setiap hole, sesuai kartu skor lapangan.",
+    "hole": "Hole {number}",
+    "par": "Par",
+    "out": "Out",
+    "in": "In",
+    "localRulesTitle": "Peraturan lokal",
+    "localRulesDescription": "Peraturan khusus lapangan ini, untuk dibaca pemain.",
+    "localRules": "Peraturan",
+    "saved": "Data lapangan sudah disimpan.",
+    "checkForm": "Ada data yang belum benar. Silakan periksa formulir.",
+    "failed": "Terjadi kesalahan. Silakan coba lagi.",
+    "totalPar": "Total par"
   }
 }

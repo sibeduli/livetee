@@ -38,6 +38,7 @@ export function Preview() {
   return (
     <SiteSettingsProvider
       siteName={message.settings.siteName}
+      courseName=""
       logoUrl={message.logoUrl}
       darkLogoUrl={message.darkLogoUrl}
       allowPersonalDisplay={message.settings.allowPersonalDisplay}

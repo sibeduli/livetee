@@ -266,6 +266,9 @@ html[data-contrast="high"].dark {
     font-size: 140%;
   }
 
+  html[data-font="geist"] body {
+    --font-sans: var(--font-geist);
+  }
   html[data-font="inter"] body {
     --font-sans: var(--font-inter);
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, RotateCcw } from "lucide-react";
@@ -11,11 +11,12 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { FormField } from "@/components/form-field";
 import { PageHeader } from "@/components/page-header";
+import { SaveBar } from "@/components/save-bar";
 import { SettingsCard } from "@/components/settings-card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
-import { useUnsavedChanges } from "@/components/unsaved-changes";
+import { useWarnUnsaved } from "@/components/unsaved-changes";
 import {
   type Appearance,
   appearanceSchema,
@@ -31,12 +32,10 @@ import { ColorField } from "./color-field";
 import { ImageField } from "./image-field";
 import { PresetField } from "./preset-field";
 import { PreviewFrame } from "./preview-frame";
-import { SaveBar } from "./save-bar";
 import { useImageDrafts } from "./use-image-drafts";
 
 export function AppearanceForm({ saved }: { saved: Appearance }) {
   const t = useTranslations("Appearance");
-  const { setUnsaved } = useUnsavedChanges();
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [openDialog, setOpenDialog] = useState<"preview" | "reset" | null>(null);
   const form = useForm<Appearance>({ resolver: zodResolver(appearanceSchema), defaultValues: saved, mode: "onChange" });
@@ -59,10 +58,7 @@ export function AppearanceForm({ saved }: { saved: Appearance }) {
     />
   );
 
-  useEffect(() => {
-    setUnsaved(isUnsaved);
-    return () => setUnsaved(false);
-  }, [isUnsaved, setUnsaved]);
+  useWarnUnsaved(isUnsaved);
 
   const finish = (result: Awaited<ReturnType<typeof saveAppearanceAction>>, message: string) => {
     if ("error" in result) {
