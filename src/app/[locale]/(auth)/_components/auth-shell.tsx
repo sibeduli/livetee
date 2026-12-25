@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { SiteLogo, useSiteBrand } from "@/components/site-brand";
+import { SiteLogo, useSiteSettings } from "@/components/site-settings";
 import { TextSizeSwitcher } from "@/components/text-size-switcher";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 
@@ -19,10 +19,10 @@ export function AuthShell({
   children: ReactNode;
 }) {
   const t = useTranslations("Login");
-  const { siteName } = useSiteBrand();
+  const { siteName } = useSiteSettings();
 
   return (
-    <main className="flex min-h-dvh">
+    <main className="flex flex-1">
       <div className="bg-primary text-primary-foreground hidden flex-col items-center justify-center gap-6 p-12 text-center lg:flex lg:w-1/3">
         <span className="bg-background text-foreground rounded-xl p-4">
           <SiteLogo size="large" />

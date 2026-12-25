@@ -6,6 +6,7 @@ import { Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { LocaleFlag } from "@/components/locale-flag";
+import { useSiteSettings } from "@/components/site-settings";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -43,6 +44,7 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
   const { themeMode, setThemeMode } = useThemeMode();
   const navigation = useNavigation(viewablePages);
   const router = useRouter();
+  const { allowPersonalDisplay } = useSiteSettings();
   const { guard } = useUnsavedChanges();
 
   React.useEffect(() => {
@@ -106,24 +108,28 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
-            <CommandGroup heading={tTheme("label")}>
-              {THEME_MODE_VALUES.map((mode) => {
-                const Icon = THEME_MODE_ICONS[mode];
-                return (
-                  <CommandItem
-                    key={mode}
-                    value={tTheme(mode)}
-                    keywords={[tTheme(`keywords.${mode}`)]}
-                    data-checked={mode === themeMode}
-                    onSelect={() => run(() => setThemeMode(mode))}
-                  >
-                    <Icon />
-                    {tTheme(mode)}
-                  </CommandItem>
-                );
-              })}
-            </CommandGroup>
-            <CommandSeparator />
+            {allowPersonalDisplay && (
+              <>
+                <CommandGroup heading={tTheme("label")}>
+                  {THEME_MODE_VALUES.map((mode) => {
+                    const Icon = THEME_MODE_ICONS[mode];
+                    return (
+                      <CommandItem
+                        key={mode}
+                        value={tTheme(mode)}
+                        keywords={[tTheme(`keywords.${mode}`)]}
+                        data-checked={mode === themeMode}
+                        onSelect={() => run(() => setThemeMode(mode))}
+                      >
+                        <Icon />
+                        {tTheme(mode)}
+                      </CommandItem>
+                    );
+                  })}
+                </CommandGroup>
+                <CommandSeparator />
+              </>
+            )}
             <CommandGroup heading={tLanguage("label")}>
               {routing.locales.map((locale) => (
                 <CommandItem

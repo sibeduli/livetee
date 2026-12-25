@@ -1,25 +1,31 @@
 import { CircleCheck, Clock, LayoutDashboard, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { SiteLogo, useSiteBrand } from "@/components/site-brand";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteLogo } from "@/components/site-settings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { Appearance } from "@/lib/appearance/settings";
 
-export function SamplePage() {
+export function SamplePage({ settings }: { settings: Appearance }) {
   const t = useTranslations("Preview");
-  const { siteName } = useSiteBrand();
 
   return (
     <div inert className="flex min-h-dvh flex-col">
       <header className="bg-sidebar text-sidebar-foreground flex flex-wrap items-center gap-3 border-b p-3 font-semibold">
         <SiteLogo size="small" />
-        <span className="min-w-0 wrap-anywhere">{siteName}</span>
+        <span className="min-w-0 wrap-anywhere">{settings.siteName}</span>
       </header>
-      <main className="flex flex-col gap-(--field-gap) p-4">
+      <main className="flex flex-1 flex-col gap-(--field-gap) p-4">
+        {settings.breadcrumbs && (
+          <p className="text-muted-foreground">
+            {t("menuActive")} › <span className="text-foreground">{t("menuOther")}</span>
+          </p>
+        )}
         <nav className="flex flex-wrap gap-2">
           <Button>
             <LayoutDashboard />
@@ -80,6 +86,7 @@ export function SamplePage() {
           </CardContent>
         </Card>
       </main>
+      <SiteFooter footerText={settings.footerText} footerLinks={settings.footerLinks.filter((link) => link.label)} />
     </div>
   );
 }

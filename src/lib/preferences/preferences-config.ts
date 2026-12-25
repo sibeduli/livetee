@@ -11,14 +11,7 @@
  * Others are flexible and can use any persistence.
  */
 
-import { fontKeys } from "@/lib/fonts/registry";
-
-import {
-  CONTENT_LAYOUT_VALUES,
-  NAVBAR_STYLE_VALUES,
-  SIDEBAR_COLLAPSIBLE_VALUES,
-  SIDEBAR_VARIANT_VALUES,
-} from "./layout";
+import { NAVBAR_STYLE_VALUES, SIDEBAR_VARIANT_VALUES } from "./layout";
 import { TEXT_SIZE_VALUES } from "./text-size";
 import { THEME_MODE_VALUES, THEME_PRESET_VALUES } from "./theme";
 
@@ -68,25 +61,11 @@ export const PREFERENCE_REGISTRY = {
     attribute: "data-theme-preset",
   }),
 
-  font: definePreference({
-    values: fontKeys,
-    defaultValue: "geist",
-    persistence: "client-cookie",
-    attribute: "data-font",
-  }),
-
   text_size: definePreference({
     values: TEXT_SIZE_VALUES,
     defaultValue: "100",
     persistence: "client-cookie",
     attribute: "data-text-size",
-  }),
-
-  content_layout: definePreference({
-    values: CONTENT_LAYOUT_VALUES,
-    defaultValue: "centered",
-    persistence: "client-cookie",
-    attribute: "data-content-layout",
   }),
 
   navbar_style: definePreference({
@@ -102,16 +81,12 @@ export const PREFERENCE_REGISTRY = {
     persistence: "client-cookie",
     attribute: "data-sidebar-variant",
   }),
-
-  sidebar_collapsible: defineSSRPreference({
-    values: SIDEBAR_COLLAPSIBLE_VALUES,
-    defaultValue: "icon",
-    persistence: "client-cookie",
-    attribute: "data-sidebar-collapsible",
-  }),
 } as const;
 
 export type PreferenceKey = keyof typeof PREFERENCE_REGISTRY;
+
+/** The only choices that people can make for themselves. The rest is decided for the whole site. */
+export const PERSONAL_KEYS: readonly PreferenceKey[] = ["theme_mode", "text_size"];
 
 export type PreferenceValueMap = {
   [K in PreferenceKey]: (typeof PREFERENCE_REGISTRY)[K]["values"][number];

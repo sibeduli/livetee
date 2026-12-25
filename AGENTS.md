@@ -4,7 +4,8 @@
 
 - Many users are older, so readability and simplicity come first.
 - The site admin is a non-technical client, not the developer. They must be able to adjust the look without touching code.
-- Current phase: the site backbone only. No golf features yet.
+- The site backbone (steps 0 to 6) is finished. Current phase: planning the golf features. Build only the part the owner has approved.
+- Going online (the VPS part of step 8) comes later and is handled by a separate agent.
 
 These rules are the owner's. They win over any template convention.
 
@@ -35,7 +36,7 @@ Checks: `npm run check:messages`, `npm run check`, `npm run typecheck`, `npm run
 4. Personal settings (build after step 5, owner's order: Users, then Roles, then Personal settings)
 5. Users and Roles pages, including the forced password change (reuse the template's tables, kept in git at commit `8d7b52e`)
 6. Tampilan page
-7. Cadangan data page
+7. Cadangan data page (moved: build it last, after the golf features)
 8. Final check: mobile, both languages, permissions, all presets, backup then restore, production build, deploy to the VPS
 
 ## Stack
@@ -143,7 +144,8 @@ Technical:
 - Check admin permission on the server when saving. Validate uploaded file type and size. Do not accept SVG uploads.
 
 How it works in the code:
-- Built in two parts. Part 1 (done): presets, site name, logo, main color, live preview, save bar, reset. Part 2: everything under "Pengaturan lanjutan".
+- A custom main color gets its dark mode version automatically (same hue, brighter), or the admin chooses one. This is an owner request on top of the list above.
+- People can only override `theme_mode` and `text_size` (`PERSONAL_KEYS`), and only while "allowPersonalDisplay" is on.
 - Settings, defaults and presets are in `src/lib/appearance/settings.ts`. `html-attributes.ts` turns them into attributes and variables on `<html>`, and `globals.css` defines what those do.
 - Use `--control-height`, `--cell-padding`, `--field-gap` and `--card-padding` instead of fixed heights, so the spacing setting works everywhere.
 - The live preview is a frame showing `/appearance-preview`, so unsaved settings never touch the real page.
@@ -151,6 +153,8 @@ How it works in the code:
 - Test every visual change in light and dark mode, on desktop and at 360px, with the "Mudah Dibaca" preset too.
 
 ## Data backup page "Cadangan data" (admin only)
+
+Owner decision (wins over the list below): build this page last, after the golf features. The file holds golf data (tournaments, players, scores), not appearance or preference settings. Confirm the exact contents with the owner before building.
 
 - "Unduh cadangan" downloads one JSON file with all app data (small images such as logos embedded): appearance settings, uploaded images, roles, page permissions, users' names, emails and roles. It has a format version and creation date.
 - Never include passwords, sessions, tokens or secrets. Warn that the file holds personal data and must be kept private.
@@ -177,6 +181,13 @@ How it works in the code:
 - Ctrl/Cmd+K opens the command menu: pages the user can access, light/dark mode, language. Add a visible search button for mobile.
 - Keyboard accessible, and respects reduced motion.
 - Reference screenshots, if the owner attaches any, show the settings page of a past project. Use them only for the idea; do not copy the branding or add options that are not in this file.
+
+## Product goal (from the owner's mind map)
+
+- Before the event: course setup (par, stroke index, distance, tee, local rules); players and pairing (handicap, division/category, tee time, shotgun start); formats (stroke play, System 36, Stableford, match play, playoff).
+- Live score input: by phone, QR code or a tablet kiosk in the scoring area; score per hole, GIR/putts, penalties/OB; works offline, with paper cards as backup.
+- Checking and officiating: compare digital scores with paper cards, signature and score lock; best gross and net; nearest to pin and longest drive.
+- Display: live leaderboard, clubhouse TV, cut line; tournament logo, sponsor banners, white label; shareable link, hole-in-one alert.
 
 ## Later phases (context only, do not build now)
 

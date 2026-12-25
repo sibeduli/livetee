@@ -4,7 +4,13 @@ import { connection } from "next/server";
 
 import { eq } from "drizzle-orm";
 
-import { type Appearance, DEFAULT_APPEARANCE, parseAppearance } from "@/lib/appearance/settings";
+import {
+  type Appearance,
+  DEFAULT_APPEARANCE,
+  IMAGE_KEYS,
+  type ImageKey,
+  parseAppearance,
+} from "@/lib/appearance/settings";
 
 import { type Transaction, writeTransaction } from "./accounts";
 import { db } from "./db";
@@ -32,18 +38,24 @@ export function getImage(id: string) {
   return db.select().from(image).where(eq(image.id, id)).get();
 }
 
-/** The logo is replaced by a new upload, kept, or removed when the settings have no logo. */
-export function saveAppearance(settings: Appearance, newLogo?: UploadedImage) {
+/** Each image is replaced by a new upload, kept, or removed when the settings no longer have it. */
+export function saveAppearance(settings: Appearance, uploads: Partial<Record<ImageKey, UploadedImage>> = {}) {
   return writeTransaction((tx) => {
     const previous = readAppearance(tx);
-    const logoId = newLogo ? randomUUID() : settings.logoId && previous.logoId;
-    if (newLogo && logoId)
-      tx.insert(image)
-        .values({ id: logoId, ...newLogo })
-        .run();
-    if (previous.logoId && previous.logoId !== logoId) tx.delete(image).where(eq(image.id, previous.logoId)).run();
+    const value = { ...settings };
 
-    const value = { ...settings, logoId };
+    for (const key of IMAGE_KEYS) {
+      const upload = uploads[key];
+      const previousId = previous[key];
+      const id = upload ? randomUUID() : settings[key] && previousId;
+      if (upload && id)
+        tx.insert(image)
+          .values({ id, ...upload })
+          .run();
+      if (previousId && previousId !== id) tx.delete(image).where(eq(image.id, previousId)).run();
+      value[key] = id;
+    }
+
     tx.insert(siteSetting)
       .values({ key: KEY, value })
       .onConflictDoUpdate({ target: siteSetting.key, set: { value } })

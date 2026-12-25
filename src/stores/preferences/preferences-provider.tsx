@@ -7,6 +7,7 @@ import { type StoreApi, useStore } from "zustand";
 import { getClientCookie } from "@/lib/cookie.client";
 import { applyPreference } from "@/lib/preferences/preference-runtime";
 import {
+  PERSONAL_KEYS,
   PREFERENCE_DEFAULTS,
   PREFERENCE_KEYS,
   PREFERENCE_REGISTRY,
@@ -41,24 +42,28 @@ function readDomPreferences(): PreferenceValueMap {
 export function PreferencesStoreProvider({
   children,
   initialValues,
+  allowPersonalDisplay,
 }: {
   children: React.ReactNode;
   initialValues: PreferenceValueMap;
+  allowPersonalDisplay: boolean;
 }) {
   const [store] = useState<StoreApi<PreferencesState>>(() => createPreferencesStore(initialValues));
 
   // The boot script only runs on a full page load. React rebuilds <html> on a language switch or a missing page,
   // so saved preferences are applied again before the browser paints.
   useLayoutEffect(() => {
-    for (const key of PREFERENCE_KEYS)
-      applyPreference(key, parsePreference(key, getClientCookie(key) ?? initialValues[key]));
+    for (const key of PREFERENCE_KEYS) {
+      const saved = allowPersonalDisplay && PERSONAL_KEYS.includes(key) ? getClientCookie(key) : undefined;
+      applyPreference(key, parsePreference(key, saved ?? initialValues[key]));
+    }
 
     store.setState({
       values: readDomPreferences(),
       resolvedThemeMode: document.documentElement.classList.contains("dark") ? "dark" : "light",
       isSynced: true,
     });
-  }, [store, initialValues]);
+  }, [store, initialValues, allowPersonalDisplay]);
 
   useEffect(() => {
     let unsubscribeMedia: (() => void) | undefined;

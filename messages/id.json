@@ -20,7 +20,8 @@
     "menuDescription": "Pilih halaman yang ingin dibuka.",
     "account": "Akun Anda",
     "settings": "Pengaturan saya",
-    "appearance": "Tampilan"
+    "appearance": "Tampilan",
+    "breadcrumb": "Posisi Anda"
   },
   "Search": {
     "button": "Cari",
@@ -191,7 +192,10 @@
     "roleNameRequired": "Masukkan nama peran.",
     "currentPasswordRequired": "Masukkan kata sandi Anda saat ini.",
     "siteNameRequired": "Masukkan nama situs.",
-    "colorInvalid": "Masukkan kode warna seperti #15803d."
+    "colorInvalid": "Masukkan kode warna seperti #15803d.",
+    "textTooLong": "Teks terlalu panjang.",
+    "linkLabelRequired": "Masukkan teks tautan.",
+    "urlInvalid": "Masukkan alamat lengkap seperti https://contoh.com."
   },
   "Table": {
     "all": "Semua",
@@ -305,9 +309,6 @@
     "siteName": "Nama situs",
     "siteNameHelp": "Gunakan nama singkat agar muat di ponsel.",
     "logo": "Logo",
-    "logoChoose": "Pilih logo",
-    "logoReplace": "Ganti logo",
-    "logoRemove": "Hapus logo",
     "logoHelp": "PNG, JPG, atau WebP, maksimal 500 KB. Latar transparan terlihat paling bagus.",
     "colorTitle": "Warna utama",
     "colorDescription": "Digunakan untuk tombol dan bagian penting.",
@@ -324,11 +325,82 @@
       "black": "Hitam"
     },
     "customColor": "Kode warna sendiri",
-    "customColorHelp": "Contoh: #15803d. Dalam mode gelap, warna dibuat lebih terang jika perlu.",
+    "customColorHelp": "Contoh: #15803d.",
     "colorWarning": "Warna ini sulit dibaca di latar putih. Pilih warna yang lebih gelap.",
     "errors": {
       "imageInvalid": "Gunakan gambar PNG, JPG, atau WebP maksimal 500 KB.",
       "failed": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "imageChoose": "Pilih gambar",
+    "imageReplace": "Ganti gambar",
+    "imageRemove": "Hapus gambar",
+    "darkColor": "Warna di mode gelap",
+    "darkColorHelp": "Warna Anda mungkin perlu versi yang lebih terang di latar gelap.",
+    "darkColorOptions": {
+      "automatic": "Otomatis",
+      "own": "Pilih sendiri"
+    },
+    "darkColorCode": "Kode warna untuk mode gelap",
+    "darkColorCodeHelp": "Warna yang lebih terang lebih mudah dibaca di latar gelap.",
+    "darkColorWarning": "Warna ini sulit dibaca di latar gelap. Pilih warna yang lebih terang.",
+    "advanced": {
+      "title": "Pengaturan lanjutan",
+      "brandTitle": "Merek",
+      "brandDescription": "Gambar, huruf, dan bentuk.",
+      "darkLogo": "Logo untuk mode gelap",
+      "darkLogoHelp": "Opsional. Gunakan logo berwarna terang jika logo biasa sulit terlihat di mode gelap.",
+      "favicon": "Ikon tab browser",
+      "faviconHelp": "Gambar kecil berbentuk persegi, paling baik 192 x 192 piksel.",
+      "font": "Jenis huruf",
+      "fontHelp": "Gaya semua huruf di situs.",
+      "corners": "Sudut",
+      "cornersHelp": "Bentuk tombol, kotak, dan isian.",
+      "cornerOptions": {
+        "square": "Siku",
+        "default": "Sedikit membulat",
+        "round": "Sangat membulat"
+      },
+      "layoutTitle": "Tata letak",
+      "layoutDescription": "Susunan halaman.",
+      "collapsibleSidebar": "Menu dapat diperkecil",
+      "collapsibleSidebarHelp": "Di komputer, menu dapat diperkecil menjadi ikon saja.",
+      "contentWidth": "Lebar halaman",
+      "contentWidthHelp": "Hanya terlihat bedanya di layar lebar.",
+      "contentWidthOptions": {
+        "centered": "Di tengah",
+        "full-width": "Lebar penuh"
+      },
+      "breadcrumbs": "Tampilkan jalur halaman",
+      "breadcrumbsHelp": "Menunjukkan posisi Anda di atas halaman, dengan tautan kembali ke dasbor.",
+      "footerText": "Teks di bagian bawah",
+      "footerTextHelp": "Contoh: nama organisasi Anda. Kosongkan untuk menyembunyikannya.",
+      "footerLinks": "Tautan di bagian bawah",
+      "footerLinksHelp": "Maksimal {max} tautan, misalnya ke situs web Anda.",
+      "linkLabel": "Teks tautan {number}",
+      "linkUrl": "Alamat tautan {number}",
+      "linkRemove": "Hapus tautan {number}",
+      "linkAdd": "Tambah tautan",
+      "readabilityTitle": "Kemudahan membaca",
+      "readabilityDescription": "Mengubah bagian ini dapat melepas gaya siap pakai di atas.",
+      "textSizeHelp": "Ukuran untuk semua orang yang belum memilih sendiri.",
+      "density": "Jarak",
+      "densityHelp": "Jarak di menu, formulir, dan tabel.",
+      "densityOptions": {
+        "compact": "Rapat",
+        "default": "Normal",
+        "spacious": "Lega"
+      },
+      "animation": "Gerakan",
+      "animationHelp": "Gerakan yang sedikit lebih nyaman di mata.",
+      "animationOptions": {
+        "normal": "Normal",
+        "reduced": "Sedikit",
+        "off": "Tanpa gerakan"
+      },
+      "highContrast": "Kontras kuat",
+      "highContrastHelp": "Teks lebih gelap dan garis lebih jelas.",
+      "allowPersonalDisplay": "Pengguna boleh memilih tampilan sendiri",
+      "allowPersonalDisplayHelp": "Jika dimatikan, semua orang melihat mode terang dan ukuran teks yang dipilih di sini."
     }
   }
 }

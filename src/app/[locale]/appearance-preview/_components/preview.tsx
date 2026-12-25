@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 
-import { SiteBrandProvider } from "@/components/site-brand";
+import { SiteSettingsProvider } from "@/components/site-settings";
 import { getHtmlAttributes } from "@/lib/appearance/html-attributes";
 import { PREVIEW_READY, type PreviewMessage } from "@/lib/appearance/preview-message";
 
@@ -36,8 +36,13 @@ export function Preview() {
   if (!message) return null;
 
   return (
-    <SiteBrandProvider siteName={message.settings.siteName} logoUrl={message.logoUrl}>
-      <SamplePage />
-    </SiteBrandProvider>
+    <SiteSettingsProvider
+      siteName={message.settings.siteName}
+      logoUrl={message.logoUrl}
+      darkLogoUrl={message.darkLogoUrl}
+      allowPersonalDisplay={message.settings.allowPersonalDisplay}
+    >
+      <SamplePage settings={message.settings} />
+    </SiteSettingsProvider>
   );
 }

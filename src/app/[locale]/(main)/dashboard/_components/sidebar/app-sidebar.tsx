@@ -1,8 +1,6 @@
 "use client";
 
-import { useShallow } from "zustand/react/shallow";
-
-import { SiteLogo, useSiteBrand } from "@/components/site-brand";
+import { SiteLogo, useSiteSettings } from "@/components/site-settings";
 import {
   Sidebar,
   SidebarContent,
@@ -16,7 +14,6 @@ import {
 import type { PageId } from "@/config/navigation";
 import { useNavigation } from "@/hooks/use-navigation";
 import { Link } from "@/i18n/navigation";
-import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
@@ -29,20 +26,10 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 export function AppSidebar({ user, viewablePages, ...props }: AppSidebarProps) {
   const navigation = useNavigation(viewablePages);
   const { setOpenMobile } = useSidebar();
-  const { siteName } = useSiteBrand();
-  const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
-    useShallow((s) => ({
-      sidebarVariant: s.values.sidebar_variant,
-      sidebarCollapsible: s.values.sidebar_collapsible,
-      isSynced: s.isSynced,
-    })),
-  );
-
-  const variant = isSynced ? sidebarVariant : props.variant;
-  const collapsible = isSynced ? sidebarCollapsible : props.collapsible;
+  const { siteName } = useSiteSettings();
 
   return (
-    <Sidebar {...props} variant={variant} collapsible={collapsible}>
+    <Sidebar {...props} collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>

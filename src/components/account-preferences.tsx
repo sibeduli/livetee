@@ -2,6 +2,7 @@
 
 import { createContext, type ReactNode, use, useLayoutEffect } from "react";
 
+import { useSiteSettings } from "@/components/site-settings";
 import type { AccountPreferences } from "@/server/preferences";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
@@ -13,8 +14,9 @@ export const useIsSignedIn = () => use(SignedInContext);
 export function AccountPreferencesProvider({ saved, children }: { saved?: AccountPreferences; children: ReactNode }) {
   const setPreference = usePreferencesStore((state) => state.setPreference);
   const isSynced = usePreferencesStore((state) => state.isSynced);
-  const themeMode = saved?.themeMode;
-  const textSize = saved?.textSize;
+  const { allowPersonalDisplay } = useSiteSettings();
+  const themeMode = allowPersonalDisplay && saved?.themeMode;
+  const textSize = allowPersonalDisplay && saved?.textSize;
 
   useLayoutEffect(() => {
     if (!isSynced) return;

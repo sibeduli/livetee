@@ -12,7 +12,13 @@ import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 const MODES = ["light", "dark"] as const;
 
-export function PreviewFrame({ settings, logoUrl }: { settings: Appearance; logoUrl: string | null }) {
+interface PreviewFrameProps {
+  settings: Appearance;
+  logoUrl: string | null;
+  darkLogoUrl: string | null;
+}
+
+export function PreviewFrame({ settings, logoUrl, darkLogoUrl }: PreviewFrameProps) {
   const t = useTranslations("Appearance");
   const tTheme = useTranslations("Theme");
   const locale = useLocale();
@@ -22,7 +28,7 @@ export function PreviewFrame({ settings, logoUrl }: { settings: Appearance; logo
   const mode = chosenMode ?? currentMode;
 
   useEffect(() => {
-    const message: PreviewMessage = { type: "appearance-preview", settings, logoUrl, mode };
+    const message: PreviewMessage = { type: "appearance-preview", settings, logoUrl, darkLogoUrl, mode };
     const send = () => frame.current?.contentWindow?.postMessage(message, window.location.origin);
     const onReady = (event: MessageEvent) => {
       if (event.source === frame.current?.contentWindow && event.data === PREVIEW_READY) send();
@@ -31,7 +37,7 @@ export function PreviewFrame({ settings, logoUrl }: { settings: Appearance; logo
     send();
     window.addEventListener("message", onReady);
     return () => window.removeEventListener("message", onReady);
-  }, [settings, logoUrl, mode]);
+  }, [settings, logoUrl, darkLogoUrl, mode]);
 
   return (
     <div className="flex h-full flex-col gap-3">

@@ -1,4 +1,3 @@
-import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type Control, useController } from "react-hook-form";
 
@@ -6,7 +5,10 @@ import { FormField } from "@/components/form-field";
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { isReadableOnLight } from "@/lib/appearance/color";
-import { type Appearance, appearanceSchema, PRIMARY_COLORS } from "@/lib/appearance/settings";
+import { type Appearance, isColor, PRIMARY_COLORS } from "@/lib/appearance/settings";
+
+import { ColorWarning } from "./color-warning";
+import { DarkColorField } from "./dark-color-field";
 
 const COLOR_NAMES = Object.keys(PRIMARY_COLORS) as (keyof typeof PRIMARY_COLORS)[];
 
@@ -14,7 +16,8 @@ export function ColorField({ control }: { control: Control<Appearance> }) {
   const t = useTranslations("Appearance");
   const { field } = useController({ control, name: "primaryColor" });
   const color = field.value.toLowerCase();
-  const isValid = appearanceSchema.shape.primaryColor.safeParse(color).success;
+  const { field: darkField } = useController({ control, name: "primaryColorDark" });
+  const isNamedColor = Object.values<string>(PRIMARY_COLORS).includes(color);
 
   return (
     <FieldGroup>
@@ -24,7 +27,10 @@ export function ColorField({ control }: { control: Control<Appearance> }) {
         <RadioGroup
           aria-label={t("color")}
           value={color}
-          onValueChange={field.onChange}
+          onValueChange={(value) => {
+            field.onChange(value);
+            darkField.onChange(null);
+          }}
           className="grid-cols-1 @sm:grid-cols-2 @2xl:grid-cols-4"
         >
           {COLOR_NAMES.map((name) => (
@@ -51,12 +57,8 @@ export function ColorField({ control }: { control: Control<Appearance> }) {
         autoCapitalize="none"
         spellCheck={false}
       />
-      {isValid && !isReadableOnLight(color) && (
-        <p role="status" className="text-warning flex items-start gap-2">
-          <TriangleAlert aria-hidden className="mt-0.5 size-5 shrink-0" />
-          {t("colorWarning")}
-        </p>
-      )}
+      {isColor(color) && !isReadableOnLight(color) && <ColorWarning>{t("colorWarning")}</ColorWarning>}
+      {(!isNamedColor || darkField.value !== null) && <DarkColorField control={control} lightColor={color} />}
     </FieldGroup>
   );
 }

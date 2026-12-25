@@ -8,5 +8,6 @@ export interface PreviewMessage {
   type: "appearance-preview";
   settings: Appearance;
   logoUrl: string | null;
+  darkLogoUrl: string | null;
   mode: ResolvedThemeMode;
 }

@@ -4,12 +4,16 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { OptionMenu } from "@/components/option-menu";
+import { useSiteSettings } from "@/components/site-settings";
 import { THEME_MODE_ICONS, useThemeMode } from "@/hooks/use-theme-mode";
 import { THEME_MODE_VALUES } from "@/lib/preferences/theme";
 
 export function ThemeSwitcher() {
+  const { allowPersonalDisplay } = useSiteSettings();
   const t = useTranslations("Theme");
   const { themeMode, setThemeMode } = useThemeMode();
+
+  if (!allowPersonalDisplay) return null;
 
   return (
     <OptionMenu

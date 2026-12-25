@@ -6,16 +6,18 @@
  * preventing layout or theme flicker and keeping RootLayout fully static.
  */
 import { InlineScript } from "@/components/inline-script";
-import { PREFERENCE_REGISTRY } from "@/lib/preferences/preferences-config";
+import { PERSONAL_KEYS, PREFERENCE_REGISTRY } from "@/lib/preferences/preferences-config";
 
 export function ThemeBootScript() {
   const registry = JSON.stringify(PREFERENCE_REGISTRY);
+  const personalKeys = JSON.stringify(PERSONAL_KEYS);
 
   const code = `
     (function () {
       try {
         var root = document.documentElement;
         var REGISTRY = ${registry};
+        var PERSONAL = root.getAttribute("data-personal-display") === "off" ? [] : ${personalKeys};
 
         function readCookie(name) {
           var match = document.cookie.split("; ").find(function(c) {
@@ -40,7 +42,7 @@ export function ThemeBootScript() {
             value = readLocal(key);
           }
 
-          if (!value && (mode === "client-cookie" || mode === "server-cookie")) {
+          if (!value && PERSONAL.indexOf(key) >= 0 && (mode === "client-cookie" || mode === "server-cookie")) {
             value = readCookie(key);
           }
 

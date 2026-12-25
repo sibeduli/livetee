@@ -20,7 +20,8 @@
     "menuDescription": "Choose a page to open.",
     "account": "Your account",
     "settings": "My settings",
-    "appearance": "Appearance"
+    "appearance": "Appearance",
+    "breadcrumb": "You are here"
   },
   "Search": {
     "button": "Search",
@@ -191,7 +192,10 @@
     "roleNameRequired": "Enter a name for the role.",
     "currentPasswordRequired": "Enter your current password.",
     "siteNameRequired": "Enter the name of the site.",
-    "colorInvalid": "Enter a color code like #15803d."
+    "colorInvalid": "Enter a color code like #15803d.",
+    "textTooLong": "This text is too long.",
+    "linkLabelRequired": "Enter the text of the link.",
+    "urlInvalid": "Enter a full address like https://example.com."
   },
   "Table": {
     "all": "All",
@@ -305,9 +309,6 @@
     "siteName": "Site name",
     "siteNameHelp": "Keep it short, so it fits on phones.",
     "logo": "Logo",
-    "logoChoose": "Choose logo",
-    "logoReplace": "Replace logo",
-    "logoRemove": "Remove logo",
     "logoHelp": "PNG, JPG or WebP, up to 500 KB. A transparent background looks best.",
     "colorTitle": "Main color",
     "colorDescription": "Used for buttons and important parts.",
@@ -324,11 +325,82 @@
       "black": "Black"
     },
     "customColor": "Your own color code",
-    "customColorHelp": "For example #15803d. In dark mode the color is made lighter if needed.",
+    "customColorHelp": "For example #15803d.",
     "colorWarning": "This color is hard to read on a white background. Choose a darker one.",
     "errors": {
       "imageInvalid": "Use a PNG, JPG or WebP picture of up to 500 KB.",
       "failed": "Something went wrong. Please try again."
+    },
+    "imageChoose": "Choose picture",
+    "imageReplace": "Replace picture",
+    "imageRemove": "Remove picture",
+    "darkColor": "Color in dark mode",
+    "darkColorHelp": "Your color may need a lighter version on a dark background.",
+    "darkColorOptions": {
+      "automatic": "Automatic",
+      "own": "Choose my own"
+    },
+    "darkColorCode": "Color code for dark mode",
+    "darkColorCodeHelp": "Lighter colors are easier to read on a dark background.",
+    "darkColorWarning": "This color is hard to read on a dark background. Choose a lighter one.",
+    "advanced": {
+      "title": "Advanced settings",
+      "brandTitle": "Brand",
+      "brandDescription": "Pictures, letters and shapes.",
+      "darkLogo": "Logo for dark mode",
+      "darkLogoHelp": "Optional. Use a light logo here if your normal logo is hard to see in the dark.",
+      "favicon": "Browser tab icon",
+      "faviconHelp": "A small square picture, best at 192 by 192 pixels.",
+      "font": "Font",
+      "fontHelp": "The style of all letters on the site.",
+      "corners": "Corners",
+      "cornersHelp": "The shape of buttons, boxes and fields.",
+      "cornerOptions": {
+        "square": "Square",
+        "default": "Slightly rounded",
+        "round": "Very rounded"
+      },
+      "layoutTitle": "Layout",
+      "layoutDescription": "How pages are arranged.",
+      "collapsibleSidebar": "Menu can be made narrow",
+      "collapsibleSidebarHelp": "On computers, people can shrink the menu to icons only.",
+      "contentWidth": "Page width",
+      "contentWidthHelp": "Only makes a difference on wide screens.",
+      "contentWidthOptions": {
+        "centered": "Centered",
+        "full-width": "Full width"
+      },
+      "breadcrumbs": "Show the page path",
+      "breadcrumbsHelp": "Shows where you are above the page, with a link back to the dashboard.",
+      "footerText": "Text at the bottom",
+      "footerTextHelp": "For example the name of your organization. Leave empty to hide it.",
+      "footerLinks": "Links at the bottom",
+      "footerLinksHelp": "Up to {max} links, for example to your website.",
+      "linkLabel": "Text of link {number}",
+      "linkUrl": "Address of link {number}",
+      "linkRemove": "Remove link {number}",
+      "linkAdd": "Add link",
+      "readabilityTitle": "Readability",
+      "readabilityDescription": "Changing these may turn off the ready-made style above.",
+      "textSizeHelp": "The size for everyone who has not chosen their own.",
+      "density": "Spacing",
+      "densityHelp": "The space in menus, forms and tables.",
+      "densityOptions": {
+        "compact": "Compact",
+        "default": "Normal",
+        "spacious": "Spacious"
+      },
+      "animation": "Movement",
+      "animationHelp": "Less movement is calmer for the eyes.",
+      "animationOptions": {
+        "normal": "Normal",
+        "reduced": "Less",
+        "off": "None"
+      },
+      "highContrast": "Strong contrast",
+      "highContrastHelp": "Darker text and clearer lines.",
+      "allowPersonalDisplay": "People may choose their own display",
+      "allowPersonalDisplayHelp": "When off, everyone sees light mode and the text size chosen here."
     }
   }
 }

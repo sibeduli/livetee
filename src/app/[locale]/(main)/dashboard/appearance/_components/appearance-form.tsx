@@ -16,35 +16,46 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
 import { useUnsavedChanges } from "@/components/unsaved-changes";
-import { type Appearance, appearanceSchema, findPreset, getImageUrl, PRESETS } from "@/lib/appearance/settings";
+import {
+  type Appearance,
+  appearanceSchema,
+  findPreset,
+  type ImageKey,
+  isColor,
+  PRESETS,
+} from "@/lib/appearance/settings";
 
 import { resetAppearanceAction, saveAppearanceAction } from "../actions";
+import { AdvancedSettings } from "./advanced-settings";
 import { ColorField } from "./color-field";
-import { LogoField } from "./logo-field";
+import { ImageField } from "./image-field";
 import { PresetField } from "./preset-field";
 import { PreviewFrame } from "./preview-frame";
 import { SaveBar } from "./save-bar";
-import { useLogoDraft } from "./use-logo-draft";
+import { useImageDrafts } from "./use-image-drafts";
 
 export function AppearanceForm({ saved }: { saved: Appearance }) {
   const t = useTranslations("Appearance");
   const { setUnsaved } = useUnsavedChanges();
-  const { draft, selectLogo, clearLogo } = useLogoDraft();
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [openDialog, setOpenDialog] = useState<"preview" | "reset" | null>(null);
   const form = useForm<Appearance>({ resolver: zodResolver(appearanceSchema), defaultValues: saved, mode: "onChange" });
   const { isDirty, isSubmitting } = form.formState;
-  const values = { ...saved, ...useWatch({ control: form.control }) };
-  const isUnsaved = isDirty || draft !== null;
-  const logoUrl = draft?.url ?? (values.logoId && getImageUrl(values.logoId));
+  const values = useWatch({ control: form.control, compute: (current: Appearance) => current });
+  const images = useImageDrafts(values);
+  const isUnsaved = isDirty || images.hasDrafts;
 
-  // The preview keeps the last valid color while a new one is being typed.
-  const [validColor, setValidColor] = useState(saved.primaryColor);
-  const isColorValid = appearanceSchema.shape.primaryColor.safeParse(values.primaryColor).success;
-  if (isColorValid && values.primaryColor !== validColor) setValidColor(values.primaryColor);
+  // The preview keeps the last valid colors while a new one is being typed.
+  const [validColors, setValidColors] = useState({ light: saved.primaryColor, dark: saved.primaryColorDark });
+  const light = isColor(values.primaryColor) ? values.primaryColor : validColors.light;
+  const dark =
+    values.primaryColorDark === null || isColor(values.primaryColorDark) ? values.primaryColorDark : validColors.dark;
+  if (light !== validColors.light || dark !== validColors.dark) setValidColors({ light, dark });
   const preview = (
     <PreviewFrame
-      settings={{ ...values, primaryColor: isColorValid ? values.primaryColor : validColor }}
-      logoUrl={logoUrl}
+      settings={{ ...values, primaryColor: light, primaryColorDark: dark }}
+      logoUrl={images.getUrl("logoId")}
+      darkLogoUrl={images.getUrl("darkLogoId")}
     />
   );
 
@@ -59,15 +70,20 @@ export function AppearanceForm({ saved }: { saved: Appearance }) {
       return;
     }
     form.reset(result.settings);
-    clearLogo();
+    images.clearDrafts();
     toast.success(message);
   };
 
-  const onSubmit = form.handleSubmit(async (settings) => {
-    const files = new FormData();
-    if (draft) files.set("logo", draft.file);
-    finish(await saveAppearanceAction(settings, files).catch(() => ({ error: "failed" as const })), t("saved"));
-  });
+  const onSubmit = form.handleSubmit(
+    async (settings) => {
+      const result = await saveAppearanceAction(settings, images.toFormData()).catch(() => ({
+        error: "failed" as const,
+      }));
+      finish(result, t("saved"));
+    },
+    // Open the section, so a mistake inside it is never hidden.
+    () => setIsAdvancedOpen(true),
+  );
 
   const onReset = async () => {
     finish(await resetAppearanceAction().catch(() => ({ error: "failed" as const })), t("resetDone"));
@@ -76,6 +92,20 @@ export function AppearanceForm({ saved }: { saved: Appearance }) {
 
   const setField = <Key extends keyof Appearance>(key: Key, value: Appearance[Key]) =>
     form.setValue(key as never, value as never, { shouldDirty: true, shouldValidate: true });
+
+  const imageField = (key: ImageKey, label: string, description: string) => (
+    <ImageField
+      id={key}
+      label={label}
+      description={description}
+      url={images.getUrl(key)}
+      onSelect={(file) => images.selectImage(key, file)}
+      onRemove={() => {
+        images.removeDraft(key);
+        setField(key, null);
+      }}
+    />
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -112,25 +142,25 @@ export function AppearanceForm({ saved }: { saved: Appearance }) {
                 label={t("siteName")}
                 description={t("siteNameHelp")}
               />
-              <LogoField
-                url={logoUrl}
-                onSelect={selectLogo}
-                onRemove={() => {
-                  clearLogo();
-                  setField("logoId", null);
-                }}
-              />
+              {imageField("logoId", t("logo"), t("logoHelp"))}
             </FieldGroup>
           </SettingsCard>
           <SettingsCard title={t("colorTitle")} description={t("colorDescription")}>
             <ColorField control={form.control} />
           </SettingsCard>
+          <AdvancedSettings
+            control={form.control}
+            isOpen={isAdvancedOpen}
+            onOpenChange={setIsAdvancedOpen}
+            darkLogoField={imageField("darkLogoId", t("advanced.darkLogo"), t("advanced.darkLogoHelp"))}
+            faviconField={imageField("faviconId", t("advanced.favicon"), t("advanced.faviconHelp"))}
+          />
           {isUnsaved && (
             <SaveBar
               pending={isSubmitting}
               onCancel={() => {
                 form.reset();
-                clearLogo();
+                images.clearDrafts();
               }}
             />
           )}
