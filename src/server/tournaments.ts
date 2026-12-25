@@ -5,7 +5,8 @@ import type { TournamentValues } from "@/lib/tournament/schema";
 
 import { type Transaction, writeTransaction } from "./accounts";
 import { db } from "./db";
-import { division, hole, player, round, tournament, tournamentHole } from "./db/schema";
+import { division, hole, player, round, score, tournament, tournamentHole } from "./db/schema";
+import type { SaveError } from "./scores";
 import { randomUUID } from "node:crypto";
 
 const DEFAULT_PAR = 4;
@@ -89,16 +90,37 @@ function copyCourse(tx: Transaction, tournamentId: string) {
     .run();
 }
 
+/** Entered scores must stay reachable, so their round, the way of playing and the running status are kept. */
+function wouldLoseScores(
+  tx: Transaction,
+  id: string,
+  rounds: TournamentValues["rounds"],
+  { playType, status }: Pick<TournamentValues, "playType" | "status">,
+) {
+  const scoredRounds = tx
+    .selectDistinct({ id: score.roundId })
+    .from(score)
+    .innerJoin(round, eq(round.id, score.roundId))
+    .where(eq(round.tournamentId, id))
+    .all();
+  if (scoredRounds.length === 0) return false;
+
+  const saved = tx.select().from(tournament).where(eq(tournament.id, id)).get();
+  const isRoundRemoved = scoredRounds.some((scored) => !rounds.some((item) => item.id === scored.id));
+  return isRoundRemoved || saved?.playType !== playType || status === "draft" || status === "open";
+}
+
 /** Creates the event when there is no id. Rounds and divisions keep their id, because players will point to them. */
 export function saveTournament(id: string | null, { rounds, divisions, ...values }: TournamentValues) {
-  return writeTransaction((tx) => {
+  return writeTransaction((tx): SaveError => {
     const tournamentId = id ?? randomUUID();
+    if (id !== null && wouldLoseScores(tx, id, rounds, values)) return "hasScores";
     if (id === null) {
       tx.insert(tournament)
         .values({ id: tournamentId, ...values })
         .run();
     } else if (!tx.update(tournament).set(values).where(eq(tournament.id, id)).run().changes) {
-      return false;
+      return "failed";
     }
 
     const savedRounds = tx.select({ id: round.id }).from(round).where(eq(round.tournamentId, tournamentId)).all();
@@ -151,7 +173,7 @@ export function saveTournament(id: string | null, { rounds, divisions, ...values
     }
 
     if (values.status === "running" || values.status === "finished") copyCourse(tx, tournamentId);
-    return true;
+    return null;
   });
 }
 

@@ -24,6 +24,10 @@ The database is one file, `data/livetee.db`. It is created and updated automatic
 
 Edit `src/server/db/schema.ts`, then run `npm run db:generate` and restart the server. Commit the new files in `drizzle/`.
 
+### Test data (dangerous)
+
+`npm run db:reset-test-data` deletes every tournament with its players, flights and scores, then adds three test events. It asks for confirmation, asks whether to add scores, and saves a copy of the database in `data/` first. Users, roles, the course and the appearance are kept. It refuses to run in production.
+
 ## Change the text
 
 All text is in `messages/id.json` and `messages/en.json`. Both files must have the same keys. Check with:

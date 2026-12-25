@@ -6,11 +6,12 @@ import { type GenerateValues, type GroupValues, LETTERS, MAX_GROUP_SIZE } from "
 
 import { type Transaction, writeTransaction } from "./accounts";
 import { db } from "./db";
-import { playingGroup, playingGroupMember, round, tournament } from "./db/schema";
+import { playingGroup, playingGroupMember, round, score, tournament } from "./db/schema";
 import { getPlayers } from "./players";
+import { hasScores } from "./scores";
 import { randomUUID } from "node:crypto";
 
-export type GroupError = "taken" | "full" | "notFound" | "tooMany";
+export type GroupError = "hasScores" | "taken" | "full" | "notFound" | "tooMany";
 type Result = GroupError | null;
 
 const listRounds = (tournamentId: string) =>
@@ -126,6 +127,7 @@ export function generateGroups(tournamentId: string, roundId: string, options: G
     const current = findRound(tx, tournamentId, roundId);
     if (!current) return "notFound";
 
+    if (hasScores(tx, eq(score.roundId, roundId))) return "hasScores";
     tx.delete(playingGroup).where(eq(playingGroup.roundId, roundId)).run();
     groups.forEach((units, index) => {
       const groupId = randomUUID();
@@ -155,6 +157,7 @@ export function copyPreviousGroups(tournamentId: string, roundId: string): Resul
     const groups = tx.select().from(playingGroup).where(eq(playingGroup.roundId, previous.id)).all();
     if (groups.length === 0) return "notFound";
 
+    if (hasScores(tx, eq(score.roundId, roundId))) return "hasScores";
     tx.delete(playingGroup).where(eq(playingGroup.roundId, roundId)).run();
     for (const group of groups) {
       const id = randomUUID();

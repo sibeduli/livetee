@@ -9,10 +9,10 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useGroupName } from "@/hooks/use-group-name";
 import type { GroupRow, UnitRow } from "@/server/groups";
 
 import { UnitText } from "./unit-text";
-import { useGroupName } from "./use-group-name";
 
 interface GroupCardProps {
   group: GroupRow;

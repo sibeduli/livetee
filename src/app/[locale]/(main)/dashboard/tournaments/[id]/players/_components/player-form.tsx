@@ -30,8 +30,9 @@ export function PlayerForm({ event, divisions, teeNames, player, teamNames, onCl
   const noDivisionText = event.isScramble ? "divisionNone" : automaticText;
 
   const onSubmit = form.handleSubmit(async (values) => {
-    if (!(await savePlayerAction(event.id, player?.id ?? null, values).catch(() => false))) {
-      form.setError("root", { message: t("failed") });
+    const error = await savePlayerAction(event.id, player?.id ?? null, values).catch(() => "failed" as const);
+    if (error) {
+      form.setError("root", { message: t(error) });
       return;
     }
     toast.success(t("saved", { name: values.name }));

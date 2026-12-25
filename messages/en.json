@@ -25,7 +25,8 @@
     "appearance": "Appearance",
     "breadcrumb": "You are here",
     "course": "Course",
-    "tournaments": "Tournaments"
+    "tournaments": "Tournaments",
+    "scores": "Enter scores"
   },
   "Search": {
     "button": "Search",
@@ -541,7 +542,8 @@
     "maxHandicap": "Handicap to",
     "addDivision": "Add division",
     "players": "Players ({count})",
-    "groups": "Flights"
+    "groups": "Flights",
+    "hasScores": "Scores have been entered, so the rounds, the type of play and the running status cannot be changed."
   },
   "Players": {
     "title": "Players",
@@ -602,7 +604,8 @@
       "tee": "{name}, tee \"{tee}\" is not on the Course page.",
       "team": "{name}, the team name is too long.",
       "exists": "{name} is already in the list."
-    }
+    },
+    "hasScores": "Scores have been entered for this player or team, so the player cannot be deleted or moved to another team."
   },
   "Groups": {
     "title": "Flights",
@@ -659,7 +662,7 @@
     "swapHelp": "This flight is full. The person you choose changes places with {name}.",
     "swapHelpWaiting": "This flight is full. The person you choose leaves the flight and {name} takes the place.",
     "swap": "Swap",
-    "moved": "{name} is now in flight {flight}.",
+    "moved": "{name} is now in flight {group}.",
     "teeTimeName": "{time}, hole {hole}",
     "holeName": "Hole {hole}",
     "formShotgun": "Several flights can start on the same hole, for example 1A and 1B.",
@@ -679,8 +682,51 @@
       "full": "That flight is full. The maximum is 4 players.",
       "notFound": "Not found. Reload the page.",
       "tooMany": "Too many flights for a shotgun start. Use larger flights.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "hasScores": "Scores have been entered in this round, so the flights cannot be made again."
     },
     "division": "Division {name}"
+  },
+  "Scores": {
+    "title": "Enter scores",
+    "description": "Choose a tournament that is running.",
+    "emptyTitle": "No tournament is running",
+    "emptyDescription": "Scores can be entered once the status of a tournament is Running.",
+    "chooseFlight": "Choose flight",
+    "backToTournaments": "Back to the tournaments",
+    "backToFlights": "Back to the flights",
+    "flightsDescription": "Choose a flight to enter its scores.",
+    "search": "Search flight or name",
+    "notFound": "No flights found.",
+    "noFlightsTitle": "No flights yet",
+    "noFlightsDescription": "Make the flights on the Tournaments page first.",
+    "waiting": "{count} not in a flight yet, so their scores cannot be entered.",
+    "progress": "{done} of {total} holes filled in",
+    "flight": "Flight {name}",
+    "chooseHole": "Choose a hole",
+    "hole": "Hole {hole}",
+    "holeDone": "Hole {hole}, filled in",
+    "par": "Par {par}",
+    "empty": "Not filled in",
+    "total": "Total {total} ({toPar}), {count, plural, one {# hole} other {# holes}}",
+    "noTotal": "No scores yet",
+    "strokesOf": "Score of {name}",
+    "less": "Lower the score of {name}",
+    "more": "Raise the score of {name}",
+    "clear": "Clear the score of {name}",
+    "save": "Save",
+    "saveNext": "Save, go to hole {hole}",
+    "saved": "The scores have been saved.",
+    "notSaved": "The scores are not saved yet.",
+    "notSavedHelp": "The scores were not sent. Keep this page open, then press Save again when you have signal.",
+    "results": {
+      "holeInOne": "Hole in one",
+      "albatross": "Albatross",
+      "eagle": "Eagle",
+      "birdie": "Birdie",
+      "par": "Par",
+      "bogey": "Bogey",
+      "doubleBogey": "Double bogey"
+    }
   }
 }

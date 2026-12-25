@@ -58,10 +58,10 @@ export function Players({ event, divisions, teeNames, players }: PlayersData) {
   };
 
   const confirmDelete = async ({ id, values }: PlayerRow) => {
-    const isDeleted = await deletePlayerAction(event.id, id).catch(() => false);
+    const error = await deletePlayerAction(event.id, id).catch(() => "failed" as const);
     close();
-    if (isDeleted) toast.success(t("deleted", { name: values.name }));
-    else toast.error(t("failed"));
+    if (error) toast.error(t(error));
+    else toast.success(t("deleted", { name: values.name }));
   };
 
   return (

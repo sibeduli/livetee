@@ -1,9 +1,19 @@
-import { LandPlot, LayoutDashboard, Lock, type LucideIcon, Palette, Trophy, UserCog, Users } from "lucide-react";
+import {
+  ClipboardPen,
+  LandPlot,
+  LayoutDashboard,
+  Lock,
+  type LucideIcon,
+  Palette,
+  Trophy,
+  UserCog,
+  Users,
+} from "lucide-react";
 import type { Messages } from "next-intl";
 
 type NavigationKey = keyof Messages["Navigation"];
 
-export type PageId = "dashboard" | "tournaments" | "course" | "users" | "roles" | "appearance";
+export type PageId = "dashboard" | "tournaments" | "scores" | "course" | "users" | "roles" | "appearance";
 
 interface NavigationGroup {
   id: number;
@@ -18,6 +28,7 @@ export const navigation: NavigationGroup[] = [
     items: [
       { id: "dashboard", titleKey: "dashboard", url: "/dashboard", icon: LayoutDashboard },
       { id: "tournaments", titleKey: "tournaments", url: "/dashboard/tournaments", icon: Trophy },
+      { id: "scores", titleKey: "scores", url: "/dashboard/scores", icon: ClipboardPen },
       { id: "course", titleKey: "course", url: "/dashboard/course", icon: LandPlot },
     ],
   },

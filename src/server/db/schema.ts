@@ -1,4 +1,5 @@
-import { blob, index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
+import { blob, check, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import type {
   DivisionMethod,
@@ -184,5 +185,28 @@ export const playingGroupMember = sqliteTable(
   (table) => [
     primaryKey({ columns: [table.roundId, table.playerId] }),
     index("playing_group_member_group_idx").on(table.groupId),
+  ],
+);
+
+/** Strokes on one hole, for one player or for one scramble team. */
+export const score = sqliteTable(
+  "score",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    roundId: text("round_id")
+      .notNull()
+      .references(() => round.id, { onDelete: "cascade" }),
+    playerId: text("player_id").references(() => player.id, { onDelete: "cascade" }),
+    teamId: text("team_id").references(() => team.id, { onDelete: "cascade" }),
+    hole: integer("hole").notNull(),
+    strokes: integer("strokes").notNull(),
+    /** Who entered it last, and when. */
+    enteredBy: text("entered_by").references(() => user.id, { onDelete: "set null" }),
+    enteredAt: integer("entered_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("score_player_idx").on(table.roundId, table.playerId, table.hole),
+    uniqueIndex("score_team_idx").on(table.roundId, table.teamId, table.hole),
+    check("score_owner", sql`(${table.playerId} is null) <> (${table.teamId} is null)`),
   ],
 );

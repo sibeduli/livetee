@@ -10,9 +10,11 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EmptyState } from "@/components/empty-state";
 import { PageHeader } from "@/components/page-header";
 import { RefreshButton } from "@/components/refresh-button";
+import { RoundTabs } from "@/components/round-tabs";
 import { SubmitButton } from "@/components/submit-button";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { useGroupName } from "@/hooks/use-group-name";
 import { Link } from "@/i18n/navigation";
 import type { GroupRow, GroupsData, UnitRow } from "@/server/groups";
 
@@ -21,8 +23,6 @@ import { GenerateForm } from "./generate-form";
 import { GroupCard } from "./group-card";
 import { GroupForm } from "./group-form";
 import { MoveForm } from "./move-form";
-import { RoundTabs } from "./round-tabs";
-import { useGroupName } from "./use-group-name";
 import { WaitingList } from "./waiting-list";
 
 type OpenDialog =
@@ -64,7 +64,9 @@ export function Groups({ event, rounds, roundId, groups, waiting }: GroupsData) 
         </div>
       </div>
 
-      {rounds.length > 1 && <RoundTabs tournamentId={event.id} rounds={rounds} roundId={roundId} />}
+      {rounds.length > 1 && (
+        <RoundTabs path={`/dashboard/tournaments/${event.id}/groups`} rounds={rounds} roundId={roundId} />
+      )}
 
       {hasPlayers ? (
         <>

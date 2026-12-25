@@ -5,10 +5,10 @@ import { Link } from "@/i18n/navigation";
 import type { GroupsData } from "@/server/groups";
 
 interface RoundTabsProps extends Pick<GroupsData, "rounds" | "roundId"> {
-  tournamentId: string;
+  path: string;
 }
 
-export function RoundTabs({ tournamentId, rounds, roundId }: RoundTabsProps) {
+export function RoundTabs({ path, rounds, roundId }: RoundTabsProps) {
   const t = useTranslations("Groups");
   const format = useFormatter();
 
@@ -16,10 +16,7 @@ export function RoundTabs({ tournamentId, rounds, roundId }: RoundTabsProps) {
     <nav aria-label={t("rounds")} className="flex flex-wrap gap-2">
       {rounds.map(({ id, date }, index) => (
         <Button key={id} asChild variant={id === roundId ? "default" : "outline"}>
-          <Link
-            href={`/dashboard/tournaments/${tournamentId}/groups?round=${id}`}
-            aria-current={id === roundId ? "page" : undefined}
-          >
+          <Link href={`${path}?round=${id}`} aria-current={id === roundId ? "page" : undefined}>
             {t("round", { number: index + 1 })},{" "}
             {format.dateTime(new Date(`${date}T00:00:00Z`), { day: "numeric", month: "short", timeZone: "UTC" })}
           </Link>

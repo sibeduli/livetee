@@ -25,7 +25,8 @@
     "appearance": "Tampilan",
     "breadcrumb": "Posisi Anda",
     "course": "Lapangan",
-    "tournaments": "Turnamen"
+    "tournaments": "Turnamen",
+    "scores": "Input skor"
   },
   "Search": {
     "button": "Cari",
@@ -541,7 +542,8 @@
     "maxHandicap": "Handicap sampai",
     "addDivision": "Tambah divisi",
     "players": "Pemain ({count})",
-    "groups": "Flight"
+    "groups": "Flight",
+    "hasScores": "Skor sudah diisi, jadi ronde, jenis permainan, dan status berlangsung tidak dapat diubah."
   },
   "Players": {
     "title": "Pemain",
@@ -602,7 +604,8 @@
       "tee": "{name}, tee \"{tee}\" belum ada di halaman Lapangan.",
       "team": "{name}, nama tim terlalu panjang.",
       "exists": "{name} sudah ada di daftar."
-    }
+    },
+    "hasScores": "Skor pemain atau timnya sudah diisi, jadi tidak dapat dihapus atau dipindahkan ke tim lain."
   },
   "Groups": {
     "title": "Flight",
@@ -679,8 +682,51 @@
       "full": "Flight itu penuh. Maksimal 4 pemain.",
       "notFound": "Data tidak ditemukan. Muat ulang halaman.",
       "tooMany": "Terlalu banyak flight untuk shotgun. Gunakan flight yang lebih besar.",
-      "failed": "Terjadi kesalahan. Silakan coba lagi."
+      "failed": "Terjadi kesalahan. Silakan coba lagi.",
+      "hasScores": "Skor ronde ini sudah diisi, jadi flight tidak dapat dibuat ulang."
     },
     "division": "Divisi {name}"
+  },
+  "Scores": {
+    "title": "Input skor",
+    "description": "Pilih turnamen yang sedang berlangsung.",
+    "emptyTitle": "Tidak ada turnamen yang berlangsung",
+    "emptyDescription": "Skor dapat diisi setelah status turnamen diubah menjadi Berlangsung.",
+    "chooseFlight": "Pilih flight",
+    "backToTournaments": "Kembali ke daftar turnamen",
+    "backToFlights": "Kembali ke daftar flight",
+    "flightsDescription": "Pilih flight untuk mengisi skornya.",
+    "search": "Cari flight atau nama",
+    "notFound": "Flight tidak ditemukan.",
+    "noFlightsTitle": "Belum ada flight",
+    "noFlightsDescription": "Buat flight di halaman Turnamen terlebih dahulu.",
+    "waiting": "{count} belum masuk flight, jadi skornya belum dapat diisi.",
+    "progress": "{done} dari {total} hole terisi",
+    "flight": "Flight {name}",
+    "chooseHole": "Pilih hole",
+    "hole": "Hole {hole}",
+    "holeDone": "Hole {hole}, sudah terisi",
+    "par": "Par {par}",
+    "empty": "Belum diisi",
+    "total": "Total {total} ({toPar}), {count} hole",
+    "noTotal": "Belum ada skor",
+    "strokesOf": "Skor {name}",
+    "less": "Kurangi skor {name}",
+    "more": "Tambah skor {name}",
+    "clear": "Kosongkan skor {name}",
+    "save": "Simpan",
+    "saveNext": "Simpan, lanjut ke hole {hole}",
+    "saved": "Skor sudah disimpan.",
+    "notSaved": "Skor belum tersimpan.",
+    "notSavedHelp": "Skor belum terkirim. Jangan tutup halaman ini, lalu tekan Simpan lagi saat sinyal kembali.",
+    "results": {
+      "holeInOne": "Hole in one",
+      "albatross": "Albatross",
+      "eagle": "Eagle",
+      "birdie": "Birdie",
+      "par": "Par",
+      "bogey": "Bogey",
+      "doubleBogey": "Double bogey"
+    }
   }
 }

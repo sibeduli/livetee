@@ -49,8 +49,9 @@ export function TournamentForm({ id, saved, timeZone }: TournamentFormProps) {
 
   const onSubmit = form.handleSubmit(
     async (values) => {
-      if (!(await saveTournamentAction(id, values).catch(() => false))) {
-        toast.error(t("failed"));
+      const error = await saveTournamentAction(id, values).catch(() => "failed" as const);
+      if (error) {
+        toast.error(t(error));
         return;
       }
       setUnsaved(false);

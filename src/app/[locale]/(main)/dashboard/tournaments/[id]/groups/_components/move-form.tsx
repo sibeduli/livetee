@@ -7,11 +7,11 @@ import { SelectInput } from "@/components/select-input";
 import { SubmitButton } from "@/components/submit-button";
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldError, FieldGroup } from "@/components/ui/field";
+import { useGroupName } from "@/hooks/use-group-name";
 import { MAX_GROUP_SIZE } from "@/lib/group/schema";
 import type { GroupRow, UnitRow } from "@/server/groups";
 
 import { type GroupResult, moveUnitAction, type RoundKey } from "../actions";
-import { useGroupName } from "./use-group-name";
 
 interface MoveFormProps {
   unit: UnitRow;

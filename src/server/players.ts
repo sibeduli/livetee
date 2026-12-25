@@ -5,7 +5,8 @@ import { formatHandicap, NONE, type PlayerValues, parseHandicap } from "@/lib/pl
 
 import { type Transaction, writeTransaction } from "./accounts";
 import { db } from "./db";
-import { division, player, team, tee, tournament } from "./db/schema";
+import { division, player, score, team, tee, tournament } from "./db/schema";
+import { hasScores, type SaveError } from "./scores";
 import { randomUUID } from "node:crypto";
 
 type Source = typeof db | Transaction;
@@ -143,23 +144,47 @@ function removeEmptyTeams(tx: Transaction, tournamentId: string) {
 const eventExists = (tx: Transaction, id: string) =>
   tx.select({ id: tournament.id }).from(tournament).where(eq(tournament.id, id)).get() !== undefined;
 
+/** Scores of a team stay with that team, so its players cannot leave once scores are entered. */
+function changesScoredTeam(tx: Transaction, tournamentId: string, id: string, teamName: string) {
+  const event = tx.select().from(tournament).where(eq(tournament.id, tournamentId)).get();
+  if (event?.playType !== "scramble") return false;
+
+  const current = tx
+    .select({ teamId: player.teamId, teamName: team.name })
+    .from(player)
+    .leftJoin(team, eq(team.id, player.teamId))
+    .where(eq(player.id, id))
+    .get();
+  if ((current?.teamName ?? "").toLowerCase() === teamName.toLowerCase()) return false;
+  return (
+    hasScores(tx, eq(score.playerId, id)) || (current?.teamId ? hasScores(tx, eq(score.teamId, current.teamId)) : false)
+  );
+}
+
 export function savePlayer(tournamentId: string, id: string | null, values: PlayerValues) {
-  return writeTransaction((tx) => {
-    if (!eventExists(tx, tournamentId)) return false;
+  return writeTransaction((tx): SaveError => {
+    if (!eventExists(tx, tournamentId)) return "failed";
+    if (id !== null && changesScoredTeam(tx, tournamentId, id, values.teamName)) return "hasScores";
     const isSaved = writePlayer(tx, tournamentId, id, values);
     removeEmptyTeams(tx, tournamentId);
-    return isSaved;
+    return isSaved ? null : "failed";
   });
 }
 
 export function deletePlayer(tournamentId: string, id: string) {
-  return writeTransaction((tx) => {
+  return writeTransaction((tx): SaveError => {
+    const current = tx.select().from(player).where(eq(player.id, id)).get();
+    const isLastInTeam =
+      current?.teamId && tx.select().from(player).where(eq(player.teamId, current.teamId)).all().length === 1;
+    if (hasScores(tx, eq(score.playerId, id))) return "hasScores";
+    if (current?.teamId && isLastInTeam && hasScores(tx, eq(score.teamId, current.teamId))) return "hasScores";
+
     const { changes } = tx
       .delete(player)
       .where(and(eq(player.id, id), eq(player.tournamentId, tournamentId)))
       .run();
     removeEmptyTeams(tx, tournamentId);
-    return changes > 0;
+    return changes > 0 ? null : "failed";
   });
 }
 
