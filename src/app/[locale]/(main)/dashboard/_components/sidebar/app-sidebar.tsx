@@ -10,6 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { APP_CONFIG } from "@/config/app-config";
 import { useNavigation } from "@/hooks/use-navigation";
@@ -20,6 +21,7 @@ import { NavMain } from "./nav-main";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const navigation = useNavigation();
+  const { setOpenMobile } = useSidebar();
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({
       sidebarVariant: s.values.sidebar_variant,
@@ -36,10 +38,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <Link prefetch={false} href="/dashboard">
+            <SidebarMenuButton asChild className="h-auto min-h-11 pr-14 md:pr-3">
+              <Link prefetch={false} href="/dashboard" onClick={() => setOpenMobile(false)}>
                 <LandPlot />
-                <span className="text-base font-semibold">{APP_CONFIG.name}</span>
+                <span className="font-semibold whitespace-normal!">{APP_CONFIG.name}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

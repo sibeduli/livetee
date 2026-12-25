@@ -21,6 +21,7 @@ If an install or import breaks, or anything needs a manual edit, override or wor
 - Never put secrets in code. List what is needed in `.env.example`.
 - Work inside WSL only. Never use Windows tools or paths.
 - Commit under the owner's Git identity (set in this repo). No AI names, co-author lines or "Generated with" lines in commits.
+- Edit template components instead of rewriting them. Before removing anything visible or useful (labels, icons, shortcuts, buttons), list it and get the owner's OK.
 - Never invent assets. Icons, fonts and images are imported from their official source.
 
 Checks: `npm run check:messages`, `npm run check`, `npm run typecheck`, `npm run build`. Development: `npm run dev`. Node version used: 26.15.1 (nvm).
@@ -47,7 +48,7 @@ Use the latest stable versions. Check official docs, not memory. Prefer releases
 - Better Auth with its admin plugin, email + password
 - SQLite (better-sqlite3) + Drizzle ORM, one database file on our own VPS. No Supabase, Vercel or other hosted backend services
 - SQLite setup: WAL mode, foreign keys on, a busy timeout, short write transactions, versioned Drizzle migrations
-- Lucide icons (`lucide-react`; `lucide-static` only for the browser tab icon). Motion only where CSS transitions are not enough
+- Lucide icons (`lucide-react`; `lucide-static` only for the browser tab icon; flags come from the template's `src/styles/flag-icons/flags.css`). Motion only where CSS transitions are not enough
 
 Ask before adding any other dependency. Keep running costs as close to zero as possible.
 

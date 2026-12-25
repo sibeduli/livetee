@@ -3,30 +3,45 @@
     "description": "Live scores and golf tournament management.",
     "notifications": "Notifications"
   },
+  "Common": {
+    "close": "Close"
+  },
   "Navigation": {
     "main": "Main menu",
     "administration": "Administration",
     "dashboard": "Dashboard",
     "users": "Users",
     "roles": "Roles",
-    "toggleSidebar": "Show or hide the menu"
+    "toggleSidebar": "Show or hide the menu",
+    "menu": "Menu",
+    "menuDescription": "Choose a page to open."
   },
   "Search": {
     "button": "Search",
-    "title": "Search pages",
-    "description": "Type a page name, then choose it from the list.",
-    "placeholder": "Search pages...",
-    "empty": "No pages found."
+    "title": "Search",
+    "description": "Search for a page, or change the display mode or language.",
+    "placeholder": "Search...",
+    "empty": "Nothing found."
   },
   "Theme": {
-    "light": "Light mode is on. Press to switch to dark mode.",
-    "dark": "Dark mode is on. Press to follow your device setting.",
-    "system": "Following your device setting. Press to switch to light mode."
+    "label": "Light or dark mode",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Same as device",
+    "keywords": {
+      "light": "mode light mode",
+      "dark": "mode dark mode",
+      "system": "mode system mode"
+    }
   },
   "Language": {
     "label": "Change language",
     "id": "Bahasa Indonesia",
-    "en": "English"
+    "en": "English",
+    "keywords": {
+      "id": "change language indonesian",
+      "en": "change language english"
+    }
   },
   "Dashboard": {
     "title": "Dashboard",

@@ -3,30 +3,45 @@
     "description": "Skor langsung dan pengelolaan turnamen golf.",
     "notifications": "Pemberitahuan"
   },
+  "Common": {
+    "close": "Tutup"
+  },
   "Navigation": {
     "main": "Menu utama",
     "administration": "Administrasi",
     "dashboard": "Dasbor",
     "users": "Pengguna",
     "roles": "Peran",
-    "toggleSidebar": "Tampilkan atau sembunyikan menu"
+    "toggleSidebar": "Tampilkan atau sembunyikan menu",
+    "menu": "Menu",
+    "menuDescription": "Pilih halaman yang ingin dibuka."
   },
   "Search": {
     "button": "Cari",
-    "title": "Cari halaman",
-    "description": "Ketik nama halaman, lalu pilih dari daftar.",
-    "placeholder": "Cari halaman...",
-    "empty": "Halaman tidak ditemukan."
+    "title": "Cari",
+    "description": "Cari halaman, atau ganti mode tampilan atau bahasa.",
+    "placeholder": "Cari...",
+    "empty": "Tidak ditemukan."
   },
   "Theme": {
-    "light": "Mode terang aktif. Tekan untuk beralih ke mode gelap.",
-    "dark": "Mode gelap aktif. Tekan untuk mengikuti pengaturan perangkat.",
-    "system": "Mengikuti pengaturan perangkat. Tekan untuk beralih ke mode terang."
+    "label": "Mode terang atau gelap",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sama seperti perangkat",
+    "keywords": {
+      "light": "mode terang light mode",
+      "dark": "mode gelap dark mode",
+      "system": "mode perangkat mode sistem system mode"
+    }
   },
   "Language": {
     "label": "Ganti bahasa",
     "id": "Bahasa Indonesia",
-    "en": "English"
+    "en": "English",
+    "keywords": {
+      "id": "ganti bahasa indonesia",
+      "en": "ganti bahasa inggris"
+    }
   },
   "Dashboard": {
     "title": "Dasbor",

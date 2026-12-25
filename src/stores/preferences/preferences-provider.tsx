@@ -1,9 +1,11 @@
 "use client";
 
-import { createContext, use, useEffect, useState } from "react";
+import { createContext, use, useEffect, useLayoutEffect, useState } from "react";
 
 import { type StoreApi, useStore } from "zustand";
 
+import { getClientCookie } from "@/lib/cookie.client";
+import { applyPreference } from "@/lib/preferences/preference-runtime";
 import {
   PREFERENCE_DEFAULTS,
   PREFERENCE_KEYS,
@@ -45,7 +47,11 @@ export function PreferencesStoreProvider({
 }) {
   const [store] = useState<StoreApi<PreferencesState>>(() => createPreferencesStore(initialValues));
 
-  useEffect(() => {
+  // The boot script only runs on a full page load. React rebuilds <html> on a language switch or a missing page,
+  // so saved preferences are applied again before the browser paints.
+  useLayoutEffect(() => {
+    for (const key of PREFERENCE_KEYS) applyPreference(key, parsePreference(key, getClientCookie(key)));
+
     store.setState({
       values: readDomPreferences(),
       resolvedThemeMode: document.documentElement.classList.contains("dark") ? "dark" : "light",
