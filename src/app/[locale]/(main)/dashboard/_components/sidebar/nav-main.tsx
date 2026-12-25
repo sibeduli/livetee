@@ -1,0 +1,36 @@
+"use client";
+
+import {
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import type { NavGroup } from "@/hooks/use-navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+
+export function NavMain({ items }: { readonly items: readonly NavGroup[] }) {
+  const path = usePathname();
+
+  return items.map((group) => (
+    <SidebarGroup key={group.id}>
+      <SidebarGroupLabel className="group-data-[collapsible=icon]:pointer-events-none">{group.label}</SidebarGroupLabel>
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {group.items.map((item) => (
+            <SidebarMenuItem key={item.id}>
+              <SidebarMenuButton asChild tooltip={item.title} isActive={path === item.url}>
+                <Link prefetch={false} href={item.url} aria-current={path === item.url ? "page" : undefined}>
+                  <item.icon />
+                  <span>{item.title}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  ));
+}

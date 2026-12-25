@@ -1,0 +1,77 @@
+{
+  "Metadata": {
+    "description": "Live scores and golf tournament management.",
+    "notifications": "Notifications"
+  },
+  "Navigation": {
+    "main": "Main menu",
+    "administration": "Administration",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "roles": "Roles",
+    "toggleSidebar": "Show or hide the menu"
+  },
+  "Search": {
+    "button": "Search",
+    "title": "Search pages",
+    "description": "Type a page name, then choose it from the list.",
+    "placeholder": "Search pages...",
+    "empty": "No pages found."
+  },
+  "Theme": {
+    "light": "Light mode is on. Press to switch to dark mode.",
+    "dark": "Dark mode is on. Press to follow your device setting.",
+    "system": "Following your device setting. Press to switch to light mode."
+  },
+  "Language": {
+    "label": "Change language",
+    "id": "Bahasa Indonesia",
+    "en": "English"
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "description": "A summary of your golf tournaments.",
+    "emptyTitle": "Nothing to show yet",
+    "emptyDescription": "Tournament information will appear here."
+  },
+  "Users": {
+    "title": "Users",
+    "description": "People who can sign in to this site.",
+    "emptyTitle": "No users yet",
+    "emptyDescription": "Accounts for admins and staff will appear here."
+  },
+  "Roles": {
+    "title": "Roles",
+    "description": "Which pages each role can view.",
+    "emptyTitle": "No roles yet",
+    "emptyDescription": "Roles and their page access will appear here."
+  },
+  "Login": {
+    "title": "Sign in",
+    "welcome": "Welcome",
+    "description": "Enter your email and password.",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "remember": "Keep me signed in",
+    "submit": "Sign in",
+    "invalidEmail": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "unavailable": "Sign-in is not available yet."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The address may be wrong, or the page may have moved.",
+    "action": "Go to dashboard"
+  },
+  "Unauthorized": {
+    "title": "You cannot open this page",
+    "description": "Your account does not have access. Contact the site admin if you think this is a mistake.",
+    "action": "Go to dashboard"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "description": "This page could not be shown. Please try again.",
+    "action": "Try again"
+  }
+}

@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
 
-import { AppLogo } from "@/components/app-logo";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export function createAppIcon(size: number) {
+const ICON_PATH = join(process.cwd(), "node_modules/lucide-static/icons/land-plot.svg");
+
+export async function createAppIcon(size: number) {
   const logoSize = size * 0.72;
+  const svg = (await readFile(ICON_PATH, "utf8")).replace("currentColor", "white");
 
   return new ImageResponse(
     <div
@@ -14,10 +18,10 @@ export function createAppIcon(size: number) {
         width: "100%",
         height: "100%",
         background: "black",
-        color: "white",
       }}
     >
-      <AppLogo width={logoSize} height={logoSize} />
+      {/* biome-ignore lint/performance/noImgElement: ImageResponse only supports plain img elements */}
+      <img alt="" src={`data:image/svg+xml,${encodeURIComponent(svg)}`} width={logoSize} height={logoSize} />
     </div>,
     { width: size, height: size },
   );

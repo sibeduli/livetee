@@ -1,10 +1,192 @@
 # AGENTS.md
 
-## Project overview
+"Live Scoring Golf": a web app for running golf tournaments in Indonesia. One organization, many tournaments. Do not build support for multiple organizers.
 
-Studio Admin is a responsive admin dashboard built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and shadcn/ui.
+- Many users are older, so readability and simplicity come first.
+- The site admin is a non-technical client, not the developer. They must be able to adjust the look without touching code.
+- Current phase: the site backbone only. No golf features yet.
 
-This repository uses the shadcn `radix-nova` style. The shadcn CLI reports `base: "radix"`, which refers to Radix UI. Always inspect the local components in `src/components/ui/` because individual wrappers may use different primitives.
+These rules are the owner's. They win over any template convention.
+
+## Rule number one
+
+If an install or import breaks, or anything needs a manual edit, override or workaround to make it work: STOP. Never patch it. Show the owner the error and wait. This applies to every step, always.
+
+## How to work
+
+- Follow the steps below one at a time. After each step run the checks, briefly say what changed and how to test it, then WAIT for approval.
+- If a step is big, split it and confirm in between.
+- If anything is unclear or has a real trade-off, ask with 2-3 options and a recommendation. Do not guess.
+- Do not add features nobody asked for, or rewrite working code without a reason.
+- Never put secrets in code. List what is needed in `.env.example`.
+- Work inside WSL only. Never use Windows tools or paths.
+- Commit under the owner's Git identity (set in this repo). No AI names, co-author lines or "Generated with" lines in commits.
+- Never invent assets. Icons, fonts and images are imported from their official source.
+
+Checks: `npm run check:messages`, `npm run check`, `npm run typecheck`, `npm run build`. Development: `npm run dev`. Node version used: 26.15.1 (nvm).
+
+### Steps
+
+0. Clone the template, install, run it, remove the demo pages
+1. AGENTS.md and languages (/id and /en)
+2. App shell: adjust the template's sidebar and mobile menu, add the command menu if it is missing
+3. Database, auth, first-user admin
+4. Personal settings
+5. Users and Roles pages (reuse the template's tables, kept in git at commit `8d7b52e`)
+6. Tampilan page
+7. Cadangan data page
+8. Final check: mobile, both languages, permissions, all presets, backup then restore, production build, deploy to the VPS
+
+## Stack
+
+Use the latest stable versions. Check official docs, not memory. Prefer releases at least 7 days old.
+
+- Next.js App Router, TypeScript strict, Tailwind CSS, npm
+- shadcn/ui for all UI, including Sidebar, Command (cmdk), Sonner, Skeleton
+- next-intl, React Hook Form + Zod
+- Better Auth with its admin plugin, email + password
+- SQLite (better-sqlite3) + Drizzle ORM, one database file on our own VPS. No Supabase, Vercel or other hosted backend services
+- SQLite setup: WAL mode, foreign keys on, a busy timeout, short write transactions, versioned Drizzle migrations
+- Lucide icons (`lucide-react`; `lucide-static` only for the browser tab icon). Motion only where CSS transitions are not enough
+
+Ask before adding any other dependency. Keep running costs as close to zero as possible.
+
+## Hosting (our own VPS)
+
+- Docker Compose with two services: the Next.js app (standalone output) and Caddy for automatic HTTPS. Run exactly one app instance, because SQLite and live updates depend on it. If the VPS already runs a web server, use that instead of Caddy.
+- Before the first deploy, ask for the VPS operating system, RAM, disk, domain, and what else runs on it. Do not assume it is empty, and never change other sites on it.
+- The database file must never be inside the public folder or reachable by URL.
+- The database file and uploads live in a persistent volume on the VPS's local disk, so a redeploy never deletes them.
+- Do not build on the VPS if RAM is low. Build the image elsewhere and pull it.
+- Add a health check, automatic restart, log size limits, and a short README deploy and rollback guide.
+- Local development needs only Node.js and npm, with a local SQLite file ignored by git. No Docker needed.
+
+## Code rules
+
+1. Reuse first: check existing components, then shadcn/ui, and only then create one.
+2. Any UI pattern used twice becomes a shared component: PageHeader, DataTable, FormField, EmptyState, ConfirmDialog, SubmitButton.
+3. No custom CSS files or classes, except theme variables in `globals.css`. Use Tailwind utilities mainly for layout. Put visual styles in component variants, not repeated class strings.
+4. Use semantic colors only (`bg-primary`, `text-muted-foreground`). No hardcoded colors.
+5. Never draw SVGs or generate images. Import icons from Lucide. For photos or backgrounds, suggest professional, licensed free sources and let the owner choose.
+6. Keep files small, names clear and pages thin. No dead code.
+7. Define navigation once in `src/config/navigation.ts`. Sidebar, mobile menu, command menu and role permissions all read from it.
+
+Conventions: `@/` import aliases, Biome formatting, no `any`. Pages are Server Components; interactive parts go in the route's `_components/` folder. Inspect a component in `src/components/ui/` before using it (shadcn `radix-nova` style).
+
+## Languages
+
+- URLs use /en and /id. Default is id, whatever the browser language. A saved choice (cookie) wins.
+- Text lives in `messages/en.json` and `messages/id.json`, grouped by page or feature.
+- The owner controls translations manually: no auto-translation service or library.
+- No hardcoded UI text, including errors, toasts and metadata. Never mix languages on one page.
+- Keys are type-checked (`src/global.ts`), and `npm run check:messages` fails if the two files have different keys.
+- The language switcher keeps the user on the same page.
+- Use `Link`, `useRouter`, `usePathname` and `redirect` from `@/i18n/navigation`, not from `next`.
+
+## Auth and roles
+
+- Only a few admins and staff have accounts. Spectators never need to log in.
+- Sign in, sign out, protected routes. No public sign-up.
+- First run: if there are no users yet, show a one-time "create first admin" page. After that it is closed for good, on the server too.
+- The first account is always admin, safe against two simultaneous requests. Later accounts are created by an admin on the Users page, with "user" as the default role.
+- Users page (admin only): add, deactivate and search users, change their role, set a temporary password that must be changed at next sign-in. More than one admin is allowed.
+- Roles page (admin only): create roles and tick which pages each role can view. For now, permissions only control page viewing.
+- Check permissions on the server for every protected page and action. Hiding a menu link is not security.
+- Always keep at least one admin. Admin access cannot be removed from the Users, Roles, Tampilan and Cadangan data pages.
+
+## Personal settings
+
+- For accounts: profile, password, language.
+- Light/dark/system mode and text size, for themselves only. The admin can turn off these two.
+- Visitors without an account can also change language, light/dark mode and text size from the header. Save these in a cookie.
+
+## Appearance page "Tampilan" (admin only, applies to the whole site)
+
+Shown first:
+- 3 presets as large preview cards:
+  - Standar (default): 100% text, default spacing
+  - Mudah Dibaca: 125% text, spacious, high contrast, reduced animation. Note: "Disarankan jika banyak pengguna berusia lanjut"
+  - Ringkas: 100% text, compact spacing
+- Site name, logo, primary color (named palette plus custom hex, golf green as default)
+
+Under a collapsed "Pengaturan lanjutan" section, grouped in cards:
+- Brand: dark mode logo, favicon, font (5 highly readable fonts), corner style
+- Layout: collapsible sidebar, content width, breadcrumbs on/off, footer text and links
+- Readability: text size (100/110/125/140%), density (compact/default/spacious) for menus, forms and tables, high contrast on/off, animation (normal/reduced/off)
+- Whether users may change their own light/dark mode and text size
+
+A preset fills in the settings, and the admin can still change each one. Do not add other options.
+
+Behavior:
+- Live preview before saving: beside the form on desktop, behind a "Lihat pratinjau" button on mobile. Nothing changes for others until "Simpan".
+- Sticky bar with Simpan and Batal while there are unsaved changes, and a warning before leaving the page.
+- "Reset ke default" with confirmation.
+- A one-line explanation under each field, in plain words. No terms like SPA, rem, CSS or radius.
+- Every select shows its real current value.
+- Choose readable button text color automatically, and warn if a color has poor contrast (WCAG AA).
+- Success, warning, danger and info colors are fixed, so their meaning is always clear.
+
+Technical:
+- One typed settings object with safe defaults, validated with Zod, stored in the database, easy to extend later.
+- Apply it through CSS variables and data attributes on `<html>`, rendered on the server so the wrong theme never flashes.
+- Components read those variables. No per-component if/else for settings.
+- Text size scales the root font size, so use rem-based sizes. Never disable browser zoom.
+- No custom CSS field: it can break the site and is a security risk.
+- Check admin permission on the server when saving. Validate uploaded file type and size. Do not accept SVG uploads.
+
+## Data backup page "Cadangan data" (admin only)
+
+- "Unduh cadangan" downloads one JSON file with all app data (small images such as logos embedded): appearance settings, uploaded images, roles, page permissions, users' names, emails and roles. It has a format version and creation date.
+- Never include passwords, sessions, tokens or secrets. Warn that the file holds personal data and must be kept private.
+- "Pulihkan cadangan" restores from that file:
+  1. Check file type, size, format version and contents on the server. Reject bad files with a clear message, and change nothing.
+  2. Show a preview: backup date, and how many records will be added, changed or removed.
+  3. Automatically save a backup of the current data first, and let the admin download it.
+  4. Ask the admin to type a confirmation word.
+  5. Restore in one database transaction: all of it succeeds, or nothing changes.
+- The admin's JSON file is the main backup, so it must also be able to rebuild a fresh, empty site.
+- A restore never deletes login accounts, changes passwords, or removes the last admin. Match users by email. Missing users are created without a password, and the admin gives them a temporary one from the Users page.
+- Show "Cadangan terakhir: X hari lalu", with a gentle reminder to admins when it is older than 7 days.
+- Record who made or restored a backup, and when.
+- Each data type registers its own export and import in one shared place, so tournaments, players and scores can be added later without rewriting this page.
+
+## UX
+
+- Mobile-first: check at 360, 768 and 1280px. The sidebar becomes a drawer on mobile.
+- Layouts must not break at 140% text on a 360px screen.
+- Body text at least 16px, helper text at least 14px, both with WCAG AA contrast.
+- Touch targets at least 44px. Do not rely on hover on touch screens.
+- Every interactive element has hover, pressed, focus, disabled and loading states.
+- Skeletons for loading, toasts for results, clear empty and error states.
+- Ctrl/Cmd+K opens the command menu: pages the user can access, light/dark mode, language. Add a visible search button for mobile.
+- Keyboard accessible, and respects reduced motion.
+- Reference screenshots, if the owner attaches any, show the settings page of a past project. Use them only for the idea; do not copy the branding or add options that are not in this file.
+
+## Later phases (context only, do not build now)
+
+Tournament setup, live score input on phones, leaderboard, clubhouse TV display, score validation, sponsor branding, importing a player list from Excel or CSV.
+
+### TV screens
+
+- "Layar TV" page in the sidebar: permitted roles create screens. Each has a public, view-only link (/tv/CODE) and a QR code. No navbar cast button.
+- The TV link is landscape only, for TVs, laptops and tablets. On phones it shows a short message and a button to the normal mobile leaderboard. On a tablet held upright it asks the user to rotate. Portrait mode may come later.
+- Detect phones by touch input plus a short side under 600px, not by width alone, because some TV browsers report a small screen.
+- The control page is separate and must work well on phones.
+- Remote control from a phone: play, pause, next, previous, seconds per slide, slide order, focus on one slide, short announcement, connection status.
+- "Buat link baru" replaces the link. The old one stops at once, including on screens already showing it.
+- "Intermezzo" panic button: always visible, one tap, no confirmation. Instantly covers one or all screens with full-screen sponsor content, already loaded on the TV. It looks like a normal break, never an error. Scores keep updating behind it. Returning shows a preview first, then asks for confirmation.
+- Optional with Intermezzo: also freeze the public leaderboard at its last correct state.
+- Use Server-Sent Events for live updates to TV screens and the control page, and normal requests for control actions. No separate WebSocket server unless there is a proven need. Make sure the web server does not buffer these connections.
+- The public leaderboard on phones refreshes from a cached page every 15-30 seconds, so many spectators do not overload the VPS.
+- The database stores each screen's current state, not only commands, so a TV recovers after a refresh or lost connection.
+
+### Golf data
+
+- Structure: optional series > tournament > one or more rounds > playing groups (up to 4 players) > scores per hole.
+- A typical event: 1 day, about 150 players, par 72, System 36, shotgun start, groups named 1A, 1B, 1C.
+- Divisions and handicap categories are separate from playing groups. The word "flight" is used for both in Indonesia, so never use it alone in the code or UI.
+- Tied players share a position (T4, T4, T4, then 7). Ranking comes from one shared function, so every page shows the same order.
+- Award names include their division. An event shows "Live" only while it is running.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -15,87 +197,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
-
-## shadcn skill
-
-Use the shadcn skill for all work involving shadcn/ui components, styling, composition, registries, presets, or `components.json`.
-
-If the skill is not available, install it with:
-
-```bash
-npx skills add shadcn/ui
-```
-
-The skill contains the component, styling, composition, accessibility, and CLI rules. Do not duplicate those rules here. Always inspect the local component source before using it.
-
-Do not modify files inside `src/components/ui/` or `src/components/calendar/`. Keep these components intact and apply styling or customization where they are used.
-
-## Setup
-
-This project uses npm.
-
-```bash
-npm install
-npm run dev
-```
-
-Available commands:
-
-```bash
-npm run build
-npm run lint
-npm run format
-npm run check
-npm run check:fix
-npm run generate:presets
-```
-
-There is currently no automated test command. Run build, lint, check, or other validation commands only when the user explicitly requests that validation.
-
-## Co-location-based structure
-
-Keep feature code close to the route that owns it.
-
-- Dashboard routes: `src/app/(main)/dashboard/<screen>/page.tsx`
-- Screen-specific components, data, and schemas: `src/app/(main)/dashboard/<screen>/_components/`
-- Shared dashboard components: `src/app/(main)/dashboard/_components/`
-- Shared application components: `src/components/`
-- Local shadcn components: `src/components/ui/`
-- Shared hooks and utilities: `src/hooks/` and `src/lib/`
-- Theme presets: `src/styles/presets/`
-
-Keep a component inside its route until it is reused by another feature. Do not move screen-specific code into a shared directory preemptively.
-
-## Creating or extending a screen
-
-1. Inspect the closest current screen before writing code. Finance, Infrastructure, CRM, and Analytics are useful references. Do not use routes under `(legacy)` as references for new screens unless maintaining a legacy route.
-2. When reproducing a UI from a screenshot or image, follow its visual direction closely, including layout, hierarchy, spacing, component structure, and important details. Implement it with the project's existing components and semantic theme tokens rather than copying raw color values. If the design needs a color that is not available through the existing theme tokens, or the user explicitly requests a non-theme color, use a named color from Tailwind's default palette. Do not use arbitrary hex, RGB, HSL, or OKLCH values.
-3. Reuse the existing dashboard shell, local components, layout controls, and theme tokens.
-4. Break each new page into focused components inside the route's `_components/` directory. Keep `page.tsx` small and focused on composing those pieces.
-5. Keep `page.tsx` as a Server Component by default. Move interactive or browser-dependent code into a dedicated Client Component.
-6. Add the screen to `src/navigation/sidebar/sidebar-items.ts` when it should appear in the dashboard navigation.
-7. Decide the information hierarchy before choosing widgets. Let the content determine the page structure.
-8. Keep the established visual rhythm where it fits: compact spacing, clear typography hierarchy, responsive action rows, and grids that collapse cleanly on smaller screens.
-9. Widget selection is not a fixed formula. Try different arrangements of cards, resource rows, meters, charts, tabs, empty states, and actions, then keep the version that communicates the content clearly and feels consistent with the project.
-10. Match nearby screens in card density, borders, radius, spacing, content width, and responsive behavior.
-11. Use semantic theme tokens so new screens work with light mode, dark mode, and the existing theme presets.
-12. Handle relevant loading, empty, error, disabled, and overflow states.
-13. Keep screens accessible with semantic HTML, keyboard support, visible focus states, labels, and appropriate ARIA attributes.
-
-## Code conventions
-
-- TypeScript strict mode is enabled. Use precise types and avoid `any`.
-- Use the existing `@/` import aliases.
-- Follow the Biome configuration: double quotes, semicolons, two-space indentation, sorted imports, and a 120-character line width.
-- Avoid unnecessary dependencies.
-- Keep changes focused and do not refactor unrelated files.
-
-## Contributions
-
-- Use conventional commit prefixes such as `feat:`, `fix:`, `refactor:`, `docs:`, and `chore:`.
-- Include screenshots for new screens and material visual changes. Include mobile and dark-theme states when relevant.
-- Explain new reusable patterns or dependencies in the pull request.
-- Follow `CONTRIBUTING.md` for the contribution workflow.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

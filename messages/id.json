@@ -1,0 +1,77 @@
+{
+  "Metadata": {
+    "description": "Skor langsung dan pengelolaan turnamen golf.",
+    "notifications": "Pemberitahuan"
+  },
+  "Navigation": {
+    "main": "Menu utama",
+    "administration": "Administrasi",
+    "dashboard": "Dasbor",
+    "users": "Pengguna",
+    "roles": "Peran",
+    "toggleSidebar": "Tampilkan atau sembunyikan menu"
+  },
+  "Search": {
+    "button": "Cari",
+    "title": "Cari halaman",
+    "description": "Ketik nama halaman, lalu pilih dari daftar.",
+    "placeholder": "Cari halaman...",
+    "empty": "Halaman tidak ditemukan."
+  },
+  "Theme": {
+    "light": "Mode terang aktif. Tekan untuk beralih ke mode gelap.",
+    "dark": "Mode gelap aktif. Tekan untuk mengikuti pengaturan perangkat.",
+    "system": "Mengikuti pengaturan perangkat. Tekan untuk beralih ke mode terang."
+  },
+  "Language": {
+    "label": "Ganti bahasa",
+    "id": "Bahasa Indonesia",
+    "en": "English"
+  },
+  "Dashboard": {
+    "title": "Dasbor",
+    "description": "Ringkasan turnamen golf Anda.",
+    "emptyTitle": "Belum ada yang ditampilkan",
+    "emptyDescription": "Informasi turnamen akan muncul di sini."
+  },
+  "Users": {
+    "title": "Pengguna",
+    "description": "Orang yang dapat masuk ke situs ini.",
+    "emptyTitle": "Belum ada pengguna",
+    "emptyDescription": "Akun admin dan staf akan muncul di sini."
+  },
+  "Roles": {
+    "title": "Peran",
+    "description": "Halaman yang dapat dilihat oleh setiap peran.",
+    "emptyTitle": "Belum ada peran",
+    "emptyDescription": "Peran dan akses halamannya akan muncul di sini."
+  },
+  "Login": {
+    "title": "Masuk",
+    "welcome": "Selamat datang",
+    "description": "Masukkan email dan kata sandi Anda.",
+    "email": "Email",
+    "emailPlaceholder": "nama@contoh.com",
+    "password": "Kata sandi",
+    "remember": "Biarkan saya tetap masuk",
+    "submit": "Masuk",
+    "invalidEmail": "Masukkan alamat email yang benar.",
+    "passwordRequired": "Masukkan kata sandi Anda.",
+    "unavailable": "Fitur masuk belum tersedia."
+  },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Alamatnya mungkin salah, atau halamannya sudah dipindahkan.",
+    "action": "Ke dasbor"
+  },
+  "Unauthorized": {
+    "title": "Anda tidak dapat membuka halaman ini",
+    "description": "Akun Anda tidak memiliki akses. Hubungi admin situs jika menurut Anda ini keliru.",
+    "action": "Ke dasbor"
+  },
+  "Error": {
+    "title": "Terjadi kesalahan",
+    "description": "Halaman ini tidak dapat ditampilkan. Silakan coba lagi.",
+    "action": "Coba lagi"
+  }
+}
