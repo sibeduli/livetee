@@ -6,7 +6,7 @@ import { DEFAULT_PAR, type ScoreEntry } from "@/lib/score/schema";
 import { writeTransaction } from "./accounts";
 import { getTimeZone } from "./course";
 import { db } from "./db";
-import { playingGroup, round, score, tournament, tournamentHole } from "./db/schema";
+import { lockedCard, playingGroup, round, score, tournament, tournamentHole } from "./db/schema";
 import { getGroups } from "./groups";
 import { listTournaments } from "./tournaments";
 
@@ -15,7 +15,7 @@ const isRunning = (tournamentId: string) =>
 
 export const listRunningTournaments = () => listTournaments().filter((event) => event.status === "running");
 
-const listScores = (roundId: string) =>
+export const listScores = (roundId: string) =>
   db
     .select()
     .from(score)
@@ -61,13 +61,8 @@ export async function getScoreRound(tournamentId: string, roundId?: string) {
 
 export type ScoreRound = NonNullable<Awaited<ReturnType<typeof getScoreRound>>>;
 
-export function getScoreSheet(tournamentId: string, groupId: string) {
-  if (!isRunning(tournamentId)) return null;
-  const saved = db.select().from(playingGroup).where(eq(playingGroup.id, groupId)).get();
-  const data = saved && getGroups(tournamentId, saved.roundId);
-  const group = data?.groups.find((item) => item.id === groupId);
-  if (!data || !group || group.units.length === 0) return null;
-
+/** The pars that were copied when the event started, in hole order. */
+export function getPars(tournamentId: string) {
   const pars = new Map(
     db
       .select()
@@ -76,11 +71,31 @@ export function getScoreSheet(tournamentId: string, groupId: string) {
       .all()
       .map((row) => [row.number, row.par]),
   );
+  return Array.from({ length: HOLE_COUNT }, (_, index) => pars.get(index + 1) ?? DEFAULT_PAR);
+}
+
+const listLockedIds = (roundId: string) =>
+  db
+    .select({ playerId: lockedCard.playerId, teamId: lockedCard.teamId })
+    .from(lockedCard)
+    .where(eq(lockedCard.roundId, roundId))
+    .all()
+    .map(({ playerId, teamId }) => teamId ?? playerId);
+
+export function getScoreSheet(tournamentId: string, groupId: string) {
+  if (!isRunning(tournamentId)) return null;
+  const saved = db.select().from(playingGroup).where(eq(playingGroup.id, groupId)).get();
+  const data = saved && getGroups(tournamentId, saved.roundId);
+  const group = data?.groups.find((item) => item.id === groupId);
+  if (!data || !group || group.units.length === 0) return null;
+
+  const lockedIds = listLockedIds(data.roundId);
   return {
     event: data.event,
     roundId: data.roundId,
     group,
-    pars: Array.from({ length: HOLE_COUNT }, (_, index) => pars.get(index + 1) ?? DEFAULT_PAR),
+    pars: getPars(tournamentId),
+    lockedIds: group.units.map((unit) => unit.id).filter((id) => lockedIds.includes(id)),
     scores: listScores(data.roundId).filter(({ unitId }) => group.units.some((unit) => unit.id === unitId)),
   };
 }
@@ -94,7 +109,7 @@ export function saveScores(tournamentId: string, groupId: string, entries: Score
     if (!sheet) return false;
     const { roundId, group } = sheet;
     const units = new Map(group.units.map((unit) => [unit.id, unit]));
-    if (entries.some((entry) => !units.has(entry.unitId))) return false;
+    if (entries.some(({ unitId }) => !units.has(unitId) || sheet.lockedIds.includes(unitId))) return false;
 
     for (const { unitId, hole, strokes } of entries) {
       const isTeam = units.get(unitId)?.isTeam;

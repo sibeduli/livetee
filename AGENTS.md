@@ -207,6 +207,9 @@ Owner decision (wins over the list below): build this page last, after the golf 
 - Visitors who open the site without signing in go to the leaderboard. Signed-in staff go to the dashboard.
 - Ties for prizes: each event chooses how to break them (playoff, comparing the last 9/6/3/1 holes, lower handicap, or shared). Playoff is the default. The app only suggests; the Technical Delegate makes the final decision and can always choose the winner by hand. Record who decided, and when.
 - "Technical Delegate" is a normal role made on the Roles page, not a role fixed in the code. It gets its power from access to the page where winners are decided.
+- Validasi (`/dashboard/validation`): a card is compared with the paper card, corrected and locked (`src/server/validation.ts`). Locked scores cannot change. Winners (`src/server/winners.ts`, tie rules in `src/lib/leaderboard/awards.ts`) can only be confirmed when the event is finished and every complete card is locked. While winners are confirmed, cards cannot be unlocked. Signatures stay on the paper card.
+- Assumptions to confirm: prizes are Best Gross for everyone plus three places per division (nett, or gross in a scramble), and one person may win in more than one category. Comparing the last holes for nett takes off the same share of the handicap.
+- Playoff holes are not recorded yet: the Technical Delegate only chooses the winner.
 - A playoff is stored as extra holes for the tied players or teams, separate from the round scores, so it can be shown on the leaderboard and TV screens later.
 - Divisions: each event chooses between a handicap known beforehand and the System 36 result.
 

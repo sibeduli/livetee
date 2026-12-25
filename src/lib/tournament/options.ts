@@ -13,3 +13,6 @@ export type Scoring = (typeof SCORINGS)[number];
 export type StartType = (typeof START_TYPES)[number];
 export type DivisionMethod = (typeof DIVISION_METHODS)[number];
 export type TieBreak = (typeof TIE_BREAKS)[number];
+
+export const AWARD_CATEGORIES = ["bestGross", "gross", "net", "special"] as const;
+export type AwardCategory = (typeof AWARD_CATEGORIES)[number];

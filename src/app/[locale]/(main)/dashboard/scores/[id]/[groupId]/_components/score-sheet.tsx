@@ -20,7 +20,7 @@ import { HolePicker } from "./hole-picker";
 import { StrokesInput } from "./strokes-input";
 import { useScoreDrafts } from "./use-score-drafts";
 
-export function ScoreSheet({ event, roundId, group, pars, scores }: ScoreSheetData) {
+export function ScoreSheet({ event, roundId, group, pars, scores, lockedIds }: ScoreSheetData) {
   const t = useTranslations("Scores");
   const name = useGroupName()(group);
   const [hole, setHole] = useState(group.startHole);
@@ -76,7 +76,8 @@ export function ScoreSheet({ event, roundId, group, pars, scores }: ScoreSheetDa
             par={par}
             strokes={getStrokes(unit.id, hole)}
             allStrokes={pars.map((_, index) => getStrokes(unit.id, index + 1))}
-            disabled={pending}
+            isLocked={lockedIds.includes(unit.id)}
+            disabled={pending || lockedIds.includes(unit.id)}
             onChange={(strokes) => setStrokes(unit.id, hole, strokes)}
           />
         ))}

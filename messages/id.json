@@ -26,7 +26,8 @@
     "breadcrumb": "Posisi Anda",
     "course": "Lapangan",
     "tournaments": "Turnamen",
-    "scores": "Input skor"
+    "scores": "Input skor",
+    "validation": "Validasi"
   },
   "Search": {
     "button": "Cari",
@@ -729,7 +730,8 @@
       "par": "Par",
       "bogey": "Bogey",
       "doubleBogey": "Double bogey"
-    }
+    },
+    "locked": "Sudah dikunci"
   },
   "Leaderboard": {
     "title": "Leaderboard",
@@ -756,6 +758,100 @@
     "thru": "Thru",
     "gross": "Gross",
     "net": "Nett",
-    "round": "Ronde {round}"
+    "round": "Ronde {round}",
+    "winners": "Pemenang"
+  },
+  "ScoreCheck": {
+    "title": "Validasi",
+    "description": "Cocokkan skor dengan kartu fisik, lalu tentukan pemenang.",
+    "emptyTitle": "Belum ada turnamen",
+    "emptyDescription": "Turnamen muncul di sini setelah berlangsung.",
+    "checkCards": "Periksa kartu",
+    "winners": "Pemenang",
+    "back": "Kembali ke daftar turnamen",
+    "backToCards": "Kembali ke daftar kartu",
+    "progress": "{done} dari {total} kartu sudah dikunci",
+    "search": "Cari flight atau nama",
+    "status": "Status",
+    "statuses": {
+      "ready": "Siap diperiksa",
+      "incomplete": "Belum lengkap",
+      "locked": "Terkunci"
+    },
+    "notFound": "Kartu tidak ditemukan.",
+    "flight": "Flight {name}",
+    "holes": "{done} dari {total} hole",
+    "hole": "Hole {hole}",
+    "par": "Par {par}",
+    "out": "Out",
+    "in": "In",
+    "total": "Total",
+    "cardHelp": "Bandingkan dengan kartu fisik yang sudah ditandatangani. Perbaiki angka yang berbeda, lalu kunci.",
+    "lockedHelp": "Kartu ini terkunci, jadi skornya tidak dapat diubah.",
+    "changedFrom": "Sebelumnya {strokes}",
+    "lock": "Sudah sesuai, kunci",
+    "saveAndLock": "Simpan perbaikan dan kunci",
+    "unlock": "Buka kunci",
+    "lockedBy": "Dikunci oleh {name}, {time}",
+    "lockedToast": "Kartu {name} sudah dikunci.",
+    "unlockedToast": "Kunci sudah dibuka.",
+    "errors": {
+      "notFound": "Kartu tidak ditemukan atau sudah diubah orang lain. Muat ulang halaman.",
+      "incomplete": "Isi semua 18 hole dengan angka 1 sampai 20.",
+      "hasWinners": "Pemenang sudah dikonfirmasi. Batalkan konfirmasi pemenang untuk mengubah kartu.",
+      "failed": "Terjadi kesalahan. Silakan coba lagi."
+    }
+  },
+  "Awards": {
+    "title": "Pemenang",
+    "description": "Aplikasi memberi saran. Technical Delegate yang memutuskan.",
+    "back": "Kembali ke daftar kartu",
+    "notReady": "Belum dapat dikonfirmasi",
+    "unlocked": "{count} kartu belum dikunci.",
+    "nobody": "Belum ada yang menyelesaikan semua hole.",
+    "unfinished": "{count} peserta tidak menyelesaikan semua hole, jadi tidak ikut dihitung.",
+    "bestGross": "Best Gross",
+    "gross": "Gross",
+    "net": "Nett",
+    "grossDivision": "Gross Divisi {division}",
+    "netDivision": "Nett Divisi {division}",
+    "help": {
+      "bestGross": "Total pukulan paling sedikit dari semua peserta.",
+      "gross": "Berdasarkan total pukulan.",
+      "net": "Berdasarkan total pukulan dikurangi handicap."
+    },
+    "place": "Juara {place}",
+    "placeLabel": "Juara",
+    "choose": "Pilih pemenang",
+    "ties": {
+      "playoff": "Skor sama: {names}. Adakan playoff, lalu pilih pemenangnya.",
+      "lastHoles": "Skor sama: {names}. Saran ini dari perbandingan hole terakhir.",
+      "lowerHandicap": "Skor sama: {names}. Saran ini untuk handicap yang lebih rendah.",
+      "shared": "Skor sama: {names}. Mereka berbagi posisi.",
+      "undecided": "Skor sama: {names}. Aturan yang dipilih tidak dapat memutuskan, jadi pilih sendiri."
+    },
+    "specialTitle": "Penghargaan khusus",
+    "specialDescription": "Yang tidak dipilih pemenangnya tidak akan ditampilkan.",
+    "nearestToPin": "Nearest to the Pin",
+    "longestDrive": "Longest Drive",
+    "specialName": "Nama penghargaan",
+    "winner": "Pemenang",
+    "remove": "Hapus",
+    "addSpecial": "Tambah penghargaan",
+    "confirm": "Konfirmasi pemenang",
+    "confirmed": "Pemenang sudah dikonfirmasi dan tampil di leaderboard.",
+    "confirmedBy": "Dikonfirmasi oleh {name}, {time}. Pemenang tampil di leaderboard.",
+    "cancel": "Batalkan konfirmasi",
+    "cancelTitle": "Batalkan konfirmasi pemenang?",
+    "cancelDescription": "Pemenang tidak lagi tampil di leaderboard, dan semua pilihan harus diisi ulang.",
+    "cancelled": "Konfirmasi dibatalkan.",
+    "errors": {
+      "notFound": "Data tidak ditemukan atau sudah diubah orang lain. Muat ulang halaman.",
+      "notFinished": "Status turnamen belum Selesai. Ubah di halaman Turnamen.",
+      "notLocked": "Masih ada kartu yang belum dikunci.",
+      "incomplete": "Pilih pemenang untuk setiap juara, dan isi nama penghargaan khusus.",
+      "duplicate": "Satu orang dipilih dua kali dalam kategori yang sama.",
+      "failed": "Terjadi kesalahan. Silakan coba lagi."
+    }
   }
 }

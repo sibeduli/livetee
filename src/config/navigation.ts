@@ -5,6 +5,7 @@ import {
   Lock,
   type LucideIcon,
   Palette,
+  ShieldCheck,
   Trophy,
   UserCog,
   Users,
@@ -13,7 +14,8 @@ import type { Messages } from "next-intl";
 
 type NavigationKey = keyof Messages["Navigation"];
 
-export type PageId = "dashboard" | "tournaments" | "scores" | "course" | "users" | "roles" | "appearance";
+export type PageId =
+  "dashboard" | "tournaments" | "scores" | "validation" | "course" | "users" | "roles" | "appearance";
 
 interface NavigationGroup {
   id: number;
@@ -29,6 +31,7 @@ export const navigation: NavigationGroup[] = [
       { id: "dashboard", titleKey: "dashboard", url: "/dashboard", icon: LayoutDashboard },
       { id: "tournaments", titleKey: "tournaments", url: "/dashboard/tournaments", icon: Trophy },
       { id: "scores", titleKey: "scores", url: "/dashboard/scores", icon: ClipboardPen },
+      { id: "validation", titleKey: "validation", url: "/dashboard/validation", icon: ShieldCheck },
       { id: "course", titleKey: "course", url: "/dashboard/course", icon: LandPlot },
     ],
   },

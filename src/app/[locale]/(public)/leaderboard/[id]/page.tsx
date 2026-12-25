@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { getLeaderboard } from "@/server/leaderboard";
+import { listPublicWinners } from "@/server/winners";
 
 import { Leaderboard } from "./_components/leaderboard";
 
@@ -13,8 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const data = getLeaderboard((await params).id);
+  const { id } = await params;
+  const data = getLeaderboard(id);
   if (!data) notFound();
 
-  return <Leaderboard {...data} />;
+  return <Leaderboard {...data} winners={data.status === "finished" ? listPublicWinners(id) : []} />;
 }

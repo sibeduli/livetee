@@ -10,15 +10,17 @@ import { FilterSelect } from "@/components/filter-select";
 import { TournamentStatus } from "@/components/tournament-status";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { WinnerList } from "@/components/winner-list";
 import { Link } from "@/i18n/navigation";
 import { rankRows } from "@/lib/leaderboard/rank";
 import type { LeaderboardData } from "@/server/leaderboard";
+import type { PublicWinner } from "@/server/winners";
 
 import { getNumbersClass, getRowClass, ResultRow } from "./result-row";
 import { useAutoRefresh } from "./use-auto-refresh";
 
-export function Leaderboard(data: LeaderboardData) {
-  const { name, status, rows, divisions, roundCount, hasNet, isSystem36, updatedAt } = data;
+export function Leaderboard(data: LeaderboardData & { winners: PublicWinner[] }) {
+  const { name, status, rows, divisions, roundCount, hasNet, isSystem36, updatedAt, winners } = data;
   const t = useTranslations("Leaderboard");
   const format = useFormatter();
   const [divisionId, setDivisionId] = useState<string | undefined>();
@@ -54,6 +56,15 @@ export function Leaderboard(data: LeaderboardData) {
           </p>
         )}
       </div>
+
+      {winners.length > 0 && (
+        <section aria-labelledby="winners-title" className="flex flex-col gap-3">
+          <h2 id="winners-title" className="text-xl font-semibold">
+            {t("winners")}
+          </h2>
+          <WinnerList winners={winners} />
+        </section>
+      )}
 
       <div className="flex flex-wrap gap-3">
         {divisions.length > 0 && (

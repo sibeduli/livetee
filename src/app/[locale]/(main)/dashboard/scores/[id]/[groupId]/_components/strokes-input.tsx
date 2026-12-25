@@ -1,4 +1,4 @@
-import { Minus, Plus, X } from "lucide-react";
+import { Lock, Minus, Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -12,11 +12,21 @@ interface StrokesInputProps {
   strokes: number | null;
   /** The strokes of all holes, for the total. */
   allStrokes: (number | null)[];
+  isLocked: boolean;
   disabled: boolean;
   onChange: (strokes: number | null) => void;
 }
 
-export function StrokesInput({ unit, pars, par, strokes, allStrokes, disabled, onChange }: StrokesInputProps) {
+export function StrokesInput({
+  unit,
+  pars,
+  par,
+  strokes,
+  allStrokes,
+  isLocked,
+  disabled,
+  onChange,
+}: StrokesInputProps) {
   const t = useTranslations("Scores");
   const played = allStrokes.flatMap((value, index) => (value === null ? [] : { value, par: pars[index] }));
   const total = played.reduce((sum, item) => sum + item.value, 0);
@@ -33,6 +43,12 @@ export function StrokesInput({ unit, pars, par, strokes, allStrokes, disabled, o
         <p className="text-muted-foreground">
           {played.length > 0 ? t("total", { total, toPar: formatToPar(toPar), count: played.length }) : t("noTotal")}
         </p>
+        {isLocked && (
+          <p className="flex items-center gap-1.5">
+            <Lock aria-hidden className="size-4 shrink-0" />
+            {t("locked")}
+          </p>
+        )}
       </div>
       <fieldset disabled={disabled} className="flex items-center gap-2">
         <legend className="sr-only">{t("strokesOf", { name: unit.name })}</legend>
@@ -60,7 +76,7 @@ export function StrokesInput({ unit, pars, par, strokes, allStrokes, disabled, o
         >
           <Plus />
         </Button>
-        {strokes !== null && (
+        {strokes !== null && !isLocked && (
           <Button
             type="button"
             variant="ghost"

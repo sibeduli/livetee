@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import { blob, check, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import type {
+  AwardCategory,
   DivisionMethod,
   PlayType,
   Scoring,
@@ -209,4 +210,44 @@ export const score = sqliteTable(
     uniqueIndex("score_team_idx").on(table.roundId, table.teamId, table.hole),
     check("score_owner", sql`(${table.playerId} is null) <> (${table.teamId} is null)`),
   ],
+);
+
+/** A score card that was compared with the paper card. While it is locked, its scores cannot change. */
+export const lockedCard = sqliteTable(
+  "locked_card",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    roundId: text("round_id")
+      .notNull()
+      .references(() => round.id, { onDelete: "cascade" }),
+    playerId: text("player_id").references(() => player.id, { onDelete: "cascade" }),
+    teamId: text("team_id").references(() => team.id, { onDelete: "cascade" }),
+    lockedBy: text("locked_by").references(() => user.id, { onDelete: "set null" }),
+    lockedAt: integer("locked_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("locked_card_player_idx").on(table.roundId, table.playerId),
+    uniqueIndex("locked_card_team_idx").on(table.roundId, table.teamId),
+    check("locked_card_owner", sql`(${table.playerId} is null) <> (${table.teamId} is null)`),
+  ],
+);
+
+/** A confirmed winner. The title is kept as text, so later changes to divisions never change a prize. */
+export const award = sqliteTable(
+  "award",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournament.id, { onDelete: "cascade" }),
+    category: text("category").$type<AwardCategory>().notNull(),
+    /** The division, or the name of a special prize. */
+    title: text("title"),
+    place: integer("place").notNull(),
+    playerId: text("player_id").references(() => player.id, { onDelete: "cascade" }),
+    teamId: text("team_id").references(() => team.id, { onDelete: "cascade" }),
+    decidedBy: text("decided_by").references(() => user.id, { onDelete: "set null" }),
+    decidedAt: integer("decided_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (table) => [index("award_tournament_idx").on(table.tournamentId)],
 );

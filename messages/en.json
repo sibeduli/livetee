@@ -26,7 +26,8 @@
     "breadcrumb": "You are here",
     "course": "Course",
     "tournaments": "Tournaments",
-    "scores": "Enter scores"
+    "scores": "Enter scores",
+    "validation": "Validation"
   },
   "Search": {
     "button": "Search",
@@ -729,7 +730,8 @@
       "par": "Par",
       "bogey": "Bogey",
       "doubleBogey": "Double bogey"
-    }
+    },
+    "locked": "Locked"
   },
   "Leaderboard": {
     "title": "Leaderboard",
@@ -756,6 +758,100 @@
     "thru": "Thru",
     "gross": "Gross",
     "net": "Nett",
-    "round": "Round {round}"
+    "round": "Round {round}",
+    "winners": "Winners"
+  },
+  "ScoreCheck": {
+    "title": "Validation",
+    "description": "Compare the scores with the paper cards, then decide the winners.",
+    "emptyTitle": "No tournaments yet",
+    "emptyDescription": "Tournaments appear here once they are running.",
+    "checkCards": "Check cards",
+    "winners": "Winners",
+    "back": "Back to the tournaments",
+    "backToCards": "Back to the cards",
+    "progress": "{done} of {total} cards are locked",
+    "search": "Search flight or name",
+    "status": "Status",
+    "statuses": {
+      "ready": "Ready to check",
+      "incomplete": "Not complete",
+      "locked": "Locked"
+    },
+    "notFound": "No cards found.",
+    "flight": "Flight {name}",
+    "holes": "{done} of {total} holes",
+    "hole": "Hole {hole}",
+    "par": "Par {par}",
+    "out": "Out",
+    "in": "In",
+    "total": "Total",
+    "cardHelp": "Compare with the signed paper card. Correct any number that is different, then lock.",
+    "lockedHelp": "This card is locked, so its scores cannot change.",
+    "changedFrom": "Was {strokes}",
+    "lock": "It matches, lock",
+    "saveAndLock": "Save corrections and lock",
+    "unlock": "Unlock",
+    "lockedBy": "Locked by {name}, {time}",
+    "lockedToast": "The card of {name} is locked.",
+    "unlockedToast": "The card is unlocked.",
+    "errors": {
+      "notFound": "The card was not found or someone else changed it. Reload the page.",
+      "incomplete": "Fill in all 18 holes with a number from 1 to 20.",
+      "hasWinners": "The winners are confirmed. Cancel the confirmation to change cards.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "Awards": {
+    "title": "Winners",
+    "description": "The app gives suggestions. The Technical Delegate decides.",
+    "back": "Back to the cards",
+    "notReady": "Cannot be confirmed yet",
+    "unlocked": "{count, plural, one {# card is} other {# cards are}} not locked.",
+    "nobody": "Nobody has completed all holes yet.",
+    "unfinished": "{count} did not complete all holes, so they are not counted.",
+    "bestGross": "Best Gross",
+    "gross": "Gross",
+    "net": "Nett",
+    "grossDivision": "Gross Division {division}",
+    "netDivision": "Nett Division {division}",
+    "help": {
+      "bestGross": "The fewest strokes of everyone.",
+      "gross": "By total strokes.",
+      "net": "By total strokes minus the handicap."
+    },
+    "place": "Place {place}",
+    "placeLabel": "Place",
+    "choose": "Choose the winner",
+    "ties": {
+      "playoff": "Same score: {names}. Hold a playoff, then choose the winner.",
+      "lastHoles": "Same score: {names}. This suggestion compares the last holes.",
+      "lowerHandicap": "Same score: {names}. This suggestion goes to the lower handicap.",
+      "shared": "Same score: {names}. They share the position.",
+      "undecided": "Same score: {names}. The chosen rule cannot decide, so choose yourself."
+    },
+    "specialTitle": "Special prizes",
+    "specialDescription": "Prizes without a winner are not shown.",
+    "nearestToPin": "Nearest to the Pin",
+    "longestDrive": "Longest Drive",
+    "specialName": "Name of the prize",
+    "winner": "Winner",
+    "remove": "Remove",
+    "addSpecial": "Add prize",
+    "confirm": "Confirm winners",
+    "confirmed": "The winners are confirmed and shown on the leaderboard.",
+    "confirmedBy": "Confirmed by {name}, {time}. The winners are shown on the leaderboard.",
+    "cancel": "Cancel confirmation",
+    "cancelTitle": "Cancel the confirmed winners?",
+    "cancelDescription": "The winners are no longer shown on the leaderboard, and every choice must be made again.",
+    "cancelled": "The confirmation is cancelled.",
+    "errors": {
+      "notFound": "Not found, or someone else changed it. Reload the page.",
+      "notFinished": "The tournament status is not Finished. Change it on the Tournaments page.",
+      "notLocked": "Some cards are not locked yet.",
+      "incomplete": "Choose a winner for every place, and name every special prize.",
+      "duplicate": "Someone is chosen twice in the same category.",
+      "failed": "Something went wrong. Please try again."
+    }
   }
 }
