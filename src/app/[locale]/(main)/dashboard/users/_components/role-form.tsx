@@ -7,15 +7,22 @@ import { SelectField } from "@/components/select-field";
 import { SubmitButton } from "@/components/submit-button";
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldError, FieldGroup } from "@/components/ui/field";
+import type { RoleOption } from "@/server/roles";
 import type { UserRow } from "@/server/users";
 
 import { setRoleAction } from "../actions";
 import { type RoleValues, roleSchema } from "./schemas";
-import { useRoleOptions } from "./use-role-options";
 
-export function RoleForm({ user, onClose }: { user: UserRow; onClose: () => void }) {
+export function RoleForm({
+  user,
+  roleOptions,
+  onClose,
+}: {
+  user: UserRow;
+  roleOptions: RoleOption[];
+  onClose: () => void;
+}) {
   const t = useTranslations("Users");
-  const roleOptions = useRoleOptions();
   const form = useForm<RoleValues>({ resolver: zodResolver(roleSchema), defaultValues: { role: user.role } });
   const { isSubmitting, errors } = form.formState;
 

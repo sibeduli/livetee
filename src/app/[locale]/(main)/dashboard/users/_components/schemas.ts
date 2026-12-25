@@ -1,9 +1,8 @@
 import { z } from "zod";
 
-import { ROLES } from "@/config/roles";
 import { emailSchema, nameSchema, passwordSchema } from "@/lib/schemas";
 
-export const roleSchema = z.object({ role: z.enum(ROLES) });
+export const roleSchema = z.object({ role: z.string().min(1) });
 export const temporaryPasswordSchema = z.object({ password: passwordSchema });
 export const addUserSchema = z.object({
   name: nameSchema,

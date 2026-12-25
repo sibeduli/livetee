@@ -1,5 +1,4 @@
 import type { ReactTable } from "@tanstack/react-table";
-import { useTranslations } from "next-intl";
 
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { DataTableFeatures } from "@/lib/data-table-features";
@@ -13,8 +12,6 @@ interface UsersGridProps {
 }
 
 export function UsersGrid({ table, onAction }: UsersGridProps) {
-  const t = useTranslations("Users.role");
-
   return (
     <div className="grid gap-4 px-4 @xl:grid-cols-2">
       {table.getRowModel().rows.map(({ id, original: user }) => (
@@ -27,7 +24,7 @@ export function UsersGrid({ table, onAction }: UsersGridProps) {
             </CardAction>
           </CardHeader>
           <CardContent className="flex flex-wrap items-center justify-between gap-2">
-            {t(user.role)}
+            {user.roleName}
             <StatusBadge status={user.status} />
           </CardContent>
         </Card>

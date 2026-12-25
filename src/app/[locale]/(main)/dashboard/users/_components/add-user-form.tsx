@@ -9,22 +9,22 @@ import { SelectField } from "@/components/select-field";
 import { SubmitButton } from "@/components/submit-button";
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldError, FieldGroup } from "@/components/ui/field";
+import { DEFAULT_ROLE } from "@/config/roles";
 import { generateTemporaryPassword } from "@/lib/temporary-password";
+import type { RoleOption } from "@/server/roles";
 
 import { addUserAction } from "../actions";
 import { PasswordField } from "./password-field";
 import { PasswordResult } from "./password-result";
 import { type AddUserValues, addUserSchema } from "./schemas";
-import { useRoleOptions } from "./use-role-options";
 
-export function AddUserForm() {
+export function AddUserForm({ roleOptions }: { roleOptions: RoleOption[] }) {
   const t = useTranslations("Users");
-  const roleOptions = useRoleOptions();
   const [initialPassword] = useState(generateTemporaryPassword);
   const [saved, setSaved] = useState<AddUserValues | null>(null);
   const form = useForm<AddUserValues>({
     resolver: zodResolver(addUserSchema),
-    defaultValues: { name: "", email: "", role: "user", password: initialPassword },
+    defaultValues: { name: "", email: "", role: DEFAULT_ROLE, password: initialPassword },
   });
   const { isSubmitting, errors } = form.formState;
 

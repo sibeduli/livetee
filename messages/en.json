@@ -68,10 +68,6 @@
     "actions": "Actions",
     "openActions": "Open actions for {name}",
     "save": "Save",
-    "role": {
-      "user": "User",
-      "admin": "Admin"
-    },
     "status": {
       "active": "Active",
       "waiting": "Must change password",
@@ -104,16 +100,37 @@
       "emailTaken": "This email is already used by another user.",
       "lastAdmin": "This is the only active admin. Make someone else an admin first.",
       "notFound": "This user was not found. Reload the page.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "roleNotFound": "This role no longer exists. Reload the page."
     },
     "emptyTitle": "No users found",
     "emptyDescription": "Try another name, or change the filters."
   },
   "Roles": {
     "title": "Roles",
-    "description": "Which pages each role can view.",
-    "emptyTitle": "No roles yet",
-    "emptyDescription": "Roles and their page access will appear here."
+    "description": "Choose which pages each role can open.",
+    "add": "Add role",
+    "edit": "Edit role",
+    "save": "Save",
+    "delete": "Delete",
+    "name": "Role name",
+    "nameHelp": "For example: Committee or Scorer.",
+    "pages": "Pages this role can open",
+    "adminOnly": "Only for admins",
+    "allPages": "All pages, always",
+    "noPages": "No pages yet",
+    "users": "{count, plural, =0 {No users} one {# user} other {# users}}",
+    "editDescription": "Changes apply immediately to everyone with this role.",
+    "saved": "The role has been saved.",
+    "deleteTitle": "Delete the role {name}?",
+    "deleteDescription": "This cannot be undone.",
+    "deleted": "The role {name} has been deleted.",
+    "errors": {
+      "nameTaken": "This name is already used. Choose another one.",
+      "inUse": "This role still has users. Give them another role first.",
+      "notFound": "This role was not found. Reload the page.",
+      "failed": "Something went wrong. Please try again."
+    }
   },
   "Login": {
     "title": "Sign in",
@@ -167,7 +184,8 @@
     "passwordRequired": "Enter your password.",
     "passwordTooShort": "Use at least 8 characters.",
     "passwordTooLong": "The password is too long.",
-    "passwordMismatch": "The two passwords are not the same."
+    "passwordMismatch": "The two passwords are not the same.",
+    "roleNameRequired": "Enter a name for the role."
   },
   "Table": {
     "all": "All",
@@ -187,5 +205,9 @@
     "submit": "Save password",
     "same": "Choose a password that is different from the temporary one.",
     "failed": "Something went wrong. Please try again."
+  },
+  "RoleNames": {
+    "admin": "Admin",
+    "user": "User"
   }
 }

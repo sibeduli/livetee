@@ -1,1 +1,19 @@
+import { primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
 export * from "./auth-schema";
+
+export const role = sqliteTable("role", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull().unique(),
+});
+
+export const rolePage = sqliteTable(
+  "role_page",
+  {
+    roleId: text("role_id")
+      .notNull()
+      .references(() => role.id, { onDelete: "cascade" }),
+    pageId: text("page_id").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.roleId, table.pageId] })],
+);

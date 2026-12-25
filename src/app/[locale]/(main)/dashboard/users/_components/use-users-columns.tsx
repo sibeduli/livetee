@@ -37,7 +37,7 @@ export function useUsersColumns(onAction: OnUserAction): ColumnDef<DataTableFeat
       accessorKey: "role",
       header: t("roleLabel"),
       filterFn: "equalsString",
-      cell: ({ row }) => t(`role.${row.original.role}`),
+      cell: ({ row }) => row.original.roleName,
     },
     {
       accessorKey: "status",

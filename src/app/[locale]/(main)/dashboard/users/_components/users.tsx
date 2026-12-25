@@ -16,11 +16,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import type { RoleOption } from "@/server/roles";
 import type { UserRow } from "@/server/users";
 
 import { setActiveAction } from "../actions";
 import { FilterSelect } from "./filter-select";
-import { useRoleOptions } from "./use-role-options";
 import { useUsersColumns } from "./use-users-columns";
 import { type OpenDialog, UserDialogs } from "./user-dialogs";
 import type { OnUserAction } from "./user-parts";
@@ -28,9 +28,8 @@ import { UsersGrid } from "./users-grid";
 
 const STATUSES = ["active", "waiting", "inactive"] as const;
 
-export function Users({ users }: { users: UserRow[] }) {
+export function Users({ users, roleOptions }: { users: UserRow[]; roleOptions: RoleOption[] }) {
   const t = useTranslations("Users");
-  const roleOptions = useRoleOptions();
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 20 });
@@ -122,7 +121,12 @@ export function Users({ users }: { users: UserRow[] }) {
         </CardContent>
       </Card>
 
-      <UserDialogs dialog={dialog} onClose={() => setDialog(null)} onDeactivate={(user) => setActive(user, false)} />
+      <UserDialogs
+        dialog={dialog}
+        roleOptions={roleOptions}
+        onClose={() => setDialog(null)}
+        onDeactivate={(user) => setActive(user, false)}
+      />
     </div>
   );
 }

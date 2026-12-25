@@ -68,10 +68,6 @@
     "actions": "Tindakan",
     "openActions": "Buka tindakan untuk {name}",
     "save": "Simpan",
-    "role": {
-      "user": "Pengguna",
-      "admin": "Admin"
-    },
     "status": {
       "active": "Aktif",
       "waiting": "Harus ganti kata sandi",
@@ -104,16 +100,37 @@
       "emailTaken": "Email ini sudah digunakan pengguna lain.",
       "lastAdmin": "Ini satu-satunya admin yang aktif. Jadikan orang lain admin terlebih dahulu.",
       "notFound": "Pengguna tidak ditemukan. Muat ulang halaman.",
-      "failed": "Terjadi kesalahan. Silakan coba lagi."
+      "failed": "Terjadi kesalahan. Silakan coba lagi.",
+      "roleNotFound": "Peran ini sudah tidak ada. Muat ulang halaman."
     },
     "emptyTitle": "Pengguna tidak ditemukan",
     "emptyDescription": "Coba nama lain, atau ubah filternya."
   },
   "Roles": {
     "title": "Peran",
-    "description": "Halaman yang dapat dilihat oleh setiap peran.",
-    "emptyTitle": "Belum ada peran",
-    "emptyDescription": "Peran dan akses halamannya akan muncul di sini."
+    "description": "Pilih halaman yang dapat dibuka oleh setiap peran.",
+    "add": "Tambah peran",
+    "edit": "Ubah peran",
+    "save": "Simpan",
+    "delete": "Hapus",
+    "name": "Nama peran",
+    "nameHelp": "Contoh: Panitia atau Pencatat Skor.",
+    "pages": "Halaman yang dapat dibuka",
+    "adminOnly": "Khusus admin",
+    "allPages": "Semua halaman, selalu",
+    "noPages": "Belum ada halaman",
+    "users": "{count, plural, =0 {Belum ada pengguna} other {# pengguna}}",
+    "editDescription": "Perubahan langsung berlaku untuk semua orang dengan peran ini.",
+    "saved": "Peran sudah disimpan.",
+    "deleteTitle": "Hapus peran {name}?",
+    "deleteDescription": "Tindakan ini tidak dapat dibatalkan.",
+    "deleted": "Peran {name} sudah dihapus.",
+    "errors": {
+      "nameTaken": "Nama ini sudah digunakan. Pilih nama lain.",
+      "inUse": "Peran ini masih memiliki pengguna. Beri mereka peran lain terlebih dahulu.",
+      "notFound": "Peran tidak ditemukan. Muat ulang halaman.",
+      "failed": "Terjadi kesalahan. Silakan coba lagi."
+    }
   },
   "Login": {
     "title": "Masuk",
@@ -167,7 +184,8 @@
     "passwordRequired": "Masukkan kata sandi Anda.",
     "passwordTooShort": "Gunakan minimal 8 karakter.",
     "passwordTooLong": "Kata sandi terlalu panjang.",
-    "passwordMismatch": "Kedua kata sandi tidak sama."
+    "passwordMismatch": "Kedua kata sandi tidak sama.",
+    "roleNameRequired": "Masukkan nama peran."
   },
   "Table": {
     "all": "Semua",
@@ -187,5 +205,9 @@
     "submit": "Simpan kata sandi",
     "same": "Gunakan kata sandi yang berbeda dari kata sandi sementara.",
     "failed": "Terjadi kesalahan. Silakan coba lagi."
+  },
+  "RoleNames": {
+    "admin": "Admin",
+    "user": "Pengguna"
   }
 }

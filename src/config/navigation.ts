@@ -27,7 +27,4 @@ export const navigation: NavigationGroup[] = [
   },
 ];
 
-export function canViewPage(role: string | null | undefined, pageId: PageId) {
-  const page = navigation.flatMap((group) => group.items).find((item) => item.id === pageId);
-  return page !== undefined && (!page.adminOnly || role === "admin");
-}
+export const pages = navigation.flatMap((group) => group.items);

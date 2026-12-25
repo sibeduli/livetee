@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+import { getRoleOptions } from "@/server/roles";
 import { requirePageAccess } from "@/server/session";
 import { listUsers } from "@/server/users";
 
@@ -13,5 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   await requirePageAccess("users");
-  return <Users users={listUsers()} />;
+  const roleOptions = await getRoleOptions();
+  const roleNames = new Map(roleOptions.map(({ value, label }) => [value, label]));
+  const users = listUsers().map((user) => ({ ...user, roleName: roleNames.get(user.role) ?? user.role }));
+
+  return <Users users={users} roleOptions={roleOptions} />;
 }

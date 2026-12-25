@@ -14,6 +14,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { APP_CONFIG } from "@/config/app-config";
+import type { PageId } from "@/config/navigation";
 import { useNavigation } from "@/hooks/use-navigation";
 import { Link } from "@/i18n/navigation";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
@@ -22,11 +23,12 @@ import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
 
 interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
-  user: { name: string; email: string; role?: string | null };
+  user: { name: string; email: string };
+  viewablePages: readonly PageId[];
 }
 
-export function AppSidebar({ user, ...props }: AppSidebarProps) {
-  const navigation = useNavigation(user.role);
+export function AppSidebar({ user, viewablePages, ...props }: AppSidebarProps) {
+  const navigation = useNavigation(viewablePages);
   const { setOpenMobile } = useSidebar();
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({

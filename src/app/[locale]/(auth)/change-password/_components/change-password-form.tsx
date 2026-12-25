@@ -5,10 +5,9 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
 import { FormField } from "@/components/form-field";
+import { SignOutButton } from "@/components/sign-out-button";
 import { SubmitButton } from "@/components/submit-button";
-import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
-import { useSignOut } from "@/hooks/use-sign-out";
 import { useRouter } from "@/i18n/navigation";
 
 import { changePasswordAction } from "../actions";
@@ -16,9 +15,7 @@ import { type ChangePasswordValues, changePasswordSchema } from "./change-passwo
 
 export function ChangePasswordForm() {
   const t = useTranslations("ChangePassword");
-  const tAccount = useTranslations("Account");
   const router = useRouter();
-  const signOut = useSignOut();
   const form = useForm<ChangePasswordValues>({
     resolver: zodResolver(changePasswordSchema),
     defaultValues: { password: "", confirmPassword: "" },
@@ -55,9 +52,7 @@ export function ChangePasswordForm() {
         />
         <FieldError>{errors.root?.message}</FieldError>
         <SubmitButton pending={isSubmitting}>{t("submit")}</SubmitButton>
-        <Button type="button" variant="ghost" onClick={signOut}>
-          {tAccount("signOut")}
-        </Button>
+        <SignOutButton />
       </FieldGroup>
     </form>
   );

@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 
-import { canViewPage, navigation } from "@/config/navigation";
+import { navigation, type PageId } from "@/config/navigation";
 
-export function useNavigation(role: string | null | undefined) {
+export function useNavigation(viewablePages: readonly PageId[]) {
   const t = useTranslations("Navigation");
 
   return navigation
@@ -10,7 +10,7 @@ export function useNavigation(role: string | null | undefined) {
       ...group,
       label: t(labelKey),
       items: items
-        .filter((item) => canViewPage(role, item.id))
+        .filter((item) => viewablePages.includes(item.id))
         .map(({ titleKey, ...item }) => ({ ...item, title: t(titleKey) })),
     }))
     .filter((group) => group.items.length > 0);

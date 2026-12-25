@@ -18,6 +18,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
+import type { PageId } from "@/config/navigation";
 import { useNavigation } from "@/hooks/use-navigation";
 import { useSwitchLocale } from "@/hooks/use-switch-locale";
 import { THEME_MODE_ICONS, useThemeMode } from "@/hooks/use-theme-mode";
@@ -29,7 +30,7 @@ const subscribe = () => () => undefined;
 const getShortcut = () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘ K" : "Ctrl K");
 const getServerShortcut = () => "Ctrl K";
 
-export function SearchDialog({ role }: { role: string | null | undefined }) {
+export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId[] }) {
   const shortcut = React.useSyncExternalStore(subscribe, getShortcut, getServerShortcut);
   const [open, setOpen] = React.useState(false);
   const t = useTranslations("Search");
@@ -38,7 +39,7 @@ export function SearchDialog({ role }: { role: string | null | undefined }) {
   const activeLocale = useLocale();
   const switchLocale = useSwitchLocale();
   const { themeMode, setPreference } = useThemeMode();
-  const navigation = useNavigation(role);
+  const navigation = useNavigation(viewablePages);
   const router = useRouter();
 
   React.useEffect(() => {

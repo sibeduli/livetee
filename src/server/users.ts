@@ -1,13 +1,14 @@
 import { and, eq, isNotNull, isNull, ne, or } from "drizzle-orm";
 
-import type { Role } from "@/config/roles";
+import { ADMIN_ROLE, DEFAULT_ROLE } from "@/config/roles";
 
 import { hashPassword, insertPassword, insertUser, type Transaction, writeTransaction } from "./accounts";
 import { auth } from "./auth";
 import { db } from "./db";
 import { account, session, user } from "./db/schema";
+import { roleExists } from "./roles";
 
-export type UserError = "emailTaken" | "lastAdmin" | "notFound";
+export type UserError = "emailTaken" | "lastAdmin" | "notFound" | "roleNotFound";
 type Result = UserError | null;
 
 const passwordOf = (userId: string) => and(eq(account.userId, userId), eq(account.providerId, "credential"));
@@ -28,7 +29,7 @@ export function listUsers() {
     .all()
     .map(({ banned, mustChangePassword, role, ...row }) => ({
       ...row,
-      role: (role ?? "user") as Role,
+      role: role ?? DEFAULT_ROLE,
       status: getStatus(banned, mustChangePassword),
     }));
 }
@@ -38,11 +39,11 @@ function getStatus(banned: boolean | null, mustChangePassword: boolean | null): 
   return mustChangePassword ? "waiting" : "active";
 }
 
-export type UserRow = ReturnType<typeof listUsers>[number];
+export type UserRow = ReturnType<typeof listUsers>[number] & { roleName: string };
 
 /** Admins without a password cannot sign in, so they do not count. */
 function isLastAdmin(tx: Transaction, userId: string) {
-  const isActiveAdmin = and(eq(user.role, "admin"), or(isNull(user.banned), eq(user.banned, false)));
+  const isActiveAdmin = and(eq(user.role, ADMIN_ROLE), or(isNull(user.banned), eq(user.banned, false)));
   const canSignIn = isNotNull(account.password);
   const admins = tx
     .selectDistinct({ id: user.id })
@@ -56,7 +57,7 @@ function isLastAdmin(tx: Transaction, userId: string) {
 export async function createUser(values: {
   name: string;
   email: string;
-  role: Role;
+  role: string;
   password: string;
 }): Promise<Result> {
   const { password, ...details } = values;
@@ -64,14 +65,16 @@ export async function createUser(values: {
 
   return writeTransaction((tx) => {
     if (tx.select({ id: user.id }).from(user).where(eq(user.email, details.email)).get()) return "emailTaken";
+    if (!roleExists(tx, details.role)) return "roleNotFound";
     insertUser(tx, { ...details, mustChangePassword: true }, hash);
     return null;
   });
 }
 
-export function setUserRole(userId: string, role: Role): Result {
+export function setUserRole(userId: string, role: string): Result {
   return writeTransaction((tx) => {
-    if (role !== "admin" && isLastAdmin(tx, userId)) return "lastAdmin";
+    if (!roleExists(tx, role)) return "roleNotFound";
+    if (role !== ADMIN_ROLE && isLastAdmin(tx, userId)) return "lastAdmin";
     return tx.update(user).set({ role }).where(eq(user.id, userId)).run().changes ? null : "notFound";
   });
 }
