@@ -66,13 +66,13 @@
     "welcome": "Welcome",
     "description": "Enter your email and password.",
     "email": "Email",
-    "emailPlaceholder": "name@example.com",
     "password": "Password",
     "remember": "Keep me signed in",
     "submit": "Sign in",
-    "invalidEmail": "Enter a valid email address.",
-    "passwordRequired": "Enter your password.",
-    "unavailable": "Sign-in is not available yet."
+    "wrongCredentials": "The email or password is not correct.",
+    "tooManyAttempts": "Too many attempts. Wait a moment, then try again.",
+    "deactivated": "This account is not active. Contact the site admin.",
+    "failed": "Something went wrong. Please try again."
   },
   "NotFound": {
     "title": "Page not found",
@@ -88,5 +88,31 @@
     "title": "Something went wrong",
     "description": "This page could not be shown. Please try again.",
     "action": "Try again"
+  },
+  "Setup": {
+    "title": "Create the first admin",
+    "description": "This page appears only once. The admin manages the site and its users.",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHelp": "At least 8 characters.",
+    "confirmPassword": "Repeat password",
+    "submit": "Create admin",
+    "closed": "An admin already exists. Please sign in instead.",
+    "invalid": "Some details are not correct. Please check the form.",
+    "failed": "Something went wrong. Please try again."
+  },
+  "Account": {
+    "signOut": "Sign out",
+    "signOutFailed": "Could not sign out. Please try again."
+  },
+  "Validation": {
+    "nameRequired": "Enter your name.",
+    "nameTooLong": "The name is too long.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Use at least 8 characters.",
+    "passwordTooLong": "The password is too long.",
+    "passwordMismatch": "The two passwords are not the same."
   }
 }

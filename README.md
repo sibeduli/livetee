@@ -2,7 +2,7 @@
 
 A web app for running golf tournaments in Indonesia. The site is in Indonesian (default) and English.
 
-**Status:** the site backbone is being built. Sign-in and golf features are not available yet.
+**Status:** the site backbone is being built. Sign-in works. Golf features are not available yet.
 
 ## Run it on your computer
 
@@ -10,10 +10,19 @@ You need Node.js 26 and npm.
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Before starting, fill in `BETTER_AUTH_SECRET` in `.env.local`. The file explains how.
+
+Then open http://localhost:3000. The first visit asks you to create the first admin.
+
+The database is one file, `data/livetee.db`. It is created and updated automatically when the server starts, and is never saved to Git.
+
+## Change the database structure
+
+Edit `src/server/db/schema.ts`, then run `npm run db:generate` and restart the server. Commit the new files in `drizzle/`.
 
 ## Change the text
 

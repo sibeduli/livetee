@@ -9,11 +9,13 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { getPreference } from "@/server/server-actions";
+import { requireUser } from "@/server/session";
 
 import { SearchDialog } from "./_components/header/search-dialog";
 import { AppSidebar } from "./_components/sidebar/app-sidebar";
 
 export default async function Layout({ children }: Readonly<{ children: ReactNode }>) {
+  const { name, email, role } = await requireUser();
   const cookieStore = await cookies();
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
   const [variant, collapsible] = await Promise.all([
@@ -30,7 +32,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
         } as React.CSSProperties
       }
     >
-      <AppSidebar variant={variant} collapsible={collapsible} />
+      <AppSidebar user={{ name, email, role }} variant={variant} collapsible={collapsible} />
       <SidebarInset
         className={cn(
           "[html[data-content-layout=centered]_&>*]:mx-auto",
@@ -55,7 +57,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
                 orientation="vertical"
                 className="mx-2 hidden data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center sm:block"
               />
-              <SearchDialog />
+              <SearchDialog role={role} />
             </div>
             <div className="flex items-center gap-2">
               <LanguageSwitcher />

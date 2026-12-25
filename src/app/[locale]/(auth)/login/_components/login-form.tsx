@@ -3,93 +3,76 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
-import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/form-field";
+import { SubmitButton } from "@/components/submit-button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { useRouter } from "@/i18n/navigation";
+import { authClient } from "@/lib/auth-client";
+
+const loginSchema = z.object({
+  email: z.email("emailInvalid"),
+  password: z.string().min(1, "passwordRequired"),
+  rememberMe: z.boolean(),
+});
+
+function getErrorKey({ status, code }: { status: number; code?: string }) {
+  if (status === 429) return "tooManyAttempts";
+  if (code === "BANNED_USER") return "deactivated";
+  return status === 401 ? "wrongCredentials" : "failed";
+}
 
 export function LoginForm() {
   const t = useTranslations("Login");
-  const formSchema = z.object({
-    email: z.email({ message: t("invalidEmail") }),
-    password: z.string().min(1, { message: t("passwordRequired") }),
-    remember: z.boolean().optional(),
+  const router = useRouter();
+  const form = useForm<z.infer<typeof loginSchema>>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "", rememberMe: false },
   });
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-      remember: false,
-    },
+  const { isSubmitting, errors } = form.formState;
+
+  const onSubmit = form.handleSubmit(async (values) => {
+    const { error } = await authClient.signIn.email(values);
+    if (error) {
+      form.setError("root", { message: t(getErrorKey(error)) });
+      return;
+    }
+    router.replace("/dashboard");
+    router.refresh();
   });
 
   return (
-    <form noValidate onSubmit={form.handleSubmit(() => toast.info(t("unavailable")))} className="flex flex-col gap-4">
-      <FieldGroup className="gap-4">
-        <Controller
-          control={form.control}
-          name="email"
-          render={({ field, fieldState }) => (
-            <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="login-email">{t("email")}</FieldLabel>
-              <Input
-                {...field}
-                id="login-email"
-                type="email"
-                placeholder={t("emailPlaceholder")}
-                autoComplete="email"
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
-        <Controller
+    <form noValidate onSubmit={onSubmit}>
+      <FieldGroup>
+        <FormField control={form.control} name="email" type="email" autoComplete="email" label={t("email")} />
+        <FormField
           control={form.control}
           name="password"
-          render={({ field, fieldState }) => (
-            <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="login-password">{t("password")}</FieldLabel>
-              <Input
-                {...field}
-                id="login-password"
-                type="password"
-                autoComplete="current-password"
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          type="password"
+          autoComplete="current-password"
+          label={t("password")}
         />
         <Controller
           control={form.control}
-          name="remember"
-          render={({ field, fieldState }) => (
-            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+          name="rememberMe"
+          render={({ field }) => (
+            <Field orientation="horizontal">
               <Checkbox
-                id="login-remember"
-                name={field.name}
+                id="rememberMe"
                 checked={field.value}
-                onCheckedChange={(checked) => field.onChange(Boolean(checked))}
-                aria-invalid={fieldState.invalid}
+                onCheckedChange={(checked) => field.onChange(!!checked)}
               />
-              <FieldContent>
-                <FieldLabel htmlFor="login-remember" className="font-normal">
-                  {t("remember")}
-                </FieldLabel>
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-              </FieldContent>
+              <FieldLabel htmlFor="rememberMe" className="min-h-11 items-center font-normal">
+                {t("remember")}
+              </FieldLabel>
             </Field>
           )}
         />
+        <FieldError>{errors.root?.message}</FieldError>
+        <SubmitButton pending={isSubmitting}>{t("submit")}</SubmitButton>
       </FieldGroup>
-      <Button className="w-full" type="submit">
-        {t("submit")}
-      </Button>
     </form>
   );
 }

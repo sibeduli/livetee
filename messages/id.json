@@ -66,13 +66,13 @@
     "welcome": "Selamat datang",
     "description": "Masukkan email dan kata sandi Anda.",
     "email": "Email",
-    "emailPlaceholder": "nama@contoh.com",
     "password": "Kata sandi",
     "remember": "Biarkan saya tetap masuk",
     "submit": "Masuk",
-    "invalidEmail": "Masukkan alamat email yang benar.",
-    "passwordRequired": "Masukkan kata sandi Anda.",
-    "unavailable": "Fitur masuk belum tersedia."
+    "wrongCredentials": "Email atau kata sandi salah.",
+    "tooManyAttempts": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+    "deactivated": "Akun ini tidak aktif. Hubungi admin situs.",
+    "failed": "Terjadi kesalahan. Silakan coba lagi."
   },
   "NotFound": {
     "title": "Halaman tidak ditemukan",
@@ -88,5 +88,31 @@
     "title": "Terjadi kesalahan",
     "description": "Halaman ini tidak dapat ditampilkan. Silakan coba lagi.",
     "action": "Coba lagi"
+  },
+  "Setup": {
+    "title": "Buat admin pertama",
+    "description": "Halaman ini hanya muncul sekali. Admin mengelola situs dan penggunanya.",
+    "name": "Nama lengkap",
+    "email": "Email",
+    "password": "Kata sandi",
+    "passwordHelp": "Minimal 8 karakter.",
+    "confirmPassword": "Ulangi kata sandi",
+    "submit": "Buat admin",
+    "closed": "Admin sudah ada. Silakan masuk.",
+    "invalid": "Ada data yang belum benar. Silakan periksa formulir.",
+    "failed": "Terjadi kesalahan. Silakan coba lagi."
+  },
+  "Account": {
+    "signOut": "Keluar",
+    "signOutFailed": "Gagal keluar. Silakan coba lagi."
+  },
+  "Validation": {
+    "nameRequired": "Masukkan nama Anda.",
+    "nameTooLong": "Nama terlalu panjang.",
+    "emailInvalid": "Masukkan alamat email yang benar.",
+    "passwordRequired": "Masukkan kata sandi Anda.",
+    "passwordTooShort": "Gunakan minimal 8 karakter.",
+    "passwordTooLong": "Kata sandi terlalu panjang.",
+    "passwordMismatch": "Kedua kata sandi tidak sama."
   }
 }

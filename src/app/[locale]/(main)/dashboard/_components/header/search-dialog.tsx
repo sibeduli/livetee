@@ -29,7 +29,7 @@ const subscribe = () => () => undefined;
 const getShortcut = () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘ K" : "Ctrl K");
 const getServerShortcut = () => "Ctrl K";
 
-export function SearchDialog() {
+export function SearchDialog({ role }: { role: string | null | undefined }) {
   const shortcut = React.useSyncExternalStore(subscribe, getShortcut, getServerShortcut);
   const [open, setOpen] = React.useState(false);
   const t = useTranslations("Search");
@@ -38,7 +38,7 @@ export function SearchDialog() {
   const activeLocale = useLocale();
   const switchLocale = useSwitchLocale();
   const { themeMode, setPreference } = useThemeMode();
-  const navigation = useNavigation();
+  const navigation = useNavigation(role);
   const router = useRouter();
 
   React.useEffect(() => {
