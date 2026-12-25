@@ -198,6 +198,8 @@ Owner decision (wins over the list below): build this page last, after the golf 
 - Tournaments are in `src/lib/tournament/` (options and form rules) and `src/server/tournaments.ts`. Rounds and divisions keep their id when an event is edited, so players and scores can point to them. When scores exist, removing a round or division, or going back to draft, needs an extra check.
 - Players belong to one tournament (`src/server/players.ts`). Pasting from Excel is in `src/lib/player/import.ts` and is checked again on the server. Handicap ranges use the handicap rounded to a whole number (12.5 becomes 13), and +2 is stored as -2.
 - In a scramble, players with the same team name form a team, and the team has one division.
+- Playing groups belong to one round (`src/server/groups.ts`, automatic grouping in `src/lib/group/generate.ts`). A player is in at most one group per round, a group has at most 4 players, and a scramble team always stays together. Making or copying groups replaces all groups of that round, so block this once scores exist.
+- Scores are entered by signed-in people whose role has the "Input skor" page. No QR codes or private links for score entry. The owner wants this kept simple.
 - Ties for prizes: each event chooses how to break them (playoff, comparing the last 9/6/3/1 holes, lower handicap, or shared). Playoff is the default. The app only suggests; the Technical Delegate makes the final decision and can always choose the winner by hand. Record who decided, and when.
 - "Technical Delegate" is a normal role made on the Roles page, not a role fixed in the code. It gets its power from access to the page where winners are decided.
 - A playoff is stored as extra holes for the tied players or teams, separate from the round scores, so it can be shown on the leaderboard and TV screens later.
@@ -232,7 +234,7 @@ Tournament setup, live score input on phones, leaderboard, clubhouse TV display,
 
 - Structure: optional series > tournament > one or more rounds > playing groups (up to 4 players) > scores per hole.
 - A typical event: 1 day, about 150 players, par 72, System 36, shotgun start, groups named 1A, 1B, 1C.
-- Divisions and handicap categories are separate from playing groups. The word "flight" is used for both in Indonesia, so never use it alone in the code or UI.
+- Divisions and handicap categories are separate from playing groups. The owner decided: on the site a playing group is called "Flight", and a division is never called that. In the code it stays `playingGroup`.
 - Tied players share a position (T4, T4, T4, then 7). Ranking comes from one shared function, so every page shows the same order.
 - Award names include their division. An event shows "Live" only while it is running.
 

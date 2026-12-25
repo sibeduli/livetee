@@ -149,3 +149,40 @@ export const player = sqliteTable(
   },
   (table) => [index("player_tournament_idx").on(table.tournamentId), index("player_team_idx").on(table.teamId)],
 );
+
+/** Up to four players who walk the course together in one round. */
+export const playingGroup = sqliteTable(
+  "playing_group",
+  {
+    id: text("id").primaryKey(),
+    roundId: text("round_id")
+      .notNull()
+      .references(() => round.id, { onDelete: "cascade" }),
+    startHole: integer("start_hole").notNull(),
+    /** Shotgun: several groups can start on one hole, as 1A and 1B. */
+    letter: text("letter"),
+    /** Tee time: the clock time of the first shot. */
+    teeTime: text("tee_time"),
+  },
+  (table) => [index("playing_group_round_idx").on(table.roundId)],
+);
+
+export const playingGroupMember = sqliteTable(
+  "playing_group_member",
+  {
+    roundId: text("round_id")
+      .notNull()
+      .references(() => round.id, { onDelete: "cascade" }),
+    playerId: text("player_id")
+      .notNull()
+      .references(() => player.id, { onDelete: "cascade" }),
+    groupId: text("group_id")
+      .notNull()
+      .references(() => playingGroup.id, { onDelete: "cascade" }),
+  },
+  // A player can only be in one group per round.
+  (table) => [
+    primaryKey({ columns: [table.roundId, table.playerId] }),
+    index("playing_group_member_group_idx").on(table.groupId),
+  ],
+);

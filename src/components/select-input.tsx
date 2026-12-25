@@ -7,7 +7,9 @@ interface SelectInputProps<Value extends string> {
   id: string;
   label: string;
   description?: string;
-  value: Value;
+  /** Shown while nothing is chosen yet. */
+  placeholder?: string;
+  value: Value | "";
   options: readonly { value: Value; label: string; icon?: ReactNode }[];
   onChange: (value: Value) => void;
 }
@@ -16,6 +18,7 @@ export function SelectInput<Value extends string>({
   id,
   label,
   description,
+  placeholder,
   value,
   options,
   onChange,
@@ -25,7 +28,7 @@ export function SelectInput<Value extends string>({
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Select value={value} onValueChange={(next) => onChange(next as Value)}>
         <SelectTrigger id={id} aria-describedby={description ? `${id}-help` : undefined}>
-          <SelectValue />
+          <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent position="popper">
           <SelectGroup>

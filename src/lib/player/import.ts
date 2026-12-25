@@ -11,7 +11,7 @@ const COLUMN_TITLES: Record<Column, string[]> = {
   name: ["nama", "name", "nama pemain", "nama lengkap", "pemain", "peserta", "player"],
   handicap: ["handicap", "hcp", "hdcp", "hc", "hdc", "handicap index"],
   gender: ["gender", "jenis kelamin", "l/p", "kelamin", "sex"],
-  division: ["divisi", "division", "kategori", "category", "flight"],
+  division: ["divisi", "division", "kategori", "category"],
   tee: ["tee", "tee box"],
   team: ["tim", "team", "nama tim", "regu"],
 };

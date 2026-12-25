@@ -56,6 +56,9 @@ export function getPlayers(tournamentId: string) {
         isScramble || event.divisionMethod === "system36" ? undefined : findDivision(divisions, row.player.handicap);
       return {
         id: row.player.id,
+        teamId: row.player.teamId,
+        handicap: row.player.handicap,
+        divisionId: (chosen ?? automatic)?.id ?? null,
         divisionName: (chosen ?? automatic)?.name ?? null,
         values: {
           name: row.player.name,

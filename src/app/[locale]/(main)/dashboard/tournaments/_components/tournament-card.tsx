@@ -1,4 +1,15 @@
-import { CalendarDays, CircleCheck, CirclePlay, DoorOpen, Flag, Pencil, PencilLine, Trash2, Users } from "lucide-react";
+import {
+  CalendarDays,
+  CircleCheck,
+  CirclePlay,
+  DoorOpen,
+  Flag,
+  LayoutGrid,
+  Pencil,
+  PencilLine,
+  Trash2,
+  Users,
+} from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
@@ -53,6 +64,12 @@ export function TournamentCard({ tournament, onDelete }: { tournament: Tournamen
           <Link prefetch={false} href={`/dashboard/tournaments/${tournament.id}/players`}>
             <Users data-icon="inline-start" />
             {t("players", { count: tournament.playerCount })}
+          </Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link prefetch={false} href={`/dashboard/tournaments/${tournament.id}/groups`}>
+            <LayoutGrid data-icon="inline-start" />
+            {t("groups")}
           </Link>
         </Button>
         <Button asChild variant="outline">
