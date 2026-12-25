@@ -1,4 +1,14 @@
-import { blob, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { blob, index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+import type {
+  DivisionMethod,
+  PlayType,
+  Scoring,
+  ScrambleLabel,
+  StartType,
+  TieBreak,
+  TournamentStatus,
+} from "@/lib/tournament/options";
 
 import { user } from "./auth-schema";
 
@@ -50,3 +60,59 @@ export const tee = sqliteTable("tee", {
   name: text("name").notNull(),
   position: integer("position").notNull(),
 });
+
+export const tournament = sqliteTable("tournament", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  status: text("status").$type<TournamentStatus>().notNull(),
+  playType: text("play_type").$type<PlayType>().notNull(),
+  /** Only a label to show on screen. It never changes the scoring. */
+  scrambleLabel: text("scramble_label").$type<ScrambleLabel>().notNull(),
+  scoring: text("scoring").$type<Scoring>().notNull(),
+  startType: text("start_type").$type<StartType>().notNull(),
+  divisionMethod: text("division_method").$type<DivisionMethod>().notNull(),
+  tieBreak: text("tie_break").$type<TieBreak>().notNull(),
+});
+
+export const round = sqliteTable(
+  "round",
+  {
+    id: text("id").primaryKey(),
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournament.id, { onDelete: "cascade" }),
+    /** A calendar date (2027-01-31) and a clock time (07:00) in the time zone of the course. */
+    date: text("date").notNull(),
+    startTime: text("start_time").notNull(),
+  },
+  (table) => [index("round_tournament_idx").on(table.tournamentId)],
+);
+
+export const division = sqliteTable(
+  "division",
+  {
+    id: text("id").primaryKey(),
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournament.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    position: integer("position").notNull(),
+    /** Both are empty when players are placed by hand, for example Ladies. */
+    minHandicap: integer("min_handicap"),
+    maxHandicap: integer("max_handicap"),
+  },
+  (table) => [index("division_tournament_idx").on(table.tournamentId)],
+);
+
+/** The par of each hole, copied when the event starts, so later changes to the course never change results. */
+export const tournamentHole = sqliteTable(
+  "tournament_hole",
+  {
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournament.id, { onDelete: "cascade" }),
+    number: integer("number").notNull(),
+    par: integer("par").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.tournamentId, table.number] })],
+);

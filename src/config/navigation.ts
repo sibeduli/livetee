@@ -1,9 +1,9 @@
-import { LandPlot, LayoutDashboard, Lock, type LucideIcon, Palette, UserCog, Users } from "lucide-react";
+import { LandPlot, LayoutDashboard, Lock, type LucideIcon, Palette, Trophy, UserCog, Users } from "lucide-react";
 import type { Messages } from "next-intl";
 
 type NavigationKey = keyof Messages["Navigation"];
 
-export type PageId = "dashboard" | "course" | "users" | "roles" | "appearance";
+export type PageId = "dashboard" | "tournaments" | "course" | "users" | "roles" | "appearance";
 
 interface NavigationGroup {
   id: number;
@@ -17,6 +17,7 @@ export const navigation: NavigationGroup[] = [
     labelKey: "main",
     items: [
       { id: "dashboard", titleKey: "dashboard", url: "/dashboard", icon: LayoutDashboard },
+      { id: "tournaments", titleKey: "tournaments", url: "/dashboard/tournaments", icon: Trophy },
       { id: "course", titleKey: "course", url: "/dashboard/course", icon: LandPlot },
     ],
   },
@@ -39,3 +40,8 @@ export const accountPage = {
   url: "/dashboard/settings",
   icon: UserCog,
 } satisfies { titleKey: NavigationKey; url: string; icon: LucideIcon };
+
+/** Also true for pages below it, such as one tournament. The dashboard itself only matches exactly. */
+export function isCurrentPage(url: string, pathname: string) {
+  return pathname === url || (url !== "/dashboard" && pathname.startsWith(`${url}/`));
+}

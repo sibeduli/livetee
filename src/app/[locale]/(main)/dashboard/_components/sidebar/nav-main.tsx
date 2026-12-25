@@ -9,6 +9,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { isCurrentPage } from "@/config/navigation";
 import type { NavGroup } from "@/hooks/use-navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -23,11 +24,11 @@ export function NavMain({ items }: { readonly items: readonly NavGroup[] }) {
         <SidebarMenu>
           {group.items.map((item) => (
             <SidebarMenuItem key={item.id}>
-              <SidebarMenuButton asChild tooltip={item.title} isActive={path === item.url}>
+              <SidebarMenuButton asChild tooltip={item.title} isActive={isCurrentPage(item.url, path)}>
                 <Link
                   prefetch={false}
                   href={item.url}
-                  aria-current={path === item.url ? "page" : undefined}
+                  aria-current={isCurrentPage(item.url, path) ? "page" : undefined}
                   onClick={() => setOpenMobile(false)}
                 >
                   <item.icon />

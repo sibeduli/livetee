@@ -10,14 +10,14 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { accountPage, type PageId, pages } from "@/config/navigation";
+import { accountPage, isCurrentPage, type PageId, pages } from "@/config/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export function PageBreadcrumb({ viewablePages }: { viewablePages: readonly PageId[] }) {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
   const [startPage, ...otherPages] = pages;
-  const current = [...otherPages, accountPage].find((page) => page.url === pathname);
+  const current = [...otherPages, accountPage].find((page) => isCurrentPage(page.url, pathname));
   if (!current || !viewablePages.includes(startPage.id)) return null;
 
   return (

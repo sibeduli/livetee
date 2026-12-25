@@ -24,7 +24,8 @@
     "settings": "My settings",
     "appearance": "Appearance",
     "breadcrumb": "You are here",
-    "course": "Course"
+    "course": "Course",
+    "tournaments": "Tournaments"
   },
   "Search": {
     "button": "Search",
@@ -200,7 +201,16 @@
     "linkLabelRequired": "Enter the text of the link.",
     "urlInvalid": "Enter a full address like https://example.com.",
     "courseNameRequired": "Enter the name of the golf course.",
-    "teeNameRequired": "Enter the name of the tee."
+    "teeNameRequired": "Enter the name of the tee.",
+    "tournamentNameRequired": "Enter the name of the tournament.",
+    "dateRequired": "Choose a date.",
+    "timeRequired": "Enter the start time.",
+    "divisionNameRequired": "Enter the name of the division.",
+    "divisionNameUsedTwice": "Another division already has this name.",
+    "handicapInvalid": "Use a number from 0 to 54.",
+    "handicapRangeIncomplete": "Fill in both, or leave both empty.",
+    "handicapRangeReversed": "This must be the same as or higher than the lowest handicap.",
+    "handicapRangeOverlap": "Some of these handicaps are already in another division."
   },
   "Table": {
     "all": "All",
@@ -440,5 +450,93 @@
     "checkForm": "Some details are not correct. Please check the form.",
     "failed": "Something went wrong. Please try again.",
     "totalPar": "Total par"
+  },
+  "Tournaments": {
+    "title": "Tournaments",
+    "description": "All tournaments on this course.",
+    "add": "Create tournament",
+    "edit": "Edit tournament",
+    "delete": "Delete",
+    "back": "Back to the list",
+    "save": "Save tournament",
+    "saved": "The tournament has been saved.",
+    "failed": "Something went wrong. Please try again.",
+    "checkForm": "Some details are not correct. Please check the form.",
+    "emptyTitle": "No tournaments yet",
+    "emptyDescription": "Create the first tournament to begin.",
+    "deleteTitle": "Delete {name}?",
+    "deleteDescription": "This cannot be undone.",
+    "deleted": "{name} has been deleted.",
+    "divisionCount": "{count, plural, =0 {No divisions} one {# division} other {# divisions}}",
+    "formDescription": "Players and playing groups are added after the tournament is saved.",
+    "generalTitle": "General",
+    "generalDescription": "The name and status of the tournament.",
+    "name": "Tournament name",
+    "nameHelp": "For example Independence Cup 2027.",
+    "status": "Status",
+    "statusHelp": "Visitors only see tournaments that are not a draft. Once running, the par of the course is locked for this tournament.",
+    "statuses": {
+      "draft": "Draft",
+      "open": "Open",
+      "running": "Running",
+      "finished": "Finished"
+    },
+    "roundsTitle": "Schedule",
+    "roundsDescription": "One round is 18 holes. Add rounds if the tournament lasts more than one day.",
+    "startType": "How it starts",
+    "startTypeHelp": "Shotgun: all groups start together on different holes. Tee time: groups start one after another.",
+    "startTypes": {
+      "shotgun": "Shotgun",
+      "teeTime": "Tee time"
+    },
+    "round": "Round {number}",
+    "date": "Date",
+    "startTime": "Start time ({zone})",
+    "addRound": "Add round",
+    "remove": "Remove",
+    "playTitle": "How to play",
+    "playDescription": "Decides how scores are entered and counted.",
+    "playType": "Type of play",
+    "playTypeHelp": "Individual: one score for each player. Scramble: one score for each team.",
+    "playTypes": {
+      "individual": "Individual",
+      "scramble": "Scramble"
+    },
+    "scrambleLabel": "Scramble label (optional)",
+    "scrambleLabelHelp": "Only shown as information. It does not change the scoring.",
+    "scrambleLabels": {
+      "none": "No label",
+      "bestBall": "Best ball",
+      "foursome": "Foursome",
+      "worstBall": "Worst ball"
+    },
+    "scoring": "How scores are counted",
+    "scoringHelp": "System 36 works out the handicap from the 18 holes played that day.",
+    "scorings": {
+      "strokePlay": "Stroke play",
+      "system36": "System 36"
+    },
+    "tieBreak": "If scores are equal",
+    "tieBreakHelp": "The app only gives a suggestion. The Technical Delegate decides the winner.",
+    "tieBreaks": {
+      "playoff": "Playoff",
+      "lastHoles": "Compare the last holes (9, 6, 3, 1)",
+      "lowerHandicap": "Lower handicap wins",
+      "shared": "Share the position"
+    },
+    "divisionsTitle": "Divisions",
+    "divisionsDescription": "Groups for ranking and prizes, for example A, B, C, Ladies or Senior. Leave the handicaps empty to choose players by hand, for example for Ladies.",
+    "divisionMethod": "Place players by",
+    "divisionMethodHelp": "With System 36, the division is only known after 18 holes.",
+    "divisionMethods": {
+      "handicap": "The handicap they already have",
+      "system36": "Their System 36 result"
+    },
+    "noDivisions": "No divisions yet. Without divisions, all players are in one ranking.",
+    "division": "Division {number}",
+    "divisionName": "Division name",
+    "minHandicap": "Handicap from",
+    "maxHandicap": "Handicap to",
+    "addDivision": "Add division"
   }
 }
