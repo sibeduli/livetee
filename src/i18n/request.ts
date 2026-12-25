@@ -12,6 +12,7 @@ export default getRequestConfig(async ({ locale: requestedLocale }) => {
 
   return {
     locale,
+    timeZone: "Asia/Jakarta",
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });

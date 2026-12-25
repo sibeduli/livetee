@@ -2,7 +2,6 @@
 
 import { EllipsisVertical, LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -14,8 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
-import { useRouter } from "@/i18n/navigation";
-import { authClient } from "@/lib/auth-client";
+import { useSignOut } from "@/hooks/use-sign-out";
 import { getInitials } from "@/lib/utils";
 
 export function NavUser({
@@ -28,17 +26,7 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar();
   const t = useTranslations("Account");
-  const router = useRouter();
-
-  const signOut = async () => {
-    const { error } = await authClient.signOut();
-    if (error) {
-      toast.error(t("signOutFailed"));
-      return;
-    }
-    router.replace("/login");
-    router.refresh();
-  };
+  const signOut = useSignOut();
 
   return (
     <SidebarMenu>

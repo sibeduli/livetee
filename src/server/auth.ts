@@ -8,5 +8,10 @@ import * as schema from "./db/schema";
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "sqlite", schema }),
   emailAndPassword: { enabled: true, disableSignUp: true },
+  user: {
+    additionalFields: {
+      mustChangePassword: { type: "boolean", required: false, defaultValue: false, input: false },
+    },
+  },
   plugins: [admin()],
 });

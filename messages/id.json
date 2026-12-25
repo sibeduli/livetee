@@ -4,7 +4,10 @@
     "notifications": "Pemberitahuan"
   },
   "Common": {
-    "close": "Tutup"
+    "close": "Tutup",
+    "cancel": "Batal",
+    "refresh": "Muat ulang",
+    "loading": "Memuat..."
   },
   "Navigation": {
     "main": "Menu utama",
@@ -52,8 +55,59 @@
   "Users": {
     "title": "Pengguna",
     "description": "Orang yang dapat masuk ke situs ini.",
-    "emptyTitle": "Belum ada pengguna",
-    "emptyDescription": "Akun admin dan staf akan muncul di sini."
+    "search": "Cari nama atau email",
+    "add": "Tambah pengguna",
+    "addDescription": "Pengguna dapat masuk setelah Anda memberikan kata sandi sementara.",
+    "name": "Nama lengkap",
+    "email": "Email",
+    "user": "Pengguna",
+    "roleLabel": "Peran",
+    "roleHelp": "Admin dapat mengelola pengguna dan pengaturan situs.",
+    "statusLabel": "Status",
+    "joined": "Ditambahkan",
+    "actions": "Tindakan",
+    "openActions": "Buka tindakan untuk {name}",
+    "save": "Simpan",
+    "role": {
+      "user": "Pengguna",
+      "admin": "Admin"
+    },
+    "status": {
+      "active": "Aktif",
+      "waiting": "Harus ganti kata sandi",
+      "inactive": "Tidak aktif"
+    },
+    "changeRole": "Ubah peran",
+    "roleChanged": "Peran {name} sudah diubah.",
+    "deactivate": "Nonaktifkan",
+    "deactivateTitle": "Nonaktifkan {name}?",
+    "deactivateDescription": "Pengguna langsung dikeluarkan dan tidak dapat masuk lagi sampai akunnya Anda aktifkan.",
+    "deactivated": "{name} sudah tidak aktif.",
+    "activate": "Aktifkan",
+    "activated": "{name} sudah aktif kembali.",
+    "password": {
+      "title": "Kata sandi sementara baru",
+      "description": "{name} akan dikeluarkan dan harus membuat kata sandi baru saat masuk berikutnya.",
+      "label": "Kata sandi sementara",
+      "help": "Gunakan saran ini atau ketik sendiri. Minimal 8 karakter.",
+      "generate": "Buat saran lain",
+      "save": "Simpan kata sandi",
+      "email": "Email",
+      "resultTitle": "Berikan kata sandi ini kepada pengguna",
+      "resultDescription": "Kata sandi hanya ditampilkan sekali. Pengguna harus menggantinya saat pertama kali masuk.",
+      "copy": "Salin",
+      "copied": "Sudah disalin.",
+      "copyFailed": "Gagal menyalin. Silakan catat kata sandinya.",
+      "copyText": "Email: {email}\nKata sandi sementara: {password}"
+    },
+    "errors": {
+      "emailTaken": "Email ini sudah digunakan pengguna lain.",
+      "lastAdmin": "Ini satu-satunya admin yang aktif. Jadikan orang lain admin terlebih dahulu.",
+      "notFound": "Pengguna tidak ditemukan. Muat ulang halaman.",
+      "failed": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "emptyTitle": "Pengguna tidak ditemukan",
+    "emptyDescription": "Coba nama lain, atau ubah filternya."
   },
   "Roles": {
     "title": "Peran",
@@ -114,5 +168,24 @@
     "passwordTooShort": "Gunakan minimal 8 karakter.",
     "passwordTooLong": "Kata sandi terlalu panjang.",
     "passwordMismatch": "Kedua kata sandi tidak sama."
+  },
+  "Table": {
+    "all": "Semua",
+    "rowsPerPage": "Baris per halaman",
+    "page": "Halaman {page} dari {total}",
+    "pagination": "Navigasi halaman",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "morePages": "Halaman lainnya"
+  },
+  "ChangePassword": {
+    "title": "Buat kata sandi Anda sendiri",
+    "description": "Anda masuk dengan kata sandi sementara. Buat kata sandi baru yang hanya Anda ketahui.",
+    "password": "Kata sandi baru",
+    "passwordHelp": "Minimal 8 karakter.",
+    "confirmPassword": "Ulangi kata sandi baru",
+    "submit": "Simpan kata sandi",
+    "same": "Gunakan kata sandi yang berbeda dari kata sandi sementara.",
+    "failed": "Terjadi kesalahan. Silakan coba lagi."
   }
 }

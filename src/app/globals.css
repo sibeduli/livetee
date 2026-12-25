@@ -50,6 +50,19 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
+  --animate-loading-bar: loading-bar 8s ease-out forwards;
+
+  @keyframes loading-bar {
+    from {
+      transform: scaleX(0);
+    }
+    10% {
+      transform: scaleX(0.5);
+    }
+    to {
+      transform: scaleX(0.95);
+    }
+  }
 }
 
 /* Default theme styles (used when no data-theme-preset is set or when 'default' is selected).

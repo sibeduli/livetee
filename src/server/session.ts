@@ -16,7 +16,9 @@ export const getSession = cache(async () => {
 
 export async function requireUser() {
   const session = await getSession();
-  return session?.user ?? redirect({ href: "/login", locale: await getLocale() });
+  if (!session) return redirect({ href: "/login", locale: await getLocale() });
+  if (session.user.mustChangePassword) return redirect({ href: "/change-password", locale: await getLocale() });
+  return session.user;
 }
 
 export async function requirePageAccess(pageId: PageId) {

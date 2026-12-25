@@ -4,7 +4,10 @@
     "notifications": "Notifications"
   },
   "Common": {
-    "close": "Close"
+    "close": "Close",
+    "cancel": "Cancel",
+    "refresh": "Refresh",
+    "loading": "Loading..."
   },
   "Navigation": {
     "main": "Main menu",
@@ -52,8 +55,59 @@
   "Users": {
     "title": "Users",
     "description": "People who can sign in to this site.",
-    "emptyTitle": "No users yet",
-    "emptyDescription": "Accounts for admins and staff will appear here."
+    "search": "Search name or email",
+    "add": "Add user",
+    "addDescription": "They can sign in as soon as you give them the temporary password.",
+    "name": "Full name",
+    "email": "Email",
+    "user": "User",
+    "roleLabel": "Role",
+    "roleHelp": "Admins can manage users and site settings.",
+    "statusLabel": "Status",
+    "joined": "Added on",
+    "actions": "Actions",
+    "openActions": "Open actions for {name}",
+    "save": "Save",
+    "role": {
+      "user": "User",
+      "admin": "Admin"
+    },
+    "status": {
+      "active": "Active",
+      "waiting": "Must change password",
+      "inactive": "Not active"
+    },
+    "changeRole": "Change role",
+    "roleChanged": "The role of {name} has been changed.",
+    "deactivate": "Deactivate",
+    "deactivateTitle": "Deactivate {name}?",
+    "deactivateDescription": "They are signed out now and cannot sign in again until you activate the account.",
+    "deactivated": "{name} is no longer active.",
+    "activate": "Activate",
+    "activated": "{name} is active again.",
+    "password": {
+      "title": "New temporary password",
+      "description": "{name} is signed out and must choose a new password at the next sign-in.",
+      "label": "Temporary password",
+      "help": "Use this suggestion or type your own. At least 8 characters.",
+      "generate": "Suggest another",
+      "save": "Save password",
+      "email": "Email",
+      "resultTitle": "Give this password to the user",
+      "resultDescription": "It is shown only once. The user must change it at the first sign-in.",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "copyFailed": "Could not copy. Please write it down.",
+      "copyText": "Email: {email}\nTemporary password: {password}"
+    },
+    "errors": {
+      "emailTaken": "This email is already used by another user.",
+      "lastAdmin": "This is the only active admin. Make someone else an admin first.",
+      "notFound": "This user was not found. Reload the page.",
+      "failed": "Something went wrong. Please try again."
+    },
+    "emptyTitle": "No users found",
+    "emptyDescription": "Try another name, or change the filters."
   },
   "Roles": {
     "title": "Roles",
@@ -114,5 +168,24 @@
     "passwordTooShort": "Use at least 8 characters.",
     "passwordTooLong": "The password is too long.",
     "passwordMismatch": "The two passwords are not the same."
+  },
+  "Table": {
+    "all": "All",
+    "rowsPerPage": "Rows per page",
+    "page": "Page {page} of {total}",
+    "pagination": "Page navigation",
+    "previous": "Previous page",
+    "next": "Next page",
+    "morePages": "More pages"
+  },
+  "ChangePassword": {
+    "title": "Choose your own password",
+    "description": "You signed in with a temporary password. Choose a new one that only you know.",
+    "password": "New password",
+    "passwordHelp": "At least 8 characters.",
+    "confirmPassword": "Repeat new password",
+    "submit": "Save password",
+    "same": "Choose a password that is different from the temporary one.",
+    "failed": "Something went wrong. Please try again."
   }
 }

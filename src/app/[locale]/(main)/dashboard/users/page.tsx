@@ -1,10 +1,10 @@
-import { Users } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { EmptyState } from "@/components/empty-state";
-import { PageHeader } from "@/components/page-header";
 import { requirePageAccess } from "@/server/session";
+import { listUsers } from "@/server/users";
+
+import { Users } from "./_components/users";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Users");
@@ -13,12 +13,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   await requirePageAccess("users");
-  const t = await getTranslations("Users");
-
-  return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title={t("title")} description={t("description")} />
-      <EmptyState icon={Users} title={t("emptyTitle")} description={t("emptyDescription")} className="border" />
-    </div>
-  );
+  return <Users users={listUsers()} />;
 }

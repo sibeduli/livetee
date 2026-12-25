@@ -1,15 +1,9 @@
 import { z } from "zod";
 
+import { confirmedPasswordFields, emailSchema, nameSchema, passwordMismatchIssue, passwordsMatch } from "@/lib/schemas";
+
 export const setupSchema = z
-  .object({
-    name: z.string().trim().min(1, "nameRequired").max(100, "nameTooLong"),
-    email: z.email("emailInvalid").toLowerCase(),
-    password: z.string().min(8, "passwordTooShort").max(128, "passwordTooLong"),
-    confirmPassword: z.string(),
-  })
-  .refine((values) => values.password === values.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "passwordMismatch",
-  });
+  .object({ name: nameSchema, email: emailSchema, ...confirmedPasswordFields })
+  .refine(passwordsMatch, passwordMismatchIssue);
 
 export type SetupValues = z.infer<typeof setupSchema>;
