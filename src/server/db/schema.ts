@@ -251,3 +251,19 @@ export const award = sqliteTable(
   },
   (table) => [index("award_tournament_idx").on(table.tournamentId)],
 );
+
+/** A TV in the clubhouse. The state is stored, so a TV recovers after a refresh or a lost connection. */
+export const tvScreen = sqliteTable("tv_screen", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  /** The secret part of the public link. A new code stops the old link. */
+  code: text("code").notNull().unique(),
+  tournamentId: text("tournament_id").references(() => tournament.id, { onDelete: "set null" }),
+  /** How many people to show per ranking. */
+  rowLimit: integer("row_limit").notNull(),
+  secondsPerSlide: integer("seconds_per_slide").notNull(),
+  isPlaying: integer("is_playing", { mode: "boolean" }).notNull(),
+  /** The slide that was on at slideAt. TVs count on from there by themselves. */
+  slide: integer("slide").notNull(),
+  slideAt: integer("slide_at", { mode: "timestamp_ms" }).notNull(),
+});

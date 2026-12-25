@@ -7,6 +7,7 @@ import {
   Palette,
   ShieldCheck,
   Trophy,
+  Tv,
   UserCog,
   Users,
 } from "lucide-react";
@@ -15,7 +16,7 @@ import type { Messages } from "next-intl";
 type NavigationKey = keyof Messages["Navigation"];
 
 export type PageId =
-  "dashboard" | "tournaments" | "scores" | "validation" | "course" | "users" | "roles" | "appearance";
+  "dashboard" | "tournaments" | "scores" | "validation" | "screens" | "course" | "users" | "roles" | "appearance";
 
 interface NavigationGroup {
   id: number;
@@ -32,6 +33,7 @@ export const navigation: NavigationGroup[] = [
       { id: "tournaments", titleKey: "tournaments", url: "/dashboard/tournaments", icon: Trophy },
       { id: "scores", titleKey: "scores", url: "/dashboard/scores", icon: ClipboardPen },
       { id: "validation", titleKey: "validation", url: "/dashboard/validation", icon: ShieldCheck },
+      { id: "screens", titleKey: "screens", url: "/dashboard/screens", icon: Tv },
       { id: "course", titleKey: "course", url: "/dashboard/course", icon: LandPlot },
     ],
   },

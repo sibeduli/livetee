@@ -2,13 +2,14 @@ import { Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useAwardTitle } from "@/hooks/use-award-title";
+import { groupBy } from "@/lib/group-by";
 import type { PublicWinner } from "@/server/winners";
 
 /** Confirmed winners, grouped by prize. */
 export function WinnerList({ winners }: { winners: PublicWinner[] }) {
   const t = useTranslations("Awards");
   const getTitle = useAwardTitle();
-  const groups = Map.groupBy(winners, getTitle);
+  const groups = groupBy(winners, getTitle);
 
   return (
     <ul className="grid gap-3 sm:grid-cols-2">

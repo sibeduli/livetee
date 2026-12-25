@@ -30,14 +30,27 @@ export function SiteSettingsProvider({ children, ...settings }: SiteSettings & {
   return <SiteSettingsContext value={settings}>{children}</SiteSettingsContext>;
 }
 
-export function SiteLogo({ size }: { size: "small" | "large" }) {
+/** The TV size follows the height of the screen. */
+const LOGO_SIZES = {
+  small: { image: "size-8 shrink-0", icon: "size-5" },
+  large: { image: "h-20 w-40", icon: "size-12" },
+  tv: { image: "h-[9vh] w-[14vh] shrink-0", icon: "size-[8vh] shrink-0" },
+};
+
+export function SiteLogo({ size }: { size: keyof typeof LOGO_SIZES }) {
   const { logoUrl, darkLogoUrl } = useSiteSettings();
-  const sizeClass = size === "large" ? "h-20 w-40 object-contain" : "size-8 shrink-0 object-contain";
   const image = (url: string, className?: string) => (
-    <Image unoptimized src={url} alt="" width={160} height={80} className={cn(sizeClass, className)} />
+    <Image
+      unoptimized
+      src={url}
+      alt=""
+      width={160}
+      height={80}
+      className={cn("object-contain", LOGO_SIZES[size].image, className)}
+    />
   );
 
-  if (!logoUrl) return <LandPlot aria-hidden className={size === "large" ? "size-12" : "size-5"} />;
+  if (!logoUrl) return <LandPlot aria-hidden className={LOGO_SIZES[size].icon} />;
   if (!darkLogoUrl) return image(logoUrl);
   return (
     <>
