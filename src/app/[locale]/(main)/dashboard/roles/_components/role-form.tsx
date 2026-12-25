@@ -67,7 +67,10 @@ export function RoleForm({ role, onClose }: { role: RoleRow | null; onClose: () 
                         field.onChange(checked ? [...field.value, page.id] : field.value.filter((id) => id !== page.id))
                       }
                     />
-                    <FieldLabel htmlFor={`page-${page.id}`} className="min-h-11 flex-1 items-center font-normal">
+                    <FieldLabel
+                      htmlFor={`page-${page.id}`}
+                      className="min-h-(--control-height) flex-1 items-center font-normal"
+                    >
                       {tNavigation(page.titleKey)}
                       {page.adminOnly && <span className="text-muted-foreground">({t("adminOnly")})</span>}
                     </FieldLabel>

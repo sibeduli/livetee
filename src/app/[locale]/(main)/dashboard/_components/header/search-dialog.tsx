@@ -18,6 +18,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
+import { useUnsavedChanges } from "@/components/unsaved-changes";
 import { accountPage, type PageId } from "@/config/navigation";
 import { useNavigation } from "@/hooks/use-navigation";
 import { useSwitchLocale } from "@/hooks/use-switch-locale";
@@ -42,6 +43,7 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
   const { themeMode, setThemeMode } = useThemeMode();
   const navigation = useNavigation(viewablePages);
   const router = useRouter();
+  const { guard } = useUnsavedChanges();
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -81,7 +83,11 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
               <React.Fragment key={group.id}>
                 <CommandGroup heading={group.label}>
                   {group.items.map((item) => (
-                    <CommandItem key={item.id} value={item.title} onSelect={() => run(() => router.push(item.url))}>
+                    <CommandItem
+                      key={item.id}
+                      value={item.title}
+                      onSelect={() => run(() => guard(() => router.push(item.url)))}
+                    >
                       <item.icon />
                       {item.title}
                     </CommandItem>
@@ -93,7 +99,7 @@ export function SearchDialog({ viewablePages }: { viewablePages: readonly PageId
             <CommandGroup heading={tNavigation("account")}>
               <CommandItem
                 value={tNavigation(accountPage.titleKey)}
-                onSelect={() => run(() => router.push(accountPage.url))}
+                onSelect={() => run(() => guard(() => router.push(accountPage.url)))}
               >
                 <accountPage.icon />
                 {tNavigation(accountPage.titleKey)}

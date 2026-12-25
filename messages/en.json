@@ -19,7 +19,8 @@
     "menu": "Menu",
     "menuDescription": "Choose a page to open.",
     "account": "Your account",
-    "settings": "My settings"
+    "settings": "My settings",
+    "appearance": "Appearance"
   },
   "Search": {
     "button": "Search",
@@ -188,7 +189,9 @@
     "passwordTooLong": "The password is too long.",
     "passwordMismatch": "The two passwords are not the same.",
     "roleNameRequired": "Enter a name for the role.",
-    "currentPasswordRequired": "Enter your current password."
+    "currentPasswordRequired": "Enter your current password.",
+    "siteNameRequired": "Enter the name of the site.",
+    "colorInvalid": "Enter a color code like #15803d."
   },
   "Table": {
     "all": "All",
@@ -223,7 +226,7 @@
   "Settings": {
     "title": "My settings",
     "description": "These settings are only for you.",
-    "displayTitle": "Display",
+    "displayTitle": "Your display",
     "displayDescription": "Changes are saved right away and follow you to your other devices.",
     "language": "Language",
     "languageHelp": "The language of menus and text.",
@@ -247,5 +250,85 @@
     "wrongPassword": "The current password is not correct.",
     "same": "Choose a password that is different from the current one.",
     "failed": "Something went wrong. Please try again."
+  },
+  "UnsavedChanges": {
+    "title": "Leave without saving?",
+    "description": "Your changes on this page are not saved yet and will be lost.",
+    "leave": "Leave page"
+  },
+  "Preview": {
+    "menuActive": "Dashboard",
+    "menuOther": "Users",
+    "title": "Sample list",
+    "description": "This is how your site will look.",
+    "name": "Name",
+    "status": "Status",
+    "done": "Done",
+    "waiting": "Waiting",
+    "field": "Sample field",
+    "placeholder": "Type here",
+    "help": "A short explanation looks like this.",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "Appearance": {
+    "title": "Appearance",
+    "description": "Change how the site looks for everyone, including visitors.",
+    "showPreview": "Show preview",
+    "preview": "Preview",
+    "previewDescription": "Nothing changes for others until you save.",
+    "reset": "Reset to default",
+    "resetTitle": "Reset the appearance?",
+    "resetDescription": "The site name, logo, color and all other appearance settings go back to the start for everyone.",
+    "resetDone": "The appearance is back to the default.",
+    "unsaved": "You have unsaved changes.",
+    "save": "Save",
+    "saved": "The new appearance is live.",
+    "presetTitle": "Ready-made styles",
+    "presetDescription": "Pick one to start. Sizes, spacing and contrast are set for you.",
+    "presets": {
+      "standard": {
+        "name": "Standard",
+        "description": "Normal text and spacing."
+      },
+      "readable": {
+        "name": "Easy to read",
+        "description": "Larger text, more space, strong contrast and calmer movement. Recommended if many users are older."
+      },
+      "compact": {
+        "name": "Compact",
+        "description": "Normal text with less space, so more fits on the screen."
+      }
+    },
+    "identityTitle": "Name and logo",
+    "identityDescription": "Shown in the menu, on the sign-in page and in the browser tab.",
+    "siteName": "Site name",
+    "siteNameHelp": "Keep it short, so it fits on phones.",
+    "logo": "Logo",
+    "logoChoose": "Choose logo",
+    "logoReplace": "Replace logo",
+    "logoRemove": "Remove logo",
+    "logoHelp": "PNG, JPG or WebP, up to 500 KB. A transparent background looks best.",
+    "colorTitle": "Main color",
+    "colorDescription": "Used for buttons and important parts.",
+    "color": "Color",
+    "colorHelp": "These colors are all easy to read.",
+    "colors": {
+      "golfGreen": "Golf green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "navy": "Navy",
+      "purple": "Purple",
+      "maroon": "Maroon",
+      "orange": "Orange",
+      "black": "Black"
+    },
+    "customColor": "Your own color code",
+    "customColorHelp": "For example #15803d. In dark mode the color is made lighter if needed.",
+    "colorWarning": "This color is hard to read on a white background. Choose a darker one.",
+    "errors": {
+      "imageInvalid": "Use a PNG, JPG or WebP picture of up to 500 KB.",
+      "failed": "Something went wrong. Please try again."
+    }
   }
 }

@@ -19,7 +19,8 @@
     "menu": "Menu",
     "menuDescription": "Pilih halaman yang ingin dibuka.",
     "account": "Akun Anda",
-    "settings": "Pengaturan saya"
+    "settings": "Pengaturan saya",
+    "appearance": "Tampilan"
   },
   "Search": {
     "button": "Cari",
@@ -188,7 +189,9 @@
     "passwordTooLong": "Kata sandi terlalu panjang.",
     "passwordMismatch": "Kedua kata sandi tidak sama.",
     "roleNameRequired": "Masukkan nama peran.",
-    "currentPasswordRequired": "Masukkan kata sandi Anda saat ini."
+    "currentPasswordRequired": "Masukkan kata sandi Anda saat ini.",
+    "siteNameRequired": "Masukkan nama situs.",
+    "colorInvalid": "Masukkan kode warna seperti #15803d."
   },
   "Table": {
     "all": "Semua",
@@ -223,7 +226,7 @@
   "Settings": {
     "title": "Pengaturan saya",
     "description": "Pengaturan ini hanya berlaku untuk Anda.",
-    "displayTitle": "Tampilan",
+    "displayTitle": "Tampilan untuk Anda",
     "displayDescription": "Perubahan langsung disimpan dan berlaku juga di perangkat Anda yang lain.",
     "language": "Bahasa",
     "languageHelp": "Bahasa untuk menu dan teks.",
@@ -247,5 +250,85 @@
     "wrongPassword": "Kata sandi saat ini salah.",
     "same": "Gunakan kata sandi yang berbeda dari yang sekarang.",
     "failed": "Terjadi kesalahan. Silakan coba lagi."
+  },
+  "UnsavedChanges": {
+    "title": "Tinggalkan tanpa menyimpan?",
+    "description": "Perubahan di halaman ini belum disimpan dan akan hilang.",
+    "leave": "Tinggalkan halaman"
+  },
+  "Preview": {
+    "menuActive": "Dasbor",
+    "menuOther": "Pengguna",
+    "title": "Contoh daftar",
+    "description": "Seperti inilah tampilan situs Anda.",
+    "name": "Nama",
+    "status": "Status",
+    "done": "Selesai",
+    "waiting": "Menunggu",
+    "field": "Contoh isian",
+    "placeholder": "Ketik di sini",
+    "help": "Penjelasan singkat terlihat seperti ini.",
+    "save": "Simpan",
+    "cancel": "Batal"
+  },
+  "Appearance": {
+    "title": "Tampilan",
+    "description": "Ubah tampilan situs untuk semua orang, termasuk pengunjung.",
+    "showPreview": "Lihat pratinjau",
+    "preview": "Pratinjau",
+    "previewDescription": "Tidak ada yang berubah untuk orang lain sampai Anda menyimpan.",
+    "reset": "Reset ke default",
+    "resetTitle": "Reset tampilan?",
+    "resetDescription": "Nama situs, logo, warna, dan semua pengaturan tampilan lain kembali seperti semula untuk semua orang.",
+    "resetDone": "Tampilan sudah kembali seperti semula.",
+    "unsaved": "Ada perubahan yang belum disimpan.",
+    "save": "Simpan",
+    "saved": "Tampilan baru sudah berlaku.",
+    "presetTitle": "Gaya siap pakai",
+    "presetDescription": "Pilih satu untuk memulai. Ukuran, jarak, dan kontras diatur otomatis.",
+    "presets": {
+      "standard": {
+        "name": "Standar",
+        "description": "Teks dan jarak normal."
+      },
+      "readable": {
+        "name": "Mudah Dibaca",
+        "description": "Teks lebih besar, jarak lebih lega, kontras kuat, dan gerakan lebih tenang. Disarankan jika banyak pengguna berusia lanjut."
+      },
+      "compact": {
+        "name": "Ringkas",
+        "description": "Teks normal dengan jarak lebih rapat, sehingga lebih banyak yang terlihat."
+      }
+    },
+    "identityTitle": "Nama dan logo",
+    "identityDescription": "Terlihat di menu, halaman masuk, dan tab browser.",
+    "siteName": "Nama situs",
+    "siteNameHelp": "Gunakan nama singkat agar muat di ponsel.",
+    "logo": "Logo",
+    "logoChoose": "Pilih logo",
+    "logoReplace": "Ganti logo",
+    "logoRemove": "Hapus logo",
+    "logoHelp": "PNG, JPG, atau WebP, maksimal 500 KB. Latar transparan terlihat paling bagus.",
+    "colorTitle": "Warna utama",
+    "colorDescription": "Digunakan untuk tombol dan bagian penting.",
+    "color": "Warna",
+    "colorHelp": "Semua warna ini mudah dibaca.",
+    "colors": {
+      "golfGreen": "Hijau golf",
+      "teal": "Hijau toska",
+      "blue": "Biru",
+      "navy": "Biru tua",
+      "purple": "Ungu",
+      "maroon": "Merah marun",
+      "orange": "Oranye",
+      "black": "Hitam"
+    },
+    "customColor": "Kode warna sendiri",
+    "customColorHelp": "Contoh: #15803d. Dalam mode gelap, warna dibuat lebih terang jika perlu.",
+    "colorWarning": "Warna ini sulit dibaca di latar putih. Pilih warna yang lebih gelap.",
+    "errors": {
+      "imageInvalid": "Gunakan gambar PNG, JPG, atau WebP maksimal 500 KB.",
+      "failed": "Terjadi kesalahan. Silakan coba lagi."
+    }
   }
 }

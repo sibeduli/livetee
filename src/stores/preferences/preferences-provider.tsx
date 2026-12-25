@@ -50,14 +50,15 @@ export function PreferencesStoreProvider({
   // The boot script only runs on a full page load. React rebuilds <html> on a language switch or a missing page,
   // so saved preferences are applied again before the browser paints.
   useLayoutEffect(() => {
-    for (const key of PREFERENCE_KEYS) applyPreference(key, parsePreference(key, getClientCookie(key)));
+    for (const key of PREFERENCE_KEYS)
+      applyPreference(key, parsePreference(key, getClientCookie(key) ?? initialValues[key]));
 
     store.setState({
       values: readDomPreferences(),
       resolvedThemeMode: document.documentElement.classList.contains("dark") ? "dark" : "light",
       isSynced: true,
     });
-  }, [store]);
+  }, [store, initialValues]);
 
   useEffect(() => {
     let unsubscribeMedia: (() => void) | undefined;

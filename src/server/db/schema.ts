@@ -1,4 +1,4 @@
-import { primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { blob, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 import { user } from "./auth-schema";
 
@@ -27,4 +27,15 @@ export const userPreference = sqliteTable("user_preference", {
   themeMode: text("theme_mode"),
   textSize: text("text_size"),
   locale: text("locale"),
+});
+
+export const siteSetting = sqliteTable("site_setting", {
+  key: text("key").primaryKey(),
+  value: text("value", { mode: "json" }).notNull(),
+});
+
+export const image = sqliteTable("image", {
+  id: text("id").primaryKey(),
+  mimeType: text("mime_type").notNull(),
+  data: blob("data", { mode: "buffer" }).notNull(),
 });

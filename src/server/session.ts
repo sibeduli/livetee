@@ -1,11 +1,9 @@
 import { cache } from "react";
 
 import { headers } from "next/headers";
-
-import { getLocale } from "next-intl/server";
+import { redirect } from "next/navigation";
 
 import { type PageId, pages } from "@/config/navigation";
-import { redirect } from "@/i18n/navigation";
 
 import { auth } from "./auth";
 import { getViewablePages } from "./roles";
@@ -15,10 +13,11 @@ export const getSession = cache(async () => {
   return session?.user.banned ? null : session;
 });
 
+// Next.js cannot tell the language inside a server action, so these redirects leave it to src/proxy.ts.
 export async function requireUser() {
   const session = await getSession();
-  if (!session) return redirect({ href: "/login", locale: await getLocale() });
-  if (session.user.mustChangePassword) return redirect({ href: "/change-password", locale: await getLocale() });
+  if (!session) return redirect("/login");
+  if (session.user.mustChangePassword) return redirect("/change-password");
   return session.user;
 }
 
@@ -29,5 +28,5 @@ export async function requirePageAccess(pageId: PageId) {
   if (viewablePages.includes(pageId)) return user;
 
   const startPage = pageId === "dashboard" && pages.find((page) => viewablePages.includes(page.id));
-  return redirect({ href: startPage ? startPage.url : "/unauthorized", locale: await getLocale() });
+  return redirect(startPage ? startPage.url : "/unauthorized");
 }

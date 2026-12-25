@@ -142,6 +142,14 @@ Technical:
 - No custom CSS field: it can break the site and is a security risk.
 - Check admin permission on the server when saving. Validate uploaded file type and size. Do not accept SVG uploads.
 
+How it works in the code:
+- Built in two parts. Part 1 (done): presets, site name, logo, main color, live preview, save bar, reset. Part 2: everything under "Pengaturan lanjutan".
+- Settings, defaults and presets are in `src/lib/appearance/settings.ts`. `html-attributes.ts` turns them into attributes and variables on `<html>`, and `globals.css` defines what those do.
+- Use `--control-height`, `--cell-padding`, `--field-gap` and `--card-padding` instead of fixed heights, so the spacing setting works everywhere.
+- The live preview is a frame showing `/appearance-preview`, so unsaved settings never touch the real page.
+- Uploaded images are stored in the database (`image` table) and served by `/api/images/[id]`.
+- Test every visual change in light and dark mode, on desktop and at 360px, with the "Mudah Dibaca" preset too.
+
 ## Data backup page "Cadangan data" (admin only)
 
 - "Unduh cadangan" downloads one JSON file with all app data (small images such as logos embedded): appearance settings, uploaded images, roles, page permissions, users' names, emails and roles. It has a format version and creation date.

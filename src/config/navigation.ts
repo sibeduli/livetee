@@ -1,9 +1,9 @@
-import { LayoutDashboard, Lock, type LucideIcon, UserCog, Users } from "lucide-react";
+import { LayoutDashboard, Lock, type LucideIcon, Palette, UserCog, Users } from "lucide-react";
 import type { Messages } from "next-intl";
 
 type NavigationKey = keyof Messages["Navigation"];
 
-export type PageId = "dashboard" | "users" | "roles";
+export type PageId = "dashboard" | "users" | "roles" | "appearance";
 
 interface NavigationGroup {
   id: number;
@@ -23,6 +23,7 @@ export const navigation: NavigationGroup[] = [
     items: [
       { id: "users", titleKey: "users", url: "/dashboard/users", icon: Users, adminOnly: true },
       { id: "roles", titleKey: "roles", url: "/dashboard/roles", icon: Lock, adminOnly: true },
+      { id: "appearance", titleKey: "appearance", url: "/dashboard/appearance", icon: Palette, adminOnly: true },
     ],
   },
 ];

@@ -65,7 +65,7 @@ export function LoginForm() {
                 checked={field.value}
                 onCheckedChange={(checked) => field.onChange(!!checked)}
               />
-              <FieldLabel htmlFor="rememberMe" className="min-h-11 items-center font-normal">
+              <FieldLabel htmlFor="rememberMe" className="min-h-(--control-height) items-center font-normal">
                 {t("remember")}
               </FieldLabel>
             </Field>

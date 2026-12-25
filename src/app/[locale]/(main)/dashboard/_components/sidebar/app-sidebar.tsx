@@ -1,8 +1,8 @@
 "use client";
 
-import { LandPlot } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
+import { SiteLogo, useSiteBrand } from "@/components/site-brand";
 import {
   Sidebar,
   SidebarContent,
@@ -13,7 +13,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { APP_CONFIG } from "@/config/app-config";
 import type { PageId } from "@/config/navigation";
 import { useNavigation } from "@/hooks/use-navigation";
 import { Link } from "@/i18n/navigation";
@@ -30,6 +29,7 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 export function AppSidebar({ user, viewablePages, ...props }: AppSidebarProps) {
   const navigation = useNavigation(viewablePages);
   const { setOpenMobile } = useSidebar();
+  const { siteName } = useSiteBrand();
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({
       sidebarVariant: s.values.sidebar_variant,
@@ -46,10 +46,10 @@ export function AppSidebar({ user, viewablePages, ...props }: AppSidebarProps) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild className="h-auto min-h-11 pr-14 md:pr-3">
+            <SidebarMenuButton asChild className="h-auto min-h-(--control-height) pr-14 md:pr-3">
               <Link prefetch={false} href="/dashboard" onClick={() => setOpenMobile(false)}>
-                <LandPlot />
-                <span className="font-semibold whitespace-normal!">{APP_CONFIG.name}</span>
+                <SiteLogo size="small" />
+                <span className="font-semibold whitespace-normal!">{siteName}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

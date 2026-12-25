@@ -18,7 +18,7 @@ export default function Loading() {
       </div>
       <Card>
         <CardContent className="flex flex-col gap-6">
-          <Skeleton className="h-11 w-full max-w-72" />
+          <Skeleton className="h-(--control-height) w-full max-w-72" />
           {ROWS.map((row) => (
             <div key={row} className="flex items-center gap-3">
               <Skeleton className="size-10 shrink-0 rounded-full" />

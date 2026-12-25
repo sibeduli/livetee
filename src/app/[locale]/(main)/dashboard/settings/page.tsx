@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/page-header";
+import { SettingsCard } from "@/components/settings-card";
 import { requireUser } from "@/server/session";
 
 import { DisplaySettings } from "./_components/display-settings";
 import { PasswordForm } from "./_components/password-form";
 import { ProfileForm } from "./_components/profile-form";
-import { SettingsCard } from "./_components/settings-card";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Settings");

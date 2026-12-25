@@ -32,6 +32,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-outline: var(--outline);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -73,15 +75,17 @@ These serve as the fallback; there is no separate default.css file. */
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: var(--brand, oklch(0.205 0 0));
+  --primary-foreground: var(--brand-foreground, oklch(0.985 0 0));
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.48 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.505 0.213 27.518);
+  --warning: oklch(0.473 0.137 46.201);
+  --outline: color-mix(in oklab, var(--foreground) 10%, transparent);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -104,6 +108,30 @@ These serve as the fallback; there is no separate default.css file. */
   --font-mono: var(--font-geist-mono);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+
+  /* spacing of menus, forms and tables */
+  --control-height: 2.75rem;
+  --cell-padding: 0.75rem;
+  --field-gap: 1.25rem;
+  --card-padding: 1rem;
+}
+
+[data-density="compact"] {
+  --cell-padding: 0.375rem;
+  --field-gap: 0.875rem;
+  --card-padding: 0.75rem;
+
+  /* Fingers need 44px, a mouse does not. */
+  @media (pointer: fine) {
+    --control-height: 2.25rem;
+  }
+}
+
+[data-density="spacious"] {
+  --control-height: 3.25rem;
+  --cell-padding: 1.125rem;
+  --field-gap: 1.75rem;
+  --card-padding: 1.5rem;
 }
 
 .dark {
@@ -113,15 +141,17 @@ These serve as the fallback; there is no separate default.css file. */
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: var(--brand-dark, oklch(0.922 0 0));
+  --primary-foreground: var(--brand-dark-foreground, oklch(0.205 0 0));
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: oklch(0.76 0.15 21.5);
+  --warning: oklch(0.879 0.169 91.605);
+  --outline: color-mix(in oklab, var(--foreground) 10%, transparent);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -138,6 +168,37 @@ These serve as the fallback; there is no separate default.css file. */
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+html[data-contrast="high"] {
+  --outline: var(--border);
+  --foreground: oklch(0 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --muted-foreground: oklch(0.32 0 0);
+  --destructive: oklch(0.444 0.177 26.899);
+  --border: oklch(0.556 0 0);
+  --input: oklch(0.439 0 0);
+  --ring: oklch(0 0 0);
+  --sidebar-border: oklch(0.556 0 0);
+  --sidebar-ring: oklch(0 0 0);
+}
+
+html[data-contrast="high"].dark {
+  --outline: var(--border);
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --muted-foreground: oklch(0.87 0 0);
+  --destructive: oklch(0.808 0.114 19.571);
+  --border: oklch(0.708 0 0);
+  --input: oklch(0.87 0 0);
+  --ring: oklch(1 0 0);
+  --sidebar-border: oklch(0.708 0 0);
+  --sidebar-ring: oklch(1 0 0);
 }
 
 @layer base {
@@ -263,6 +324,27 @@ html {
 
 .disable-transitions * {
   transition: none !important;
+}
+
+/* Reduced: windows still fade in, but nothing slides or zooms. */
+html[data-animation="reduced"] * {
+  --tw-enter-scale: 1 !important;
+  --tw-enter-translate-x: 0 !important;
+  --tw-enter-translate-y: 0 !important;
+  --tw-exit-scale: 1 !important;
+  --tw-exit-translate-x: 0 !important;
+  --tw-exit-translate-y: 0 !important;
+  transition-property: color, background-color, border-color, box-shadow, opacity !important;
+}
+
+html[data-animation="off"] {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

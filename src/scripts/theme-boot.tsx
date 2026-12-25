@@ -44,7 +44,7 @@ export function ThemeBootScript() {
             value = readCookie(key);
           }
 
-          return definition.values.indexOf(value) >= 0 ? value : definition.defaultValue;
+          return definition.values.indexOf(value) >= 0 ? value : (root.getAttribute(definition.attribute) || definition.defaultValue);
         }
 
         var preferences = {};
