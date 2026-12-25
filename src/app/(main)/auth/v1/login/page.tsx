@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { Command } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -41,12 +39,6 @@ export default function LoginV1() {
           <div className="space-y-4">
             <LoginForm />
             <GoogleButton className="w-full" variant="outline" />
-            <p className="text-muted-foreground text-center text-xs">
-              Don&apos;t have an account?{" "}
-              <Link prefetch={false} href="register" className="text-primary">
-                Register
-              </Link>
-            </p>
           </div>
         </div>
       </div>
