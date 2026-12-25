@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { DataTable } from "@/components/data-table";
 import { DataTablePagination } from "@/components/data-table-pagination";
 import { EmptyState } from "@/components/empty-state";
+import { FilterSelect } from "@/components/filter-select";
 import { PageHeader } from "@/components/page-header";
 import { RefreshButton } from "@/components/refresh-button";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,6 @@ import type { RoleOption } from "@/server/roles";
 import type { UserRow } from "@/server/users";
 
 import { setActiveAction } from "../actions";
-import { FilterSelect } from "./filter-select";
 import { useUsersColumns } from "./use-users-columns";
 import { type OpenDialog, UserDialogs } from "./user-dialogs";
 import type { OnUserAction } from "./user-parts";

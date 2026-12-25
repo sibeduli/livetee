@@ -1,4 +1,4 @@
-import { blob, index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { blob, index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 import type {
   DivisionMethod,
@@ -115,4 +115,37 @@ export const tournamentHole = sqliteTable(
     par: integer("par").notNull(),
   },
   (table) => [primaryKey({ columns: [table.tournamentId, table.number] })],
+);
+
+/** Only used in scramble events, where a team has one score. */
+export const team = sqliteTable(
+  "team",
+  {
+    id: text("id").primaryKey(),
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournament.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    divisionId: text("division_id").references(() => division.id, { onDelete: "set null" }),
+  },
+  (table) => [index("team_tournament_idx").on(table.tournamentId)],
+);
+
+export const player = sqliteTable(
+  "player",
+  {
+    id: text("id").primaryKey(),
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournament.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** Better than par is below zero. Golfers write that as +2. */
+    handicap: real("handicap"),
+    gender: text("gender").$type<"male" | "female">(),
+    teeName: text("tee_name"),
+    /** Empty means that the division follows from the handicap. */
+    divisionId: text("division_id").references(() => division.id, { onDelete: "set null" }),
+    teamId: text("team_id").references(() => team.id, { onDelete: "set null" }),
+  },
+  (table) => [index("player_tournament_idx").on(table.tournamentId), index("player_team_idx").on(table.teamId)],
 );

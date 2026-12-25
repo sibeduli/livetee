@@ -196,6 +196,8 @@ Owner decision (wins over the list below): build this page last, after the golf 
 - "Best ball", "foursome" and "worst ball" are only an optional label on a scramble event, shown for information. They never change the scoring. The owner decided this, so do not add rules for them.
 - System 36 is only for individual events.
 - Tournaments are in `src/lib/tournament/` (options and form rules) and `src/server/tournaments.ts`. Rounds and divisions keep their id when an event is edited, so players and scores can point to them. When scores exist, removing a round or division, or going back to draft, needs an extra check.
+- Players belong to one tournament (`src/server/players.ts`). Pasting from Excel is in `src/lib/player/import.ts` and is checked again on the server. Handicap ranges use the handicap rounded to a whole number (12.5 becomes 13), and +2 is stored as -2.
+- In a scramble, players with the same team name form a team, and the team has one division.
 - Ties for prizes: each event chooses how to break them (playoff, comparing the last 9/6/3/1 holes, lower handicap, or shared). Playoff is the default. The app only suggests; the Technical Delegate makes the final decision and can always choose the winner by hand. Record who decided, and when.
 - "Technical Delegate" is a normal role made on the Roles page, not a role fixed in the code. It gets its power from access to the page where winners are decided.
 - A playoff is stored as extra holes for the tied players or teams, separate from the round scores, so it can be shown on the leaderboard and TV screens later.

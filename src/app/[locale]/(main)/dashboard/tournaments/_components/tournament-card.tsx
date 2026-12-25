@@ -1,4 +1,4 @@
-import { CalendarDays, CircleCheck, CirclePlay, DoorOpen, Pencil, PencilLine, Trash2, Users } from "lucide-react";
+import { CalendarDays, CircleCheck, CirclePlay, DoorOpen, Flag, Pencil, PencilLine, Trash2, Users } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
@@ -42,13 +42,19 @@ export function TournamentCard({ tournament, onDelete }: { tournament: Tournamen
           {lastDate && lastDate !== firstDate && ` – ${formatDate(lastDate)}`}
         </p>
         <p className="flex items-center gap-2">
-          <Users aria-hidden className="text-muted-foreground size-5 shrink-0" />
+          <Flag aria-hidden className="text-muted-foreground size-5 shrink-0" />
           {t(`playTypes.${playType}`)}
           {scrambleLabel !== "none" && ` (${t(`scrambleLabels.${scrambleLabel}`)})`}
         </p>
         <p className="text-muted-foreground">{t("divisionCount", { count: tournament.divisionCount })}</p>
       </CardContent>
       <CardFooter className="flex-wrap gap-2">
+        <Button asChild>
+          <Link prefetch={false} href={`/dashboard/tournaments/${tournament.id}/players`}>
+            <Users data-icon="inline-start" />
+            {t("players", { count: tournament.playerCount })}
+          </Link>
+        </Button>
         <Button asChild variant="outline">
           <Link prefetch={false} href={`/dashboard/tournaments/${tournament.id}`}>
             <Pencil data-icon="inline-start" />

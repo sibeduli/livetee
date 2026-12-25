@@ -64,6 +64,13 @@
       "when": 1798196841625,
       "tag": "0008_tournament",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798197389349,
+      "tag": "0009_players",
+      "breakpoints": true
     }
   ]
 }

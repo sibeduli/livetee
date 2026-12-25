@@ -1,11 +1,11 @@
-import { and, asc, eq, notInArray } from "drizzle-orm";
+import { and, asc, count, eq, notInArray } from "drizzle-orm";
 
 import { HOLE_COUNT } from "@/lib/course/schema";
 import type { TournamentValues } from "@/lib/tournament/schema";
 
 import { type Transaction, writeTransaction } from "./accounts";
 import { db } from "./db";
-import { division, hole, round, tournament, tournamentHole } from "./db/schema";
+import { division, hole, player, round, tournament, tournamentHole } from "./db/schema";
 import { randomUUID } from "node:crypto";
 
 const DEFAULT_PAR = 4;
@@ -17,6 +17,14 @@ const toNumber = (value: string) => (value === "" ? null : Number(value));
 export function listTournaments() {
   const rounds = db.select().from(round).orderBy(asc(round.date), asc(round.startTime)).all();
   const divisions = db.select({ tournamentId: division.tournamentId }).from(division).all();
+  const playerCounts = new Map(
+    db
+      .select({ tournamentId: player.tournamentId, players: count() })
+      .from(player)
+      .groupBy(player.tournamentId)
+      .all()
+      .map((row) => [row.tournamentId, row.players]),
+  );
 
   return db
     .select()
@@ -25,6 +33,7 @@ export function listTournaments() {
     .map((row) => ({
       ...row,
       dates: [...new Set(rounds.filter((item) => item.tournamentId === row.id).map((item) => item.date))],
+      playerCount: playerCounts.get(row.id) ?? 0,
       divisionCount: divisions.filter((item) => item.tournamentId === row.id).length,
     }))
     .sort((first, second) => (second.dates[0] ?? "").localeCompare(first.dates[0] ?? ""));
