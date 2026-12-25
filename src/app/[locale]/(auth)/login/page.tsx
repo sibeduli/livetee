@@ -1,7 +1,9 @@
+import { Trophy } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { redirect } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
+import { Link, redirect } from "@/i18n/navigation";
 import { hasUsers } from "@/server/first-admin";
 import { getSession } from "@/server/session";
 
@@ -21,6 +23,12 @@ export default async function Page() {
   return (
     <AuthShell title={t("title")} description={t("description")}>
       <LoginForm />
+      <Button asChild variant="ghost">
+        <Link href="/leaderboard">
+          <Trophy data-icon="inline-start" />
+          {t("leaderboard")}
+        </Link>
+      </Button>
     </AuthShell>
   );
 }

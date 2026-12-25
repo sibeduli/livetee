@@ -23,7 +23,7 @@ const listRounds = (tournamentId: string) =>
     .all();
 
 /** One unit per player, or per team in a scramble. */
-function getUnits({ event, players }: NonNullable<ReturnType<typeof getPlayers>>) {
+export function getUnits({ event, players }: NonNullable<ReturnType<typeof getPlayers>>) {
   const units = new Map<string, Unit & { name: string; members: string[] }>();
   for (const { id, teamId, handicap, divisionId, values } of players) {
     const unitId = (event.isScramble && teamId) || id;

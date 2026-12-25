@@ -46,3 +46,18 @@ export function SiteLogo({ size }: { size: "small" | "large" }) {
     </>
   );
 }
+
+/** Logo, site name and course name for the top of public pages. */
+export function PublicBrand() {
+  const { siteName, courseName } = useSiteSettings();
+
+  return (
+    <span className="flex items-center gap-3">
+      <SiteLogo size="small" />
+      <span className="min-w-0 wrap-anywhere">
+        <span className="block font-semibold">{siteName}</span>
+        {courseName && <span className="text-muted-foreground block text-sm">{courseName}</span>}
+      </span>
+    </span>
+  );
+}

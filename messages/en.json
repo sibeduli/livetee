@@ -152,12 +152,13 @@
     "wrongCredentials": "The email or password is not correct.",
     "tooManyAttempts": "Too many attempts. Wait a moment, then try again.",
     "deactivated": "This account is not active. Contact the site admin.",
-    "failed": "Something went wrong. Please try again."
+    "failed": "Something went wrong. Please try again.",
+    "leaderboard": "View leaderboard"
   },
   "NotFound": {
     "title": "Page not found",
     "description": "The address may be wrong, or the page may have moved.",
-    "action": "Go to dashboard"
+    "action": "Go to the main page"
   },
   "Unauthorized": {
     "title": "You cannot open this page",
@@ -543,7 +544,8 @@
     "addDivision": "Add division",
     "players": "Players ({count})",
     "groups": "Flights",
-    "hasScores": "Scores have been entered, so the rounds, the type of play and the running status cannot be changed."
+    "hasScores": "Scores have been entered, so the rounds, the type of play and the running status cannot be changed.",
+    "leaderboard": "Leaderboard"
   },
   "Players": {
     "title": "Players",
@@ -728,5 +730,32 @@
       "bogey": "Bogey",
       "doubleBogey": "Double bogey"
     }
+  },
+  "Leaderboard": {
+    "title": "Leaderboard",
+    "description": "Choose a tournament to see the scores.",
+    "signIn": "Sign in",
+    "toDashboard": "Dashboard",
+    "emptyTitle": "No tournaments yet",
+    "emptyDescription": "Tournaments appear here once they are open.",
+    "back": "All tournaments",
+    "updated": "Updates by itself, last at {time}",
+    "division": "Division",
+    "divisionName": "Division {name}",
+    "search": "Search name",
+    "notFound": "Name not found.",
+    "noPlayers": "No players here yet.",
+    "netHelp": "Thru = holes played. Nett = gross minus the handicap, shown after 18 holes. Positions are by nett.",
+    "netHelpSystem36": "Thru = holes played. Nett = gross minus the System 36 handicap, shown after 18 holes. Positions are by nett.",
+    "notStarted": "Not started",
+    "didNotPlay": "Did not play",
+    "notComplete": "Did not finish all holes",
+    "handicap": "Handicap {handicap}",
+    "position": "Pos",
+    "name": "Name",
+    "thru": "Thru",
+    "gross": "Gross",
+    "net": "Nett",
+    "round": "Round {round}"
   }
 }

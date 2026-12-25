@@ -152,12 +152,13 @@
     "wrongCredentials": "Email atau kata sandi salah.",
     "tooManyAttempts": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
     "deactivated": "Akun ini tidak aktif. Hubungi admin situs.",
-    "failed": "Terjadi kesalahan. Silakan coba lagi."
+    "failed": "Terjadi kesalahan. Silakan coba lagi.",
+    "leaderboard": "Lihat leaderboard"
   },
   "NotFound": {
     "title": "Halaman tidak ditemukan",
     "description": "Alamatnya mungkin salah, atau halamannya sudah dipindahkan.",
-    "action": "Ke dasbor"
+    "action": "Ke halaman utama"
   },
   "Unauthorized": {
     "title": "Anda tidak dapat membuka halaman ini",
@@ -543,7 +544,8 @@
     "addDivision": "Tambah divisi",
     "players": "Pemain ({count})",
     "groups": "Flight",
-    "hasScores": "Skor sudah diisi, jadi ronde, jenis permainan, dan status berlangsung tidak dapat diubah."
+    "hasScores": "Skor sudah diisi, jadi ronde, jenis permainan, dan status berlangsung tidak dapat diubah.",
+    "leaderboard": "Leaderboard"
   },
   "Players": {
     "title": "Pemain",
@@ -728,5 +730,32 @@
       "bogey": "Bogey",
       "doubleBogey": "Double bogey"
     }
+  },
+  "Leaderboard": {
+    "title": "Leaderboard",
+    "description": "Pilih turnamen untuk melihat skornya.",
+    "signIn": "Masuk",
+    "toDashboard": "Dasbor",
+    "emptyTitle": "Belum ada turnamen",
+    "emptyDescription": "Turnamen akan muncul di sini setelah dibuka.",
+    "back": "Semua turnamen",
+    "updated": "Diperbarui otomatis, terakhir pukul {time}",
+    "division": "Divisi",
+    "divisionName": "Divisi {name}",
+    "search": "Cari nama",
+    "notFound": "Nama tidak ditemukan.",
+    "noPlayers": "Belum ada pemain di sini.",
+    "netHelp": "Thru = hole yang sudah dimainkan. Nett = gross dikurangi handicap, muncul setelah 18 hole. Posisi berdasarkan nett.",
+    "netHelpSystem36": "Thru = hole yang sudah dimainkan. Nett = gross dikurangi handicap System 36, muncul setelah 18 hole. Posisi berdasarkan nett.",
+    "notStarted": "Belum mulai",
+    "didNotPlay": "Tidak bermain",
+    "notComplete": "Tidak menyelesaikan semua hole",
+    "handicap": "Handicap {handicap}",
+    "position": "Pos",
+    "name": "Nama",
+    "thru": "Thru",
+    "gross": "Gross",
+    "net": "Nett",
+    "round": "Ronde {round}"
   }
 }

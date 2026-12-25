@@ -23,7 +23,7 @@ const listTeeNames = (source: Source) =>
     .map((row) => row.name);
 
 /** The division whose range holds the handicap, rounded to a whole number. */
-function findDivision(divisions: ReturnType<typeof listDivisions>, handicap: number | null) {
+export function findDivision(divisions: ReturnType<typeof listDivisions>, handicap: number | null) {
   if (handicap === null) return undefined;
   const rounded = Math.max(0, Math.round(handicap));
   return divisions.find(

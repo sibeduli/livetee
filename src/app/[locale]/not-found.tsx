@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <EmptyState icon={SearchX} title={t("title")} description={t("description")} className="min-h-dvh">
       <Button asChild>
-        <Link href="/dashboard">{t("action")}</Link>
+        <Link href="/">{t("action")}</Link>
       </Button>
     </EmptyState>
   );
