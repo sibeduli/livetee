@@ -759,7 +759,8 @@
     "gross": "Gross",
     "net": "Nett",
     "round": "Round {round}",
-    "winners": "Winners"
+    "winners": "Winners",
+    "tapName": "Tap a name to see the scorecard."
   },
   "ScoreCheck": {
     "title": "Validation",
@@ -853,5 +854,15 @@
       "duplicate": "Someone is chosen twice in the same category.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "Scorecard": {
+    "back": "Back to the leaderboard",
+    "empty": "No scores in this round yet.",
+    "hole": "Hole",
+    "par": "Par",
+    "score": "Score",
+    "out": "Out",
+    "in": "In",
+    "total": "Total"
   }
 }

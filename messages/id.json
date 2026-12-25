@@ -759,7 +759,8 @@
     "gross": "Gross",
     "net": "Nett",
     "round": "Ronde {round}",
-    "winners": "Pemenang"
+    "winners": "Pemenang",
+    "tapName": "Ketuk nama untuk melihat kartu skor."
   },
   "ScoreCheck": {
     "title": "Validasi",
@@ -853,5 +854,15 @@
       "duplicate": "Satu orang dipilih dua kali dalam kategori yang sama.",
       "failed": "Terjadi kesalahan. Silakan coba lagi."
     }
+  },
+  "Scorecard": {
+    "back": "Kembali ke leaderboard",
+    "empty": "Belum ada skor di ronde ini.",
+    "hole": "Hole",
+    "par": "Par",
+    "score": "Skor",
+    "out": "Out",
+    "in": "In",
+    "total": "Total"
   }
 }

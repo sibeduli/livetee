@@ -11,16 +11,16 @@ import { TournamentStatus } from "@/components/tournament-status";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { WinnerList } from "@/components/winner-list";
+import { useAutoRefresh } from "@/hooks/use-auto-refresh";
 import { Link } from "@/i18n/navigation";
 import { rankRows } from "@/lib/leaderboard/rank";
 import type { LeaderboardData } from "@/server/leaderboard";
 import type { PublicWinner } from "@/server/winners";
 
 import { getNumbersClass, getRowClass, ResultRow } from "./result-row";
-import { useAutoRefresh } from "./use-auto-refresh";
 
 export function Leaderboard(data: LeaderboardData & { winners: PublicWinner[] }) {
-  const { name, status, rows, divisions, roundCount, hasNet, isSystem36, updatedAt, winners } = data;
+  const { id, name, status, rows, divisions, roundCount, hasNet, isSystem36, updatedAt, winners } = data;
   const t = useTranslations("Leaderboard");
   const format = useFormatter();
   const [divisionId, setDivisionId] = useState<string | undefined>();
@@ -89,7 +89,10 @@ export function Leaderboard(data: LeaderboardData & { winners: PublicWinner[] })
         </InputGroup>
       </div>
 
-      {hasNet && <p className="text-muted-foreground">{t(isSystem36 ? "netHelpSystem36" : "netHelp")}</p>}
+      <p className="text-muted-foreground">
+        {hasNet && `${t(isSystem36 ? "netHelpSystem36" : "netHelp")} `}
+        {t("tapName")}
+      </p>
 
       {found.length === 0 ? (
         <p className="py-6">{t(ranked.length === 0 ? "noPlayers" : "notFound")}</p>
@@ -111,6 +114,7 @@ export function Leaderboard(data: LeaderboardData & { winners: PublicWinner[] })
             {found.map(({ row, position }) => (
               <ResultRow
                 key={row.id}
+                tournamentId={id}
                 row={row}
                 position={position}
                 hasNet={hasNet}

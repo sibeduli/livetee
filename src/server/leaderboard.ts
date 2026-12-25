@@ -85,8 +85,39 @@ export function getLeaderboard(id: string) {
   const isFresh = cached && Date.now() - cached.at < CACHE_TIME;
   const data = isFresh ? cached.data : buildLeaderboard(event);
   if (!isFresh) cache.set(id, { at: Date.now(), data });
-  return data && { ...data, name: event.name, status: event.status };
+  return data && { ...data, id, name: event.name, status: event.status };
 }
 
 export type LeaderboardData = NonNullable<ReturnType<typeof getLeaderboard>>;
 export type LeaderboardRow = LeaderboardData["rows"][number];
+
+/** The hole-by-hole scores of one player or team, for everyone to see. */
+export function getPublicScorecard(tournamentId: string, unitId: string) {
+  const data = getLeaderboard(tournamentId);
+  const row = data?.rows.find((item) => item.id === unitId);
+  if (!data || !row) return null;
+
+  const rounds = db
+    .select({ id: round.id, date: round.date })
+    .from(round)
+    .where(eq(round.tournamentId, tournamentId))
+    .orderBy(asc(round.date), asc(round.startTime))
+    .all();
+  const cards = getCards(rounds.map((item) => item.id)).get(unitId);
+  return {
+    tournamentId,
+    tournamentName: data.name,
+    isRunning: data.status === "running",
+    name: row.name,
+    members: row.members,
+    divisionName: data.divisions.find((item) => item.id === row.divisionId)?.name ?? null,
+    pars: getPars(tournamentId),
+    rounds: rounds.map(({ date }, index) => ({
+      number: index + 1,
+      date,
+      strokes: cards?.[index] ?? Array<number | null>(HOLE_COUNT).fill(null),
+    })),
+  };
+}
+
+export type PublicScorecard = NonNullable<ReturnType<typeof getPublicScorecard>>;
